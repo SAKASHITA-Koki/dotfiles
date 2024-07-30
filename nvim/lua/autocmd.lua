@@ -39,7 +39,15 @@ autocmd(
     -- pattern = { '*' },
     desc = 'close the window when the terminal exited',
     callback = function()
-      vim.cmd(':q')
+      local win_config = vim.api.nvim_win_get_config(0)
+      local is_hover = win_config.zindex ~= nil and win_config.zindex > 0
+      if not is_hover then
+        vim.api.nvim_feedkeys(
+          vim.api.nvim_replace_termcodes("<CR>", true, true, true),
+          'i',
+          true
+        )
+      end
     end,
   }
 )
@@ -142,4 +150,20 @@ autocmd(
     end
   }
 )
+
+
+-- local hint_timer = nil
+-- autocmd(
+--   { "CursorMoved" },
+--   {
+--     group = id,
+--     desc = "show hint when cursor hold a while",
+--     callback = function ()
+--       if hint_timer ~= nil then
+--         vim.fn.timer_stop(hint_timer)
+--       end
+--       hint_timer = vim.fn.timer_start(3000, vim.lsp.buf.hover)
+--     end
+--   }
+-- )
 

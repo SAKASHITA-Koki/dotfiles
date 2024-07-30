@@ -15,7 +15,7 @@ local options = {
 
   -- Apprearance
   number = true,
-  cursorline = true,
+  cursorline = false,
   laststatus = 2,
   statusline = '%m%f%=%l:%c [%p%%]',
 
@@ -46,7 +46,7 @@ local options = {
   smartcase = true,
   incsearch = true,
   wrapscan = true,
-  hlsearch = true
+  hlsearch = false
 
 
 }
@@ -56,3 +56,5 @@ for key, value in pairs(options) do
   vim.opt[key] = value
 end
 
+
+return options
