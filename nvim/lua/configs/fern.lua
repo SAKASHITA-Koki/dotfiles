@@ -2,7 +2,7 @@ local options = { noremap = true, silent = true }
 vim.keymap.set('n', '<LEADER>t', ':Fern . -reveal=%<CR>', options)
 vim.keymap.set('n', '<LEADER>s', ':Fern . -opener=split -reveal=%<CR>', options)
 vim.keymap.set('n', '<LEADER>v', ':Fern . -opener=vsplit -reveal=%<CR>', options)
-vim.keymap.set('n', '<LEADER>d', ':Fern . -drawer -reveal=%<CR>', options)
+-- vim.keymap.set('n', '<LEADER>d', ':Fern . -drawer -reveal=%<CR>', options)
 
 vim.g['fern#hide_cursor'] = true
 

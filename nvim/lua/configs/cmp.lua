@@ -18,59 +18,95 @@ end
 
 
 cmp.setup({
+
   completion = {
     keyword_length = 1,
   },
+
   matching = {
     disallow_partial_fuzzy_matching = false,
   },
+
   snippet = {
     -- REQUIRED - you must specify a snippet engine
     expand = function(args)
       luasnip.lsp_expand(args.body)
     end,
   },
+
   window = {
     completion = cmp.config.window.bordered(),
     documentation = cmp.config.window.bordered(),
     -- completion = cmp.config.window.bordered(),
     -- documentation = cmp.config.window.bordered(),
   },
-  mapping = cmp.mapping.preset.insert({
-    ["<C-b>"] = cmp.mapping.scroll_docs(-4),
-    ["<C-f>"] = cmp.mapping.scroll_docs(4),
-    ["<C-Space>"] = cmp.mapping.complete(),
+
+  -- mapping = cmp.mapping.preset.insert({
+  --   ["<C-b>"] = cmp.mapping.scroll_docs(-4),
+  --   ["<C-f>"] = cmp.mapping.scroll_docs(4),
+  --   ["<C-Space>"] = cmp.mapping.complete(),
+  --   ["<ESC>"] = cmp.mapping.abort(),
+  --   -- Accept currently selected item.
+  --   -- Set `select` to `false` to only confirm explicitly selected items.
+  --   ["<CR>"] = cmp.mapping.confirm({ select = false }),
+  --   ["<Tab>"] = cmp.mapping(function(fallback)
+  --     if should_complete() then
+  --       if cmp.visible() then
+  --         cmp.select_next_item()
+  --       elseif luasnip.expand_or_jumpable() then
+  --         luasnip.expand_or_jump()
+  --       else
+  --         cmp.complete()
+  --       end
+  --     else
+  --       fallback()
+  --     end
+  --   end),
+  --   ["<S-Tab>"] = cmp.mapping(function(fallback)
+  --     if cmp.visible() then
+  --       cmp.select_prev_item()
+  --     elseif luasnip.expand_or_jumpable(-1) then
+  --       luasnip.expand_or_jump(-1)
+  --     else
+  --       fallback()
+  --     end
+  --   end)
+  -- }, { 'i', 's' }),
+
+  mapping = {
     ["<ESC>"] = cmp.mapping.abort(),
     -- Accept currently selected item.
     -- Set `select` to `false` to only confirm explicitly selected items.
     ["<CR>"] = cmp.mapping.confirm({ select = false }),
     ["<Tab>"] = cmp.mapping(function(fallback)
-      if should_complete() then
-        if cmp.visible() then
-          cmp.select_next_item()
-        elseif luasnip.expand_or_jumpable() then
-          luasnip.expand_or_jump()
+        if should_complete() then
+          if cmp.visible() then
+            cmp.select_next_item()
+          elseif luasnip.expand_or_jumpable() then
+            luasnip.expand_or_jump()
+          else
+            cmp.complete()
+          end
         else
-          cmp.complete()
+          fallback()
         end
-      else
-        fallback()
-      end
-    end),
+      end, { 'i', 's' }),
     ["<S-Tab>"] = cmp.mapping(function(fallback)
-      if cmp.visible() then
-        cmp.select_prev_item()
-      elseif luasnip.expand_or_jumpable(-1) then
-        luasnip.expand_or_jump(-1)
-      else
-        fallback()
-      end
-    end)
-  }, { 'i', 's' }),
+        if cmp.visible() then
+          cmp.select_prev_item()
+        elseif luasnip.expand_or_jumpable(-1) then
+          luasnip.expand_or_jump(-1)
+        else
+          fallback()
+        end
+      end, { 'i', 's' }),
+  },
+
   sources = cmp.config.sources({
     { name = "nvim_lsp" },
     { name = "luasnip" },
     { name = "calc" },
+    -- { name = "nvim_lsp_signature_help" },
   }, {
     { name = "buffer" },
   }),
@@ -103,3 +139,4 @@ cmp.setup.cmdline(":", {
     { name = "cmdline" },
   }),
 })
+
