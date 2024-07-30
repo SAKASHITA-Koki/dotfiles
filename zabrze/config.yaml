@@ -27,8 +27,12 @@ abbrevs:
     abbr: x
     snippet: exit
 
-  - name: clear
+  - name: clear-cl
     abbr: cl
+    snippet: clear
+
+  - name: clear-c
+    abbr: c
     snippet: clear
 
   - name: nvim-n
@@ -74,10 +78,6 @@ abbrevs:
   - name: git-commit
     abbr: gc
     snippet: git commit
-
-  - name: git-commit-now
-    abbr: gcc
-    snippet: git commit -m "$(date "+%Y%m%d%H%M%S")"
 
   - name: git add
     abbr: a
