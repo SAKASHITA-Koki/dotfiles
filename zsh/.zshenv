@@ -35,3 +35,4 @@ export LESSHISTFILE="${XDG_STATE_HOME}/less/history"
 
 # navi
 export NAVI_CONFIG="$XDG_CONFIG_HOME/navi/config.yaml"
+export NAVI_PATH="$XDG_CONFIG_HOME/navi/cheats/"

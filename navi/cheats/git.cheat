@@ -1,0 +1,5 @@
+% git, branch, remove
+# remove git branch
+git branch -d "<branch>"
+$ branch: git branch | fzf -m
+
