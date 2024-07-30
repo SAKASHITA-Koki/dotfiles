@@ -4,6 +4,7 @@
 "${DOTFILES}/tmux/tmux.conf", "${XDG_CONFIG_HOME}/tmux/tmux.conf"
 "${DOTFILES}/alacritty/alacritty.yml", "${XDG_CONFIG_HOME}/alacritty/alacritty.yml"
 "${DOTFILES}/nvim", "${XDG_CONFIG_HOME}/nvim"
+"${DOTFILES}/emacs", "${XDG_CONFIG_HOME}/emacs"
 "${DOTFILES}/sheldon/plugins.toml", "${XDG_CONFIG_HOME}/sheldon/plugins.toml"
 "${DOTFILES}/python/pythonrc.py", "${PYTHONSTARTUP}"
 "${DOTFILES}/git/config", "${XDG_CONFIG_HOME}/git/config"
