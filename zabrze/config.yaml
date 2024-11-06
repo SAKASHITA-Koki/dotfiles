@@ -7,18 +7,6 @@ abbrevs:
     snippet: '>/dev/null'
     global: true
 
-  - name: now
-    abbr: now
-    snippet: $(date "+%Y%m%d%H%M%S")
-    evaluate: true
-    global: true
-
-  - name: today
-    abbr: td
-    snippet: $(date "+%Y%m%d")
-    evaluate: true
-    global: true
-
   # ------------------------------
   # aliases
   # ------------------------------

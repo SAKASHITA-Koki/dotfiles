@@ -1,0 +1,26 @@
+% imagemagick, image
+
+
+# resize images by size[px]
+for file in <files>; do; magick "$file" -resize "<width>x<height>" -quality 100 "${file%/*}/<prefix>${file##*/}"; done;
+
+
+# resize images by scale[%]
+for file in <files>; do; magick "$file" -resize "<scale>%" -quality 100 "${file%/*}/<prefix>${file##*/}"; done;
+
+
+# resize all images in current directory by size[px]
+for file in $(find . -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" \); do; magick "$file" -resize "<width>x<height>" -quality 100 "${file%/*}/<prefix>${file##*/}"
+
+
+# resize all images in current directory by scale[%]
+for file in $(find . -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" \); do; magick "$file" -resize "<scale>%" -quality 100 "${file%/*}/<prefix>${file##*/}"
+
+
+# remove the transparent pixels from all sides of the images
+for file in <files>; do; magick "$file" -trim +repage "${file%/*}/<prefix>${file##*/}"; done;
+
+
+
+
+$ files: find . \( -maxdepth 2 -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" \) --- --multi --expand

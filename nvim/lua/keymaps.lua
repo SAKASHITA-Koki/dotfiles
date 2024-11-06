@@ -131,14 +131,21 @@ local map = {
     M = { "`", "Jump" },
     ["]]"] = { "<C-i>", "Goto newer position in jump list" },
     ["[["] = { "<C-o>", "Goto older position in jump list" },
-    f = {
+    -- f = {
+    --   function ()
+    --     require("hop").hint_char1({ current_line_only = true })
+    --   end,
+    --   "Jump",
+    --   { dependencies = { "smoka7/hop.nvim" } },
+    -- },
+    -- ["_f"] = { "f", 'Escaped normal "f"', { dependencies = { "smoka7/hop.nvim" } } },
+    ["<C-f>"] = {
       function ()
         require("hop").hint_char1({ current_line_only = true })
       end,
       "Jump",
       { dependencies = { "smoka7/hop.nvim" } },
     },
-    ["_f"] = { "f", 'Escaped normal "f"', { dependencies = { "smoka7/hop.nvim" } } },
     F = {
       function ()
         require("hop").hint_char2({ current_line_only = false, multi_windows = true })
@@ -146,15 +153,22 @@ local map = {
       "Jump across windows",
       { dependencies = { "smoka7/hop.nvim" } },
     },
-    ["_F"] = { "F", 'Escaped normal "F"', { dependencies = { "smoka7/hop.nvim" } } },
-    t = {
-      function ()
-        require("hop").hint_char1({ current_line_only = true, hint_offset = -1 })
-      end,
-      "Jump",
-      { dependencies = { "smoka7/hop.nvim" } },
-    },
-    ["_t"] = { "t", 'Escaped normal "t"', { dependencies = { "smoka7/hop.nvim" } } },
+    -- ["<C-S-f>"] = {
+    --   function ()
+    --     require("hop").hint_char2({ current_line_only = false, multi_windows = true })
+    --   end,
+    --   "Jump across windows",
+    --   { dependencies = { "smoka7/hop.nvim" } },
+    -- },
+    -- ["_F"] = { "F", 'Escaped normal "F"', { dependencies = { "smoka7/hop.nvim" } } },
+    -- t = {
+    --   function ()
+    --     require("hop").hint_char1({ current_line_only = true, hint_offset = -1 })
+    --   end,
+    --   "Jump",
+    --   { dependencies = { "smoka7/hop.nvim" } },
+    -- },
+    -- ["_t"] = { "t", 'Escaped normal "t"', { dependencies = { "smoka7/hop.nvim" } } },
 
     p = {
       "<Plug>(YankyPutAfter)",
@@ -181,7 +195,7 @@ local map = {
     ["+"] = { "<C-a>", "Increment" },
     ["-"] = { "<C-x>", "Decrement" },
 
-    ["//"] = {
+    ["__"] = {
       function ()
         vim.fn.setreg("/", vim.fn.expand("<cword>"))
         vim.o.hlsearch = true
@@ -189,6 +203,7 @@ local map = {
       "Search the word under the cursor",
       { silent = false }
     },
+    ["<ESC><ESC>"] = { ":noh<CR>", "No highlight search" },
     -- Move current line
     ["<c-j>"] = { '"zdd"zp', "Move current line down" },
     ["<c-k>"] = { '"zdd<UP>"zP', "Move current line up" },
@@ -217,17 +232,39 @@ local map = {
     -- Join / Split
     gj = {
       function ()
-        require("treesj").split()
+        -- require("treesj").split()
+        local langs = require("treesj.langs")["presets"]
+        if langs[vim.bo.filetype] then
+          require("treesj").split()
+        else
+          require("mini.splitjoin").split()
+        end
       end,
       "Split node under the curosr",
-      { dependencies = { "gbprod/substitute.nvim" } },
+      {
+        dependencies = {
+          "gbprod/substitute.nvim",
+          "echasnovski/mini.splitjoin",
+        }
+      },
     },
     gk = {
       function ()
-        require("treesj").join()
+        -- require("treesj").join()
+        local langs = require("treesj.langs")["presets"]
+        if langs[vim.bo.filetype] then
+          require("treesj").join()
+        else
+          require("mini.splitjoin").join()
+        end
       end,
       "Join node under the cursor",
-      { dependencies = { "gbprod/substitute.nvim" } },
+      {
+        dependencies = {
+          "gbprod/substitute.nvim",
+          "echasnovski/mini.splitjoin",
+        }
+      },
     },
 
     ["<C-s>"] = { ":w<CR>", "Save current file" },
@@ -239,7 +276,7 @@ local map = {
       "Find file",
       { dependencies = { "nvim-telescope/telescope.nvim" } },
     },
-    ["<LEADER>F"] = {
+    ["<LEADER>j"] = {
       function ()
         require("neo-tree.command").execute({ action = "focus" })
       end,
@@ -321,7 +358,6 @@ local map = {
         end
         local win_config = vim.api.nvim_win_get_config(0)
         local is_hover = win_config.zindex ~= nil and win_config.zindex > 0
-        vim.print(win_config.relative .. " hello")
         if is_hover then
           vim.api.nvim_win_close(0, false)
         else
@@ -362,8 +398,10 @@ local map = {
     ["<C-k>"] = { "<ESC>O", "Appent a new line above the current line" },
     ["<C-l>"] = { "<ESC>A", "Move cursor to the end of current line" },
 
-    [",,"] = { "<ESC>mzA,<ESC>`za", 'Append "," to current line' },
-    [";;"] = { "<ESC>mzA;<ESC>`za", 'Append ";" to current line' },
+    -- [",,"] = { "<ESC>mzA,<ESC>`za", 'Append "," to current line' },
+    -- [";;"] = { "<ESC>mzA;<ESC>`za", 'Append ";" to current line' },
+    ["<C-,>"] = { "<ESC>mzA,<ESC>`za", 'Append "," to current line' },
+    ["<C-;>"] = { "<ESC>mzA;<ESC>`za", 'Append ";" to current line' },
 
     ["<C-p>"] = { "<ESC>p`[i", "p paste in insert mode" },
     ["<C-S-p>"] = { "<ESC>P`[i", "P paste in insert mode" },
@@ -444,33 +482,33 @@ local map = {
 
   o = {
 
-    f = {
-      function ()
-        require("hop").hint_char1({ current_line_only = true })
-      end,
-      "Jump current line",
-      { dependencies = { "smoka7/hop.nvim" } },
-    },
-    ["_f"] = {
-      "f",
-      'Escaped normal "f"',
-      { dependencies = { "smoka7/hop.nvim" } }
-    },
-    t = {
-      function ()
-        require("hop").hint_char1({
-          current_line_only = true,
-          hint_offset = -1,
-        })
-      end,
-      "Jump current line",
-      { dependencies = { "smoka7/hop.nvim" } },
-    },
-    ["_t"] = {
-      "t",
-      'Escaped normal "t"',
-      { dependencies = { "smoka7/hop.nvim" } },
-    },
+    -- f = {
+    --   function ()
+    --     require("hop").hint_char1({ current_line_only = true })
+    --   end,
+    --   "Jump current line",
+    --   { dependencies = { "smoka7/hop.nvim" } },
+    -- },
+    -- ["_f"] = {
+    --   "f",
+    --   'Escaped normal "f"',
+    --   { dependencies = { "smoka7/hop.nvim" } }
+    -- },
+    -- t = {
+    --   function ()
+    --     require("hop").hint_char1({
+    --       current_line_only = true,
+    --       hint_offset = -1,
+    --     })
+    --   end,
+    --   "Jump current line",
+    --   { dependencies = { "smoka7/hop.nvim" } },
+    -- },
+    -- ["_t"] = {
+    --   "t",
+    --   'Escaped normal "t"',
+    --   { dependencies = { "smoka7/hop.nvim" } },
+    -- },
 
   }
 

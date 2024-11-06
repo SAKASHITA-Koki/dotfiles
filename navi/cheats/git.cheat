@@ -1,5 +1,23 @@
-% git, branch, remove
+% git
+
+
 # remove git branch
 git branch -d "<branch>"
-$ branch: git branch | fzf -m
+
+# take "our" changes, discard "theirs" to resolve conflict
+git checkout --ours "<diffs>"
+
+# take "their" changes, discard "ours" to resolve conflict
+git checkout --theirs "<diffs>"
+
+# show the change history for a file
+git log -p -- "<git_files>"
+
+
+
+$ branch: git branch | sed "s/^[ \t]*//;s/[ \t]*$//"
+
+$ git_files : git ls-files --- --preview 'bat --style=numbers --color=always --line-range :500 {}'
+
+$ diffs: git diff --name-only --diff-filter=U --- --multi --preview 'bat --style=numbers --color=always --line-range :500 {}'
 

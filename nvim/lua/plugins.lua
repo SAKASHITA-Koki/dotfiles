@@ -125,6 +125,28 @@ local spec = {
     }
   },
 
+  -- {
+  --   "numToStr/FTerm.nvim",
+  --   lazy = true,
+  --   event = "VeryLazy",
+  --   opts = {
+  --     ft = "Lazygit",
+  --     border = "rounded",
+  --     dimentions = {
+  --       width = 0.9,
+  --       height = 0.9,
+  --     },
+  --     cmd = "lazygit",
+  --     auto_close = true,
+  --   },
+  --   config = function (_, opts)
+  --     require("FTerm").setup(opts)
+  --     vim.keymap.set("n", "<LEADER>g", function ()
+  --       require("FTerm").toggle()
+  --     end, { desc = "Open Lazygit", noremap = true })
+  --   end
+  -- },
+
   -- color code highlight in its color
   {
     "norcalli/nvim-colorizer.lua",
@@ -276,10 +298,23 @@ local spec = {
   },
 
   {
-    'Wansmer/treesj',
+    "Wansmer/treesj",
     lazy = true,
     event = "VeryLazy",
     opts = { use_default_keymaps = false },
+  },
+
+  {
+    "echasnovski/mini.splitjoin",
+    lazy = true,
+    event = "VeryLazy",
+    opts = {
+      mappings = {
+        toggle = '',
+        split = '',
+        join = '',
+      }
+    }
   },
 
   {
@@ -394,29 +429,33 @@ local spec = {
     enabled = not is_vscode,
     lazy = true,
     event = "VimEnter",
-    config = function()
+    opts = {
+      log_level = "error",
+      auto_save_enabled = true,
+      auto_restore_enabled = true,
+      auto_resstion_create_enabled = true,
+      auto_session_suppress_dirs = {
+        "~/",
+        "~/Downloads",
+        "~/Desktop",
+        "/",
+      },
+    },
+    config = function(_, opts)
       local auto_session = require("auto-session")
-      auto_session.setup({
-        log_level = "error",
-        auto_session_suppress_dirs = {
-          "~/",
-          "~/Downloads",
-          "~/Desktop",
-          "/",
-        },
-      })
-      local id = vim.api.nvim_create_augroup(
-        "AutoSessionGroup", { clear = true } )
-      vim.api.nvim_create_autocmd(
-        { 'BufWritePost' },
-        {
-          group = id,
-          desc = "save session on BufWritePost",
-          callback = function()
-            auto_session.SaveSession()
-          end
-        }
-      )
+      auto_session.setup(opts)
+      -- local id = vim.api.nvim_create_augroup(
+      --   "AutoSessionGroup", { clear = true } )
+      -- vim.api.nvim_create_autocmd(
+      --   { "VimLeavePre" },
+      --   {
+      --     group = id,
+      --     desc = "save session on BufWritePost",
+      --     callback = function()
+      --       auto_session.SaveSession()
+      --     end
+      --   }
+      -- )
     end,
   },
 
@@ -449,13 +488,13 @@ local spec = {
       { "ray-x/lsp_signature.nvim" },
       "nvimdev/lspsaga.nvim",
       "j-hui/fidget.nvim",
-      {
-        "~whynothugo/lsp_lines.nvim",
-        name = "lsp_lines",
-        url = "https://git.sr.ht/~whynothugo/lsp_lines.nvim",
-        lazy = true,
-        opts = {},
-      },
+      -- {
+      --   "~whynothugo/lsp_lines.nvim",
+      --   name = "lsp_lines",
+      --   url = "https://git.sr.ht/~whynothugo/lsp_lines.nvim",
+      --   lazy = true,
+      --   opts = {},
+      -- },
     },
   },
 
@@ -584,7 +623,23 @@ local spec = {
       },
       window = {
         position = "float",
+        mappings = {
+          ["<C-q>"] = "cancel",
+          qq = "cancel",
+        },
       },
+      -- event_handlers = {
+      --   {
+      --     event = 'after_render',
+      --     handler = function ()
+      --       local state = require('neo-tree.sources.manager').get_state('filesystem')
+      --       if not require('neo-tree.sources.common.preview').is_active() then
+      --         state.config = { use_float = true }
+      --         state.commands.preview(state)
+      --       end
+      --     end
+      --   },
+      -- },
     },
     config = function (_, opts)
       require("neo-tree").setup(opts)
@@ -620,27 +675,21 @@ local spec = {
     lazy = true,
     ft = { "gdscript" },
     config = function()
-      -- vim-godot overrides the expandtab option.
-      -- there is no way to disable this behavior for now.
-      -- this is a workaround to avoid it.
-      -- https://github.com/habamax/vim-godot/issues/26
-      local options = require("options")
-      if options["expandtab"] ~= nil then
-        local id = vim.api.nvim_create_augroup("GDScriptGroup", { clear = true })
-        vim.api.nvim_create_autocmd({ "FileType" }, {
-          group = id,
-          pattern = { "gdscript" },
-          callback = function()
-              vim.api.nvim_set_option_value(
-                "expandtab",
-                options["expandtab"],
-                { scope = "local" }
-              )
-          end,
-        })
-      end
+      local id = vim.api.nvim_create_augroup("GDScriptGroup", { clear = true })
+      vim.api.nvim_create_autocmd({ "FileType" }, {
+        group = id,
+        pattern = { "gdscript" },
+        callback = function()
+          vim.api.nvim_set_hl(0, "Whitespace", { link = "NonText" })
+          require("lspconfig").gdscript.setup(require("cmp_nvim_lsp").default_capabilities())
+        end,
+      })
     end,
   },
+  dependencies = {
+    "hrsh7th/nvim-cmp",
+    "neovim/nvim-lspconfig",
+  }
 
 }
 

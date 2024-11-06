@@ -13,17 +13,35 @@ mason_lspconfig.setup({
 
 
 -- appearance customize
+-- vim.diagnostic.config({
+--   virtual_text = false,
+--   signs = false,
+--   float = {
+--     header = '',
+--     border = 'rounded',
+--   },
+--   virtual_lines = {
+--     only_current_line = true,
+--   },
+--   -- virtual_lines = true,
+-- })
 vim.diagnostic.config({
-  virtual_text = false,
+  virtual_text = {
+    format = function (diagnostic)
+      return string.format(
+        "%s [%s: %s]",
+        diagnostic.message,
+        diagnostic.source,
+        diagnostic.code
+      )
+    end
+  },
   signs = false,
   float = {
     header = '',
     border = 'rounded',
   },
-  virtual_lines = {
-    only_current_line = true,
-  },
-  -- virtual_lines = true,
+  severity_sort = true,
 })
 vim.opt['signcolumn'] = "yes"
 vim.fn.sign_define(

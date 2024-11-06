@@ -1,0 +1,13 @@
+% rename, pattern
+
+
+# rename files based on given pattern
+for file in <files>; do; mv "$file" "$(dirname $file)/$(echo "$(basename $file)" | sed 's/<pattern>/<replace>/')"; done;
+
+# rename all files in current directory based on given pattern
+for file in *; do; if [ -f "$file" ]; then; mv "$file" "$(dirname $file)/$(echo "$(basename $file)" | sed 's/<pattern>/<replace>/')"; fi; done;
+
+
+
+
+$ files: find . -maxdepth 2 -type f --- --multi --expand

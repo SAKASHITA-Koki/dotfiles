@@ -27,6 +27,10 @@ local abbrev = {
       'lua require("wipeout").hidden({ keep_layout = true })',
       "Delete all hidden buffers"
     },
+    bd = {
+      "bp <BAR> sp <BAR> bn <BAR> bd",
+      "Delete current buffer without closing window"
+    },
   }
 
 
