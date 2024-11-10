@@ -6,6 +6,7 @@ local custom = {
   Whitespace = { link = "ErrorMsg" },
   Search = { bg = "#33374c", underline = true },
   CurSearch = { link = "Cursor" },
+  WinSeparator = { fg = "#242940", bg = "#0f1117" },
 
   NormalFloat = { bg = "bg" },
   FloatBorder = { fg = "fg", bg = "bg", link = "Comment" },
