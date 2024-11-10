@@ -18,7 +18,7 @@ setopt no_beep
 # ------------------------------
 
 
-# export GPG_TTY=$(tty)
+export GPG_TTY=$(tty)
 export EDITOR=nvim
 export OPENER=open
 export FZF_DEFAULT_OPTS=" \
