@@ -15,7 +15,7 @@ local options = {
 
   -- Apprearance
   number = true,
-  cursorline = false,
+  cursorline = true,
   laststatus = 2,
   statusline = '%m%f%=%l:%c [%p%%]',
   fillchars = {
@@ -37,13 +37,21 @@ local options = {
     -- msgsep     ' '         message separator 'display'
     -- eob        '~'         empty lines at the end of a buffer
     -- lastline   '@'         'display' contains lastline/truncate
-    horiz     = '─',
-    horizup   = '─',
-    horizdown = '─',
+
+    -- horiz     = '─',
+    -- horizup   = '─',
+    -- horizdown = '─',
+    -- vert      = ' ',
+    -- vertleft  = ' ',
+    -- vertright = ' ',
+    -- verthoriz = '─',
+    horiz     = ' ',
+    horizup   = ' ',
+    horizdown = ' ',
     vert      = ' ',
     vertleft  = ' ',
     vertright = ' ',
-    verthoriz = '─',
+    verthoriz = ' ',
   },
 
 
