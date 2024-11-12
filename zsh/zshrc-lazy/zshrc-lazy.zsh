@@ -161,6 +161,7 @@ function colorlist() {
 
 
 alias dot='cd "${HOME}/dotfiles/" && $EDITOR'
+alias dotnvim='cd "${HOME}/dotfiles/nvim/" && $EDITOR'
 
 
 
