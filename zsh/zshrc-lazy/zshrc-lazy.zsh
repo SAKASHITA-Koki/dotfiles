@@ -168,7 +168,9 @@ alias dotnvim='cd "${HOME}/dotfiles/nvim/" && $EDITOR'
 # dispatch notification on mac
 if [[ "${OSTYPE}" == "darwin"* ]]; then
   function _notify() {
-    osascript -e 'display notification "Process is done" with title "Terminal"'
+    local title="${1-Terminal}"
+    local body="${2-Done!}"
+    osascript -e "display notification \"${body}\" with title \"${title}\""
   }
   alias notify=_notify
   alias ntf=_notify
