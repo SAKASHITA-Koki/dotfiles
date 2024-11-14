@@ -643,14 +643,25 @@ local spec = {
     },
     config = function (_, opts)
       require("neo-tree").setup(opts)
-      vim.api.nvim_set_hl(0, "NeoTreeGitAdded", { link = "NeoTreeNormal" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitDeleted", { link = "NeoTreeNormal" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitModified", { link = "NeoTreeNormal" })
+      -- vim.api.nvim_set_hl(0, "NeoTreeGitAdded", { link = "NeoTreeNormal" })
+      -- vim.api.nvim_set_hl(0, "NeoTreeGitDeleted", { link = "NeoTreeNormal" })
+      -- vim.api.nvim_set_hl(0, "NeoTreeGitModified", { link = "NeoTreeNormal" })
+      -- vim.api.nvim_set_hl(0, "NeoTreeGitConflict", { link = "DiagnosticERRORReverse" })
+      -- vim.api.nvim_set_hl(0, "NeoTreeGitRenamed", { link = "NeoTreeNormal" })
+      -- vim.api.nvim_set_hl(0, "NeoTreeGitStaged", { link = "NeoTreeNormal" })
+      -- vim.api.nvim_set_hl(0, "NeoTreeGitUnstaged", { link = "NeoTreeNormal" })
+      -- vim.api.nvim_set_hl(0, "NeoTreeGitUntracked", { link = "NeoTreeNormal" })
+
+      vim.api.nvim_set_hl(0, "NeoTreeFileName", { link = "Comment" })
+      vim.api.nvim_set_hl(0, "NeoTreeDirectoryName", { link = "Comment" })
+      vim.api.nvim_set_hl(0, "NeoTreeDirectoryIcon", { link = "NeoTreeDirectoryName" })
+      vim.api.nvim_set_hl(0, "NeoTreeGitAdded", { link = "Normal" })
+      vim.api.nvim_set_hl(0, "NeoTreeGitModified", { link = "DiagnosticInfo" })
       vim.api.nvim_set_hl(0, "NeoTreeGitConflict", { link = "DiagnosticERRORReverse" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitRenamed", { link = "NeoTreeNormal" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitStaged", { link = "NeoTreeNormal" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitUnstaged", { link = "NeoTreeNormal" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitUntracked", { link = "NeoTreeNormal" })
+      vim.api.nvim_set_hl(0, "NeoTreeGitRenamed", { link = "NeoTreeGitModified" })
+      vim.api.nvim_set_hl(0, "NeoTreeGitStaged", { link = "NeoTreeGitModified" })
+      vim.api.nvim_set_hl(0, "NeoTreeGitUnstaged", { link = "NeoTreeGitModified" })
+      vim.api.nvim_set_hl(0, "NeoTreeGitUntracked", { link = "NeoTreeGitAdded" })
     end,
     dependencies = {
       "nvim-lua/plenary.nvim",
