@@ -141,14 +141,14 @@ local map = {
     -- ["_f"] = { "f", 'Escaped normal "f"', { dependencies = { "smoka7/hop.nvim" } } },
     ["<C-f>"] = {
       function ()
-        require("hop").hint_char1({ current_line_only = true })
+        require("hop").hint_char2({ current_line_only = true, multi_windows = true })
       end,
       "Jump",
       { dependencies = { "smoka7/hop.nvim" } },
     },
     F = {
       function ()
-        require("hop").hint_char2({ current_line_only = false, multi_windows = true })
+        require("hop").hint_char1({ current_line_only = false, multi_windows = true })
       end,
       "Jump across windows",
       { dependencies = { "smoka7/hop.nvim" } },
