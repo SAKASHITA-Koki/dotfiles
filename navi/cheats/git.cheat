@@ -1,17 +1,29 @@
 % git
 
 
-# remove git branch
+# Switch branch
+git switch "<branch>"
+
+# Remove branch
 git branch -d "<branch>"
 
-# take "our" changes, discard "theirs" to resolve conflict
+# Take "our" changes, discard "theirs" to resolve conflict
 git checkout --ours "<diffs>"
 
-# take "their" changes, discard "ours" to resolve conflict
+# Take "their" changes, discard "ours" to resolve conflict
 git checkout --theirs "<diffs>"
 
-# show the change history for a file
+# Show the change history for a specific file
 git log -p -- "<git_files>"
+
+# Revert all changes to the last commit
+git reset --hard
+
+# Revert changes to a specific file to the last commit
+git checkout -- "<diffs>"
+
+# Restore a specific commit
+git reset --hard "<commit_hash>"
 
 
 
@@ -21,3 +33,4 @@ $ git_files : git ls-files --- --preview 'bat --style=numbers --color=always --l
 
 $ diffs: git diff --name-only --diff-filter=U --- --multi --preview 'bat --style=numbers --color=always --line-range :500 {}'
 
+$ commit_hash : git log --pretty=format:'%h %<(60,trunc)%s [%ad] %<(10,trunc)%an' --date=short --- --preview "echo {} | cut -d ' ' -f 1 | xargs git show --color=always" --map "cut -d ' ' -f 1"
