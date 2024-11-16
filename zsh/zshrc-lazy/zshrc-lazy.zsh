@@ -111,7 +111,7 @@ function mkprj() {
 
 
 function fuzzy_find() {
-  echo "$(find ${2:-.} -not -path '*/.*' -maxdepth $1 -print 2>/dev/null | fzf +m --preview 'if [ -f {} ]; then bat --color=always `echo {} | cut -f 1 -d ":"`; elif [ -d {} ]; then ls {}; else echo "preview unavailable"; fi;')"
+  echo "$(find ${2:-.} -not -path '*/.*' -maxdepth $1 -print 2>/dev/null | fzf -m --preview 'if [ -f {} ]; then bat --color=always "$(echo {} | cut -f 1 -d ":")"; elif [ -d {} ]; then ls {}; else echo "preview unavailable"; fi;')"
 }
 function ffd() {
   fuzzy_find "${1:-3}" "$2"
