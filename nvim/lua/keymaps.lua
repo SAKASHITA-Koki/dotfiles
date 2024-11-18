@@ -539,6 +539,9 @@ local map = {
     --   { dependencies = { "smoka7/hop.nvim" } },
     -- },
 
+    H = { "^", "Move cursor to the start of current line" },
+    L = { "$", "Move cursor to the end of current line" },
+
   }
 
 }
