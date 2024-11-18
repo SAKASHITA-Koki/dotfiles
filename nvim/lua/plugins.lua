@@ -83,85 +83,85 @@ local spec = {
     lazy = true,
     event = "VeryLazy",
     opts = {},
-    config = function (_, opts)
-      require("toggleterm").setup(opts)
-
-      local Terminal  = require("toggleterm.terminal").Terminal
-      local lazygit = Terminal:new({
-        cmd = "lazygit",
-        dir = "git_dir",
-        direction = "float",
-        float_opts = {
-          border = "rounded",
-        },
-        -- on_open = function (term)
-        --   vim.cmd("startinsert!")
-        --   -- vim.keymap.set("n", "q", "<CMD>close<CR>",
-        --   --   { noremap = true, silent = true, buffer = term.bufnr })
-        -- end
-      })
-      vim.keymap.set(
-        "n",
-        "<leader>g",
-        function ()
-          lazygit:toggle()
-        end,
-        { desc = "Open lazygit", noremap = true, silent = true }
-      )
-      local commit = Terminal:new({
-        cmd = "lazygit",
-        dir = "git_dir",
-        direction = "float",
-        float_opts = {
-          border = "rounded",
-        },
-        on_open = function (_)
-          local timer = vim.uv.new_timer()
-          timer:start(500, 0, vim.schedule_wrap(function()
-            vim.api.nvim_feedkeys(
-              vim.api.nvim_replace_termcodes("ac", true, true, true),
-              "in",
-              true
-            )
-          end))
-        end
-      })
-      vim.keymap.set(
-        "n",
-        "<leader>c",
-        function ()
-          commit:toggle()
-        end,
-        { desc = "Add all changed files and commit them", noremap = true, silent = true }
-      )
-      local term = Terminal:new({
-        direction = "float",
-        float_opts = {
-          border = "rounded",
-        },
-        on_open = function (_)
-          vim.cmd("startinsert!")
-        end
-      })
-      vim.keymap.set(
-        "n",
-        "<LEADER>t",
-        function ()
-          term:toggle()
-        end,
-        { desc = "Open terminal", noremap = true, silent = true }
-      )
-    end,
-    dependencies = {
-      "dinhhuy258/git.nvim",
-    },
-    reserved_keys = {
-      n = {
-        ["<LEADER>g"] = "Open Lazygit",
-        ["<LEADER>c"] = "Add all changed files and commit them",
-        ["<LEADER>t"] = "Open terminal",
-      }
-    },
+    -- config = function (_, opts)
+    --   require("toggleterm").setup(opts)
+    --
+    --   local Terminal  = require("toggleterm.terminal").Terminal
+    --   local lazygit = Terminal:new({
+    --     cmd = "lazygit",
+    --     dir = "git_dir",
+    --     direction = "float",
+    --     float_opts = {
+    --       border = "rounded",
+    --     },
+    --     -- on_open = function (term)
+    --     --   vim.cmd("startinsert!")
+    --     --   -- vim.keymap.set("n", "q", "<CMD>close<CR>",
+    --     --   --   { noremap = true, silent = true, buffer = term.bufnr })
+    --     -- end
+    --   })
+    --   vim.keymap.set(
+    --     "n",
+    --     "<leader>g",
+    --     function ()
+    --       lazygit:toggle()
+    --     end,
+    --     { desc = "Open lazygit", noremap = true, silent = true }
+    --   )
+    --   local commit = Terminal:new({
+    --     cmd = "lazygit",
+    --     dir = "git_dir",
+    --     direction = "float",
+    --     float_opts = {
+    --       border = "rounded",
+    --     },
+    --     on_open = function (_)
+    --       local timer = vim.uv.new_timer()
+    --       timer:start(500, 0, vim.schedule_wrap(function()
+    --         vim.api.nvim_feedkeys(
+    --           vim.api.nvim_replace_termcodes("ac", true, true, true),
+    --           "in",
+    --           true
+    --         )
+    --       end))
+    --     end
+    --   })
+    --   vim.keymap.set(
+    --     "n",
+    --     "<leader>c",
+    --     function ()
+    --       commit:toggle()
+    --     end,
+    --     { desc = "Add all changed files and commit them", noremap = true, silent = true }
+    --   )
+    --   local term = Terminal:new({
+    --     direction = "float",
+    --     float_opts = {
+    --       border = "rounded",
+    --     },
+    --     on_open = function (_)
+    --       vim.cmd("startinsert!")
+    --     end
+    --   })
+    --   vim.keymap.set(
+    --     "n",
+    --     "<LEADER>t",
+    --     function ()
+    --       term:toggle()
+    --     end,
+    --     { desc = "Open terminal", noremap = true, silent = true }
+    --   )
+    -- end,
+    -- dependencies = {
+    --   "dinhhuy258/git.nvim",
+    -- },
+    -- reserved_keys = {
+    --   n = {
+    --     ["<LEADER>g"] = "Open Lazygit",
+    --     ["<LEADER>c"] = "Add all changed files and commit them",
+    --     ["<LEADER>t"] = "Open terminal",
+    --   }
+    -- },
   },
 
   -- {

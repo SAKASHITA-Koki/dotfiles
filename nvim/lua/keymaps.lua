@@ -333,6 +333,35 @@ local map = {
       "List diagnostics",
       { dependencies = { "nvim-telescope/telescope.nvim" } },
     },
+    ["<LEADER>t"] = {
+      function ()
+        require("configs/toggleterm").terminal:toggle()
+      end,
+      "Open terminal",
+      { dependencies = { "akinsho/toggleterm.nvim" } },
+    },
+    ["<LEADER>g"] = {
+      function ()
+        require("configs/toggleterm").lazygit:toggle()
+      end,
+      "Open lazygit",
+      { dependencies = { "akinsho/toggleterm.nvim" } },
+    },
+    -- ["<LEADER>c"] = {
+    --   function ()
+    --     local current_file_path = vim.fn.expand("%")
+    --     vim.cmd("Git add " .. current_file_path)
+    --     local timer = vim.uv.new_timer()
+    --     timer:start(100, 0, function ()
+    --       require("configs/toggleterm").lazygit_auto_commit:toggle()
+    --     end)
+    --   end,
+    --   "Open lazygit",
+    --   { dependencies = {
+    --     "akinsho/toggleterm.nvim",
+    --     "dinhhuy258/git.nvim",
+    --   } },
+    -- },
     ["<C-n>"] = {
       function () vim.diagnostic.goto_next({ float = true }) end,
       "Goto next diagnostic"
