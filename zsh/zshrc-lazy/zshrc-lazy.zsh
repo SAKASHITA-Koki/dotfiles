@@ -36,32 +36,45 @@ export FZF_DEFAULT_OPTS=" \
 # ------------------------------
 
 
-function _fuzzy_cd() {
-  TARGET="${2:-./}"
-  cd "${TARGET%/}/$(find "$TARGET" -type d -maxdepth ${1:-3} -print 2>/dev/null | tail -n +2 | grep -v "/\." | sed "s|${TARGET}/||" | fzf +m --preview="ls ${TARGET%/}/{}")"
+function _interactive_cd() {
+  local base_dir="${1:-.}"
+  base_dir="${base_dir%/}"
+  local directories=$(find "${base_dir}" -type d -maxdepth ${2:-1} | tail -n +2)
+  local directory_names=$(echo "${directories}" | xargs basename)
+  local selected_dir
+  selected_dir=$(echo "${directory_names}" | fzf --preview "if [ -d '${base_dir}/{}' ]; then; if [ -d '${base_dir}/{}/.git' ]; then; git -C '${base_dir}/{}' log --pretty=format:'%h %<(60,trunc)%s [%ad] %<(10,trunc)%an' --date=short; else; ls '${base_dir}/{}'; fi; fi;")
+  if [ -d "${base_dir}/${selected_dir}" ]; then
+    cd "${base_dir}/${selected_dir}"
+    return 0
+  else
+    echo "No directory selected" >&2
+    return 1
+  fi
 }
 
 # fuzzy cd
 function zd() {
-  DEPTH=3
-  if [ "$2" = "/" ]; then
-    _fuzzy_cd $DEPTH "/"
-  elif [ "$2" = "~" ]; then
-    _fuzzy_cd $DEPTH "$HOME/"
+  local DEPTH=3
+  if [ "$1" = "/" ]; then
+    _interactive_cd "/" $DEPTH
+  elif [ "$1" = "~" ]; then
+    _interactive_cd "$HOME/" $DEPTH
   else
-    _fuzzy_cd $DEPTH "${2%/}"
+    local base_dir="${1%/}"
+    base_dir="${1:-.}"
+    _interactive_cd "${base_dir}" $DEPTH
   fi
 }
 alias zdd='zd ~'
 
 
 function pr() {
-  PROJECTDIR="$HOME/Projects/"
+  local PROJECTDIR="$HOME/Projects/"
   if [ -z "$1" ]; then
-    _fuzzy_cd 1 "$PROJECTDIR"
+    _interactive_cd "$PROJECTDIR"
     return 0
   else
-    PROJECTPATH="$HOME/Projects/$1"
+    local PROJECTPATH="$HOME/Projects/$1"
     if [ -e "$PROJECTPATH" ]; then
       if [ -d "$PROJECTPATH" ]; then
         cd "$PROJECTPATH"
@@ -71,9 +84,9 @@ function pr() {
         return 1
       fi
     else
-      CANDIDATE="$(ls "$PROJECTDIR" | fzf -f "$1" | head -n 1)"
+      local CANDIDATE="$(ls "$PROJECTDIR" | fzf -f "$1" | head -n 1)"
       if [ ! -z "$CANDIDATE" ]; then
-        CANDIDATEPATH="${PROJECTDIR}${CANDIDATE}"
+        local CANDIDATEPATH="${PROJECTDIR}${CANDIDATE}"
         if [ -d "$CANDIDATEPATH" ]; then
           cd "$CANDIDATEPATH"
           return 0
@@ -160,8 +173,7 @@ function colorlist() {
 }
 
 
-alias dot='cd "${HOME}/dotfiles/" && $EDITOR'
-alias dotnvim='cd "${HOME}/dotfiles/nvim/" && $EDITOR'
+alias dot='_interactive_cd "${HOME}/dotfiles/" && $EDITOR'
 
 
 
