@@ -511,28 +511,28 @@ local map = {
 
   o = {
 
-    -- f = {
-    --   function ()
-    --     require("hop").hint_char1({ current_line_only = true })
-    --   end,
-    --   "Jump current line",
-    --   { dependencies = { "smoka7/hop.nvim" } },
-    -- },
+    F = {
+      function ()
+        require("hop").hint_char1({ current_line_only = true })
+      end,
+      "Jump current line",
+      { dependencies = { "smoka7/hop.nvim" } },
+    },
     -- ["_f"] = {
     --   "f",
     --   'Escaped normal "f"',
     --   { dependencies = { "smoka7/hop.nvim" } }
     -- },
-    -- t = {
-    --   function ()
-    --     require("hop").hint_char1({
-    --       current_line_only = true,
-    --       hint_offset = -1,
-    --     })
-    --   end,
-    --   "Jump current line",
-    --   { dependencies = { "smoka7/hop.nvim" } },
-    -- },
+    T = {
+      function ()
+        require("hop").hint_char1({
+          current_line_only = true,
+          hint_offset = -1,
+        })
+      end,
+      "Jump current line",
+      { dependencies = { "smoka7/hop.nvim" } },
+    },
     -- ["_t"] = {
     --   "t",
     --   'Escaped normal "t"',
