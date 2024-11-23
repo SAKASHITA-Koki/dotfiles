@@ -39,11 +39,13 @@ export FZF_DEFAULT_OPTS=" \
 function _interactive_cd() {
   local base_dir="${1:-.}"
   base_dir="${base_dir%/}"
-  local directories=$(find "${base_dir}" -type d -maxdepth ${2:-1} | tail -n +2)
-  local directory_names=$(echo "${directories}" | xargs basename)
+  local directories=$(find "${base_dir}" -type d -maxdepth ${3:-1} | tail -n +2 | grep -Ev "/\.")
+  local directory_names=$(echo "${directories}" | sed "s/^\.\///" | sed "s|^${base_dir}\/||")
   local selected_dir
-  selected_dir=$(echo "${directory_names}" | fzf --preview "if [ -d '${base_dir}/{}' ]; then; if [ -d '${base_dir}/{}/.git' ]; then; git -C '${base_dir}/{}' log --pretty=format:'%h %<(60,trunc)%s [%ad] %<(10,trunc)%an' --date=short; else; ls '${base_dir}/{}'; fi; fi;")
-  if [ -d "${base_dir}/${selected_dir}" ]; then
+  selected_dir=$(echo "${directory_names}" | fzf -0 -1 -q "$2" --preview "if [ -d '${base_dir}/{}' ]; then; if [ -d '${base_dir}/{}/.git' ]; then; git -C '${base_dir}/{}' log --pretty=format:'%h %<(60,trunc)%s [%ad] %<(10,trunc)%an' --date=short; else; ls '${base_dir}/{}'; fi; fi;")
+  if [ -z "${selected_dir}" ]; then
+    return 1
+  elif [ -d "${base_dir}/${selected_dir}" ]; then
     cd "${base_dir}/${selected_dir}"
     return 0
   else
@@ -56,13 +58,13 @@ function _interactive_cd() {
 function zd() {
   local DEPTH=3
   if [ "$1" = "/" ]; then
-    _interactive_cd "/" $DEPTH
+    _interactive_cd "/" "" $DEPTH
   elif [ "$1" = "~" ]; then
-    _interactive_cd "$HOME/" $DEPTH
+    _interactive_cd "$HOME/" "" $DEPTH
   else
     local base_dir="${1%/}"
     base_dir="${1:-.}"
-    _interactive_cd "${base_dir}" $DEPTH
+    _interactive_cd "${base_dir}" "" $DEPTH
   fi
 }
 alias zdd='zd ~'
@@ -173,7 +175,9 @@ function colorlist() {
 }
 
 
-alias dot='_interactive_cd "${HOME}/dotfiles/" && $EDITOR'
+function dot() {
+  _interactive_cd "${HOME}/dotfiles/" "$1" 1 && $EDITOR
+}
 
 
 
