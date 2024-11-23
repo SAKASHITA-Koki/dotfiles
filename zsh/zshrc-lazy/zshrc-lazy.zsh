@@ -56,44 +56,44 @@ function _interactive_cd() {
 
 # fuzzy cd
 function zd() {
-  local DEPTH=3
+  local depth=3
   if [ "$1" = "/" ]; then
-    _interactive_cd "/" "" $DEPTH
+    _interactive_cd "/" "" $depth
   elif [ "$1" = "~" ]; then
-    _interactive_cd "$HOME/" "" $DEPTH
+    _interactive_cd "$HOME/" "" $depth
   else
     local base_dir="${1%/}"
     base_dir="${1:-.}"
-    _interactive_cd "${base_dir}" "" $DEPTH
+    _interactive_cd "${base_dir}" "" $depth
   fi
 }
 alias zdd='zd ~'
 
 
-function pr() {
-  local PROJECTDIR="$HOME/Projects/"
+function project() {
+  local project_dir="$HOME/Projects/"
   if [ -z "$1" ]; then
-    _interactive_cd "$PROJECTDIR"
+    _interactive_cd "$project_dir"
     return 0
   else
-    local PROJECTPATH="$HOME/Projects/$1"
-    if [ -e "$PROJECTPATH" ]; then
-      if [ -d "$PROJECTPATH" ]; then
-        cd "$PROJECTPATH"
+    local project_path="$HOME/Projects/$1"
+    if [ -e "$project_path" ]; then
+      if [ -d "$project_path" ]; then
+        cd "$project_path"
         return 0
       else
         echo "$1 is not a directory" >&2
         return 1
       fi
     else
-      local CANDIDATE="$(ls "$PROJECTDIR" | fzf -f "$1" | head -n 1)"
-      if [ ! -z "$CANDIDATE" ]; then
-        local CANDIDATEPATH="${PROJECTDIR}${CANDIDATE}"
-        if [ -d "$CANDIDATEPATH" ]; then
-          cd "$CANDIDATEPATH"
+      local candidate="$(ls "$project_dir" | fzf -f "$1" | head -n 1)"
+      if [ ! -z "$candidate" ]; then
+        local candidate_path="${project_dir}${candidate}"
+        if [ -d "$candidate_path" ]; then
+          cd "$candidate_path"
           return 0
         else
-          echo "$CANDIDATE is not a directory" >&2
+          echo "$candidate is not a directory" >&2
           return 1
         fi
      else
@@ -103,41 +103,45 @@ function pr() {
     fi
   fi
 }
-alias prj='pr'
+alias prj="project"
+alias pr="project"
+alias p="project"
 
-function mkprj() {
-  PROJECTDIR="$HOME/Projects/"
+function make_project() {
+  local project_dir="$HOME/Projects/"
   if [ -z "$1" ]; then
     echo "project name required" >&2
     return 1
   else
-    PROJECTPATH="${PROJECTDIR}$1"
-    if [ -e "$PROJECTPATH" ]; then
+    local project_path="${project_dir}$1"
+    if [ -e "$project_path" ]; then
       echo "given project already exists" >&2
       return 1
     else
-      mkdir "$PROJECTPATH"
-      ln -s "$PROJECTPATH" "$HOME/Desktop/$1"
-      cd "$PROJECTPATH"
+      mkdir "$project_path"
+      ln -s "$project_path" "$HOME/Desktop/$1"
+      cd "$project_path"
       return 0
     fi
   fi
 }
+alias mkprj="make_project"
+alias mkpr="make_project"
+alias mkp="make_project"
+alias mp="make_project"
 
 
 function fuzzy_find() {
-  echo "$(find ${2:-.} -not -path '*/.*' -maxdepth $1 -print 2>/dev/null | fzf -m --preview 'if [ -f {} ]; then bat --color=always "$(echo {} | cut -f 1 -d ":")"; elif [ -d {} ]; then ls {}; else echo "preview unavailable"; fi;')"
+  echo "$(find ${1:-.} -not -path '*/.*' -maxdepth "${2:-3}" -print 2>/dev/null | fzf -m --preview 'if [ -f {} ]; then bat --color=always "$(echo {} | cut -f 1 -d ":")"; elif [ -d {} ]; then ls {}; else echo "preview unavailable"; fi;')"
 }
-function ffd() {
-  fuzzy_find "${1:-3}" "$2"
-}
+alias ffd="ffd"
 
 
 function live_grep() {
-  INITIAL_QUERY=""
-  RG_PREFIX="rg --column --line-number --no-heading --color=always --smart-case "
-  fzf --bind "change:reload:$RG_PREFIX {q} || true" \
-      --ansi --phony --query "$INITIAL_QUERY" \
+  local initial_query=""
+  local rg_prefix="rg --column --line-number --no-heading --color=always --smart-case "
+  fzf --bind "change:reload:${ri_prefix} {q} || true" \
+      --ansi --phony --query "${initial_query}" \
       --preview 'bat --color=always `echo {} | cut -f 1 -d ":"`' \
   | cut -f 1 -d ":"
 }
