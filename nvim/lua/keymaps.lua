@@ -266,6 +266,10 @@ local map = {
         }
       },
     },
+    ["g*"] = {
+      "*''cgn",
+      "Substitute the word under cursor"
+    },
 
     ["<C-s>"] = { ":w<CR>", "Save current file" },
 
