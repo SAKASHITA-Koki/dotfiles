@@ -26,7 +26,8 @@ export FZF_DEFAULT_OPTS=" \
   --cycle \
   --border=rounded \
   --height=75% \
-  --layout=reverse "
+  --layout=reverse \
+  --bind ctrl-a:toggle-all,ctrl-d:deselect-all"
 
 # ghcup-env
 [ -f "${HOME}/.local/share/ghcup/env" ] && source "${HOME}/.local/share/ghcup/env"
