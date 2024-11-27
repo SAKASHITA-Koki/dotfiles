@@ -59,12 +59,15 @@ function zd() {
   local depth=3
   if [ "$1" = "/" ]; then
     _interactive_cd "/" "" $depth
+    return $?
   elif [ "$1" = "~" ]; then
     _interactive_cd "$HOME/" "" $depth
+    return $?
   else
     local base_dir="${1%/}"
     base_dir="${1:-.}"
     _interactive_cd "${base_dir}" "" $depth
+    return $?
   fi
 }
 alias zdd='zd ~'
@@ -74,7 +77,7 @@ function project() {
   local project_dir="$HOME/Projects/"
   if [ -z "$1" ]; then
     _interactive_cd "$project_dir"
-    return 0
+    return $?
   else
     local project_path="$HOME/Projects/$1"
     if [ -e "$project_path" ]; then
@@ -86,32 +89,42 @@ function project() {
         return 1
       fi
     else
-      local candidate="$(ls "$project_dir" | fzf -f "$1" | head -n 1)"
-      if [ ! -z "$candidate" ]; then
-        local candidate_path="${project_dir}${candidate}"
-        if [ -d "$candidate_path" ]; then
-          cd "$candidate_path"
-          return 0
-        else
-          echo "$candidate is not a directory" >&2
-          return 1
-        fi
+      local candidate="$(find "$project_dir" -type d -maxdepth 1 | fzf -f "$1" | head -n 1)"
+      if [ -d "$candidate" ]; then
+        cd "$candidate"
+        return 0
      else
-        echo "no such project exists"
+        echo "no project matched" >&2
         return 1
       fi
     fi
   fi
 }
-alias prj="project"
-alias pr="project"
-alias p="project"
+function prj() {
+  project "$1"
+  return $?
+}
+function pr() {
+  project "$1"
+  return $?
+}
+function p() {
+  project "$1"
+  return $?
+}
 
 function project_edit() {
-  project && $EDITOR
+  project "$1" && $EDITOR
+  return $?
 }
-alias pre="project_edit"
-alias pe="project_edit"
+function pre() {
+  project_edit "$1"
+  return $?
+}
+function pe() {
+  project_edit "$1"
+  return $?
+}
 
 function make_project() {
   local project_dir="$HOME/Projects/"
@@ -131,10 +144,22 @@ function make_project() {
     fi
   fi
 }
-alias mkprj="make_project"
-alias mkpr="make_project"
-alias mkp="make_project"
-alias mp="make_project"
+function mkprj() {
+  make_project "$1"
+  return $?
+}
+function mkpr() {
+  make_project "$1"
+  return $?
+}
+function mkp() {
+  make_project "$1"
+  return $?
+}
+function mp() {
+  make_project "$1"
+  return $?
+}
 
 
 function fuzzy_find() {
@@ -149,7 +174,10 @@ function fuzzy_find() {
     return 1
   fi
 }
-alias ffd="fuzzy_find"
+function ffd() {
+  fuzzy_find "$1"
+  return $?
+}
 
 
 function live_grep() {
@@ -158,21 +186,24 @@ function live_grep() {
       --ansi --phony --query "${1}" \
       --preview 'if [ -n "$(echo {q} | sed "s/^ *//"| sed "s/ *$//")" ]; then; bat --color=always --line-range=$(( ($(echo {} | cut -f 2 -d :) - 5) > 0 ? ($(echo {} | cut -f 2 -d :) - 5) : 0 )): -H $(echo {} | cut -f 2 -d :)  $(echo {} | cut -f 1 -d :); else; bat --color=always $(echo {} | cut -f 1 -d :); fi' | cut -f 1 -d ":"
 }
-alias frg="live_grep"
+function frg() {
+  live_grep "$1"
+  return $?
+}
 
 
 
 alias fzc="git branch --list | cut -c 3- | fzf --preview 'git log -1 --pretty=\"[%cd]%n%n%s%n%b%n%b\" --date=format:\"%Y-%m-%d\" {}; echo \"--------------------------------------------------\"; echo ""; git log --skip=1 --pretty=\"[%cd] %s\" --date=format:\"%Y-%m-%d\" {}' | xargs git checkout"
 
 function branch() {
-  local ___cbr
-  ___cbr=$(git branch --show-current)
-  local ___brs
-  ___brs=$(git branch --list | cut -c 3-)
-  local ___preview
-  ___preview='git log -1 --pretty="[%cd]%n%n%s%n%b" --date=format:"%Y-%m-%d" {}; echo "--------------------------------------------------"; echo ""; git log --skip=1 --pretty="[%cd] %s" --date=format:"%Y-%m-%d" {}'
-  local ___br
-  ___br=$(echo $___brs | fzf --preview $___preview --no-multi --header="Current: ${___cbr}") && git switch $___br
+  local cbr
+  cbr=$(git branch --show-current)
+  local brs
+  brs=$(git branch --list | cut -c 3-)
+  local preview
+  preview='git log -1 --pretty="[%cd]%n%n%s%n%b" --date=format:"%Y-%m-%d" {}; echo "--------------------------------------------------"; echo ""; git log --skip=1 --pretty="[%cd] %s" --date=format:"%Y-%m-%d" {}'
+  local br
+  br=$(echo $brs | fzf --preview $preview --no-multi --header="Current: ${cbr}") && git switch $br
 }
 
 
@@ -194,15 +225,25 @@ function colorlist() {
 
 function dot() {
   _interactive_cd "${HOME}/dotfiles/" "$1" 1
+  return $?
 }
-alias d="dot"
+function d() {
+  dot "$1"
+  return $?
+}
 
 function dot_edit() {
-  dot && $EDITOR
+  dot "$1" && $EDITOR
 }
-alias dote="dot_edit"
-alias dte="dot_edit"
-alias de="dot_edit"
+function dote() {
+  dot_edit "$1"
+}
+function dte() {
+  dot_edit "$1"
+}
+function de() {
+  dot_edit "$1"
+}
 
 
 
