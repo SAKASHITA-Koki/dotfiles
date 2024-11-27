@@ -107,6 +107,12 @@ alias prj="project"
 alias pr="project"
 alias p="project"
 
+function project_edit() {
+  project && $EDITOR
+}
+alias pre="project_edit"
+alias pe="project_edit"
+
 function make_project() {
   local project_dir="$HOME/Projects/"
   if [ -z "$1" ]; then
@@ -187,8 +193,16 @@ function colorlist() {
 
 
 function dot() {
-  _interactive_cd "${HOME}/dotfiles/" "$1" 1 && $EDITOR
+  _interactive_cd "${HOME}/dotfiles/" "$1" 1
 }
+alias d="dot"
+
+function dot_edit() {
+  dot && $EDITOR
+}
+alias dote="dot_edit"
+alias dte="dot_edit"
+alias de="dot_edit"
 
 
 
