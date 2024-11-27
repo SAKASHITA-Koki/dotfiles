@@ -14,4 +14,4 @@ for file in <files>; do; rm "$file"; done;
 
 
 
-$ files: find . -maxdepth 2 -type f --- --multi --expand
+$ files: find . -maxdepth 2 -type f -not -path "*/.*" --- --multi --expand
