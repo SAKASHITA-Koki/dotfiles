@@ -21,6 +21,20 @@ for file in $(find . -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "
 for file in <files>; do; magick "$file" -trim +repage "${file%/*}/<prefix>${file##*/}"; done;
 
 
+# add filenames text onto their respective images
+for file in <files>; do; magick "$file" -font "Noto-Sans-JP-Medium" -pointsize <pointsize> -gravity <gravity> -fill <color> -draw "text 0,0 $(basename "${file}")" "${file%/*}/<prefix>${file##*/}"; done;
+
+
+# add sed-processed filenames text onto their respective images
+for file in <files>; do; local file_basename="$(basename "${file}")"; file_basename="${file_basename%.*}"; magick "$file" -font "Noto-Sans-JP-Medium" -pointsize "<pointsize>" -gravity "<gravity>" -fill "<color>" -draw "text 0,0 $(echo "${file_basename}" | sed -e "s|<text_pattern>|<text_replace>|")" "${file%/*}/<prefix>${file##*/}"; done;
+
+
 
 
 $ files: find . \( -maxdepth 2 -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" \) --- --multi --expand
+
+$ pointsize: echo -e "16\n24\n32\n40\n48\n56\n64\n72\n80\n96\n128\n160\n256"
+
+$ gravity: echo -e "center\nnorth\nnortheast\neast\nsoutheast\nsouth\nsouthwest\nwest\nnorthwest"
+
+$ color: echo -e "black\nsilver\ngray\nwhite\nred\npurple\nmagenta\ngreen\nlime\nyellow\nblue\ncyan"
