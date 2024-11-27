@@ -132,18 +132,25 @@ alias mp="make_project"
 
 
 function fuzzy_find() {
-  echo "$(find ${1:-.} -not -path '*/.*' -maxdepth "${2:-3}" -print 2>/dev/null | fzf -m --preview 'if [ -f {} ]; then bat --color=always "$(echo {} | cut -f 1 -d ":")"; elif [ -d {} ]; then ls {}; else echo "preview unavailable"; fi;')"
+  local base_dir="${1:-.}"
+  base_dir="${base_dir%/}"
+  local files=$(find "${1:-.}" -not -path '*/.*' -maxdepth "${2:-3}" -print 2>/dev/null | tail -n +2 | sed "s/^\.\///" | sed "s|^${base_dir}\/||")
+  local selected="$(echo $files | fzf +m --preview "if [ -f ${base_dir}/{} ]; then; bat --color=always ${base_dir}/{}; elif [ -d {} ]; then; ls ${base_dir}/{}; else; echo 'preview unavailable'; fi;")"
+  if [ -e "${selected}" ]; then
+    echo "${base_dir}/${selected}"
+    return 0
+  else;
+    return 1
+  fi
 }
-alias ffd="ffd"
+alias ffd="fuzzy_find"
 
 
 function live_grep() {
-  local initial_query=""
   local rg_prefix="rg --column --line-number --no-heading --color=always --smart-case "
-  fzf --bind "change:reload:${ri_prefix} {q} || true" \
-      --ansi --phony --query "${initial_query}" \
-      --preview 'bat --color=always `echo {} | cut -f 1 -d ":"`' \
-  | cut -f 1 -d ":"
+  fzf --bind "change:reload:${rg_prefix} {q} || true" \
+      --ansi --phony --query "${1}" \
+      --preview 'if [ -n "$(echo {q} | sed "s/^ *//"| sed "s/ *$//")" ]; then; bat --color=always --line-range=$(( ($(echo {} | cut -f 2 -d :) - 5) > 0 ? ($(echo {} | cut -f 2 -d :) - 5) : 0 )): -H $(echo {} | cut -f 2 -d :)  $(echo {} | cut -f 1 -d :); else; bat --color=always $(echo {} | cut -f 1 -d :); fi' | cut -f 1 -d ":"
 }
 alias frg="live_grep"
 
