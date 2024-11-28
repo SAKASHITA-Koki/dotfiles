@@ -247,6 +247,22 @@ function de() {
 }
 
 
+function queried_navi() {
+  if [ $# -eq 0 ]; then
+    navi
+  else
+    local query
+    read -r query <<< "$*"
+    navi -q "$query"
+  fi
+}
+function nv() {
+  queried_navi "${*}"
+}
+function q() {
+  queried_navi "${*}"
+}
+
 
 # dispatch notification on mac
 if [[ "${OSTYPE}" == "darwin"* ]]; then
