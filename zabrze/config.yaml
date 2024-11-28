@@ -27,9 +27,6 @@ abbrevs:
     abbr: n
     snippet: nvim
 
-  - name: nvim-nv
-    abbr: nv
-    snippet: nvim
 
   # ------------------------------
   # variables
