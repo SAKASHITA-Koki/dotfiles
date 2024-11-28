@@ -27,7 +27,7 @@ git reset --hard "<commit_hash>"
 
 
 
-$ branch: git branch | sed "s/^[ \t]*//;s/[ \t]*$//"
+$ branch: git branch | sed -e "s/[[:space:]]*\*\{0,1\}[[:space:]]*\(.*\)[[:space:]]*/\1/"
 
 $ git_files : git ls-files --- --preview 'bat --style=numbers --color=always --line-range :500 {}'
 
