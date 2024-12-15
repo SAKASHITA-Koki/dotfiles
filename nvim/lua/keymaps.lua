@@ -131,44 +131,13 @@ local map = {
     M = { "`", "Jump" },
     ["]]"] = { "<C-i>", "Goto newer position in jump list" },
     ["[["] = { "<C-o>", "Goto older position in jump list" },
-    -- f = {
-    --   function ()
-    --     require("hop").hint_char1({ current_line_only = true })
-    --   end,
-    --   "Jump",
-    --   { dependencies = { "smoka7/hop.nvim" } },
-    -- },
-    -- ["_f"] = { "f", 'Escaped normal "f"', { dependencies = { "smoka7/hop.nvim" } } },
-    ["<C-f>"] = {
-      function ()
-        require("hop").hint_char2({ current_line_only = true, multi_windows = true })
-      end,
-      "Jump",
-      { dependencies = { "smoka7/hop.nvim" } },
-    },
     F = {
       function ()
-        require("hop").hint_char1({ current_line_only = false, multi_windows = true })
+        require("hop").hint_char2({ current_line_only = false, multi_windows = false })
       end,
       "Jump across windows",
       { dependencies = { "smoka7/hop.nvim" } },
     },
-    -- ["<C-S-f>"] = {
-    --   function ()
-    --     require("hop").hint_char2({ current_line_only = false, multi_windows = true })
-    --   end,
-    --   "Jump across windows",
-    --   { dependencies = { "smoka7/hop.nvim" } },
-    -- },
-    -- ["_F"] = { "F", 'Escaped normal "F"', { dependencies = { "smoka7/hop.nvim" } } },
-    -- t = {
-    --   function ()
-    --     require("hop").hint_char1({ current_line_only = true, hint_offset = -1 })
-    --   end,
-    --   "Jump",
-    --   { dependencies = { "smoka7/hop.nvim" } },
-    -- },
-    -- ["_t"] = { "t", 'Escaped normal "t"', { dependencies = { "smoka7/hop.nvim" } } },
 
     p = {
       "<Plug>(YankyPutAfter)",
