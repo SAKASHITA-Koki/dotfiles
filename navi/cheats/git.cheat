@@ -7,6 +7,12 @@ git switch "<branch>"
 # Remove branch
 git branch -d "<branch>"
 
+# Edit latest commit messasge
+git --amend -m "<message>"
+
+# Start interactive rebase
+git rebase -i "<commit_hash>^"
+
 # Take "our" changes, discard "theirs" to resolve conflict
 git checkout --ours "<diffs>"
 
