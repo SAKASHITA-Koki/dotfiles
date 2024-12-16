@@ -266,7 +266,7 @@ local map = {
       "Find buffer",
       { dependencies = { "nvim-telescope/telescope.nvim" } },
     },
-    ["?"] = {
+    ["<HEADER>h"] = {
       function () require("telescope.builtin").help_tags() end,
       "Search help",
       { dependencies = { "nvim-telescope/telescope.nvim" } },
@@ -343,21 +343,40 @@ local map = {
       function () vim.diagnostic.goto_prev({ float = true }) end,
       "Goto previous diagnostic"
     },
+    -- ["<LEADER><LEADER>"] = {
+    --   function ()
+    --     local diagnostics = vim.diagnostic.get(0)
+    --     local cursor = vim.api.nvim_win_get_cursor(0)
+    --     local line = cursor[1] - 1
+    --     local column = cursor[2]
+    --     for _, diagnostic in ipairs(diagnostics) do
+    --       local one_line = (diagnostic.lnum == diagnostic.end_lnum) and diagnostic.lnum == line and diagnostic.col <= column and column <= diagnostic.end_col
+    --       local start = diagnostic.lnum == line and diagnostic.end_lnum < line and diagnostic.col <= column
+    --       local end_ = diagnostic.lnum < line and diagnostic.end_lnum == line and column <= diagnostic.end_col
+    --       if one_line or start or end_ then
+    --         vim.diagnostic.open_float()
+    --         return
+    --       end
+    --     end
+    --     local win_config = vim.api.nvim_win_get_config(0)
+    --     local is_hover = win_config.zindex ~= nil and win_config.zindex > 0
+    --     if is_hover then
+    --       vim.api.nvim_win_close(0, false)
+    --     else
+    --       vim.lsp.buf.hover()
+    --     end
+    --   end,
+    --   "Open diagnostic or hint in float window"
+    -- },
     ["<LEADER><LEADER>"] = {
       function ()
-        local diagnostics = vim.diagnostic.get(0)
-        local cursor = vim.api.nvim_win_get_cursor(0)
-        local line = cursor[1] - 1
-        local column = cursor[2]
-        for _, diagnostic in ipairs(diagnostics) do
-          local one_line = (diagnostic.lnum == diagnostic.end_lnum) and diagnostic.lnum == line and diagnostic.col <= column and column <= diagnostic.end_col
-          local start = diagnostic.lnum == line and diagnostic.end_lnum < line and diagnostic.col <= column
-          local end_ = diagnostic.lnum < line and diagnostic.end_lnum == line and column <= diagnostic.end_col
-          if one_line or start or end_ then
-            vim.diagnostic.open_float()
-            return
-          end
-        end
+        vim.cmd([[Lspsaga peek_definition]])
+      end,
+      "Peek definition",
+      { dependencies = { "nvimdev/lspsaga.nvim"} },
+    },
+    ["?"] = {
+      function ()
         local win_config = vim.api.nvim_win_get_config(0)
         local is_hover = win_config.zindex ~= nil and win_config.zindex > 0
         if is_hover then
@@ -366,7 +385,7 @@ local map = {
           vim.lsp.buf.hover()
         end
       end,
-      "Open diagnostic or hint in float window"
+      "Open/close LSP hint floating window"
     },
 
     -- ["<LEADER>g"] = {

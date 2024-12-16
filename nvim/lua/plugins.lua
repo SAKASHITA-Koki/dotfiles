@@ -557,7 +557,12 @@ local spec = {
         auto_close = true,
         close_after_jump = true,
         layout = "float",
-      }
+      },
+      definition = {
+        keys = {
+          quit = "q",
+        },
+      },
     },
   },
 
