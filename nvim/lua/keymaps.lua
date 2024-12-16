@@ -140,22 +140,22 @@ local map = {
     },
 
     p = {
-      "<Plug>(YankyPutAfter)",
+      "<Plug>(YankyPutAfter)`]",
       "Put after",
       { dependencies = { "gbprod/yanky.nvim" }},
     },
     P = {
-      "<Plug>(YankyPutBefore)",
+      "<Plug>(YankyPutBefore)`[",
       "Put before",
       { dependencies = { "gbprod/yanky.nvim" }},
     },
     ["<C-p>"] = {
-      "<Plug>(YankyPreviousEntry)",
+      "<Plug>(YankyPreviousEntry)`]",
       "Yanky previous",
       { dependencies = { "gbprod/yanky.nvim" }},
     },
     ["<C-S-p>"] = {
-      "<Plug>(YankyNextEntry)",
+      "<Plug>(YankyNextEntry)`]",
       "Yanky next",
       { dependencies = { "gbprod/yanky.nvim" }},
     },
@@ -405,7 +405,7 @@ local map = {
     ["<C-,>"] = { "<ESC>mzA,<ESC>`za", 'Append "," to current line' },
     ["<C-;>"] = { "<ESC>mzA;<ESC>`za", 'Append ";" to current line' },
 
-    ["<C-p>"] = { "<ESC>p`[i", "p paste in insert mode" },
+    ["<C-p>"] = { "<ESC>p`]a", "p paste in insert mode" },
     ["<C-S-p>"] = { "<ESC>P`[i", "P paste in insert mode" },
 
 
