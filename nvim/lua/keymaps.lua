@@ -375,6 +375,21 @@ local map = {
     ["q?"] = { "", "Disable command history" },
     ["q/"] = { "", "Disable command history" },
 
+    gn = {
+      function ()
+        require("gitsigns").next_hunk()
+      end,
+      "Jump to the next hunk",
+      { dependencies = { "lewis6991/gitsigns.nvim" } }
+    },
+    gN = {
+      function ()
+        require("gitsigns").prev_hunk()
+      end,
+      "Jump to the previous hunk",
+      { dependencies = { "lewis6991/gitsigns.nvim" } }
+    },
+
   },
 
 
