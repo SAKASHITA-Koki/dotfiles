@@ -425,6 +425,8 @@ local map = {
     -- Move selected block
     ["<C-j>"] = { '"zx"zp`[V`]', "Move selected block down" },
     ["<C-k>"] = { '"zx<UP>"zP`[V`]', "Move selected block up" },
+
+    y = { "y`]", "Yank the selected block" },
   },
 
 
