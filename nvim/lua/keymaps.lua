@@ -201,7 +201,6 @@ local map = {
     -- Join / Split
     gj = {
       function ()
-        -- require("treesj").split()
         local langs = require("treesj.langs")["presets"]
         if langs[vim.bo.filetype] then
           require("treesj").split()
@@ -219,7 +218,6 @@ local map = {
     },
     gk = {
       function ()
-        -- require("treesj").join()
         local langs = require("treesj.langs")["presets"]
         if langs[vim.bo.filetype] then
           require("treesj").join()
@@ -320,21 +318,6 @@ local map = {
       "Open lazygit",
       { dependencies = { "akinsho/toggleterm.nvim" } },
     },
-    -- ["<LEADER>c"] = {
-    --   function ()
-    --     local current_file_path = vim.fn.expand("%")
-    --     vim.cmd("Git add " .. current_file_path)
-    --     local timer = vim.uv.new_timer()
-    --     timer:start(100, 0, function ()
-    --       require("configs/toggleterm").lazygit_auto_commit:toggle()
-    --     end)
-    --   end,
-    --   "Open lazygit",
-    --   { dependencies = {
-    --     "akinsho/toggleterm.nvim",
-    --     "dinhhuy258/git.nvim",
-    --   } },
-    -- },
     ["<C-n>"] = {
       function () vim.diagnostic.goto_next({ float = true }) end,
       "Goto next diagnostic"
@@ -343,31 +326,6 @@ local map = {
       function () vim.diagnostic.goto_prev({ float = true }) end,
       "Goto previous diagnostic"
     },
-    -- ["<LEADER><LEADER>"] = {
-    --   function ()
-    --     local diagnostics = vim.diagnostic.get(0)
-    --     local cursor = vim.api.nvim_win_get_cursor(0)
-    --     local line = cursor[1] - 1
-    --     local column = cursor[2]
-    --     for _, diagnostic in ipairs(diagnostics) do
-    --       local one_line = (diagnostic.lnum == diagnostic.end_lnum) and diagnostic.lnum == line and diagnostic.col <= column and column <= diagnostic.end_col
-    --       local start = diagnostic.lnum == line and diagnostic.end_lnum < line and diagnostic.col <= column
-    --       local end_ = diagnostic.lnum < line and diagnostic.end_lnum == line and column <= diagnostic.end_col
-    --       if one_line or start or end_ then
-    --         vim.diagnostic.open_float()
-    --         return
-    --       end
-    --     end
-    --     local win_config = vim.api.nvim_win_get_config(0)
-    --     local is_hover = win_config.zindex ~= nil and win_config.zindex > 0
-    --     if is_hover then
-    --       vim.api.nvim_win_close(0, false)
-    --     else
-    --       vim.lsp.buf.hover()
-    --     end
-    --   end,
-    --   "Open diagnostic or hint in float window"
-    -- },
     ["<LEADER><LEADER>"] = {
       function ()
         vim.cmd([[Lspsaga peek_definition]])
@@ -388,11 +346,6 @@ local map = {
       "Open/close LSP hint floating window"
     },
 
-    -- ["<LEADER>g"] = {
-    --   ":1ToggleTerm<CR>",
-    --   "Toggle lazygit",
-    --   { dependencies = { "akinsho/toggleterm.nvim" } },
-    -- },
 
     ["|"] = {
       ":ToggleHLChunk<CR>",
@@ -419,37 +372,12 @@ local map = {
     ["<C-k>"] = { "<ESC>O", "Appent a new line above the current line" },
     ["<C-l>"] = { "<ESC>A", "Move cursor to the end of current line" },
 
-    -- [",,"] = { "<ESC>mzA,<ESC>`za", 'Append "," to current line' },
-    -- [";;"] = { "<ESC>mzA;<ESC>`za", 'Append ";" to current line' },
     ["<C-,>"] = { "<ESC>mzA,<ESC>`za", 'Append "," to current line' },
     ["<C-;>"] = { "<ESC>mzA;<ESC>`za", 'Append ";" to current line' },
 
     ["<C-p>"] = { "<ESC>p`]a", "p paste in insert mode" },
     ["<C-S-p>"] = { "<ESC>P`[i", "P paste in insert mode" },
 
-
-    -- ["<Tab>"] = {
-    --   function ()
-    --     local ls = require("luasnip")
-    --     if ls.expand_or_jumpable() then
-    --       ls.expand_or_jump()
-    --     else
-    --       vim.api.nvim_feedkeys(
-    --         vim.api.nvim_replace_termcodes("\t", true, true, true),
-    --         "i",
-    --         true
-    --       )
-    --     end
-    --   end,
-    --   "Luasnip: Super-tab",
-    --   { noremap = false }
-    -- },
-    -- ["<S-Tab>"] = {
-    --   function ()
-    --     require("luasnip").jump(-1)
-    --   end,
-    --   "Luasnip: Jump backwards"
-    -- }
   },
 
 
@@ -510,11 +438,6 @@ local map = {
       "Jump current line",
       { dependencies = { "smoka7/hop.nvim" } },
     },
-    -- ["_f"] = {
-    --   "f",
-    --   'Escaped normal "f"',
-    --   { dependencies = { "smoka7/hop.nvim" } }
-    -- },
     T = {
       function ()
         require("hop").hint_char1({
@@ -525,11 +448,6 @@ local map = {
       "Jump current line",
       { dependencies = { "smoka7/hop.nvim" } },
     },
-    -- ["_t"] = {
-    --   "t",
-    --   'Escaped normal "t"',
-    --   { dependencies = { "smoka7/hop.nvim" } },
-    -- },
 
     H = { "^", "Move cursor to the start of current line" },
     L = { "$", "Move cursor to the end of current line" },
