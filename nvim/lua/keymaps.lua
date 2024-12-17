@@ -278,7 +278,7 @@ local map = {
       "Find buffer",
       { dependencies = { "nvim-telescope/telescope.nvim" } },
     },
-    ["<HEADER>h"] = {
+    ["<LEADER>h"] = {
       function () require("telescope.builtin").help_tags() end,
       "Search help",
       { dependencies = { "nvim-telescope/telescope.nvim" } },
