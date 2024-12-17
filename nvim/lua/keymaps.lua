@@ -1,3 +1,5 @@
+local commands = require("libs.commands")
+
 
 local map = {
 
@@ -164,7 +166,7 @@ local map = {
     ["+"] = { "<C-a>", "Increment" },
     ["-"] = { "<C-x>", "Decrement" },
 
-    ["__"] = {
+    ["*"] = {
       function ()
         vim.fn.setreg("/", vim.fn.expand("<cword>"))
         vim.o.hlsearch = true
@@ -236,6 +238,18 @@ local map = {
     ["g*"] = {
       "*''cgn",
       "Substitute the word under cursor"
+    },
+    ["<C-,>"] = {
+      function ()
+        commands.toggleCharAtEndOfLine(",")
+      end,
+      'Append "," to the current line',
+    },
+    ["<C-;>"] = {
+      function ()
+        commands.toggleCharAtEndOfLine(";")
+      end,
+      'Append ";" to the current line',
     },
 
     ["<C-s>"] = { ":w<CR>", "Save current file" },
@@ -372,8 +386,18 @@ local map = {
     ["<C-k>"] = { "<ESC>O", "Appent a new line above the current line" },
     ["<C-l>"] = { "<ESC>A", "Move cursor to the end of current line" },
 
-    ["<C-,>"] = { "<ESC>mzA,<ESC>`za", 'Append "," to current line' },
-    ["<C-;>"] = { "<ESC>mzA;<ESC>`za", 'Append ";" to current line' },
+    ["<C-,>"] = {
+      function ()
+        commands.toggleCharAtEndOfLine(",")
+      end,
+      'Append "," to current line',
+    },
+    ["<C-;>"] = {
+      function ()
+        commands.toggleCharAtEndOfLine(";")
+      end,
+      'Append ";" to current line',
+    },
 
     ["<C-p>"] = { "<ESC>p`]a", "p paste in insert mode" },
     ["<C-S-p>"] = { "<ESC>P`[i", "P paste in insert mode" },
