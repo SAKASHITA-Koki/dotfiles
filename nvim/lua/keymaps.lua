@@ -131,8 +131,10 @@ local map = {
 
     -- Jump
     M = { "`", "Jump" },
-    ["]]"] = { "<C-i>", "Goto newer position in jump list" },
-    ["[["] = { "<C-o>", "Goto older position in jump list" },
+    ["<C-[>"] = { "`[", "Jump to begging of previously changed or yanked text" },
+    ["<C-]>"] = { "`]", "Jump to end of previously changed or yanked text" },
+    -- ["{"] = { "<C-o>", "Jump to older position in jump list" },
+    -- ["}"] = { "<C-i>", "Jump to newer position in jump list" },
     F = {
       function ()
         require("hop").hint_char2({ current_line_only = false, multi_windows = false })
