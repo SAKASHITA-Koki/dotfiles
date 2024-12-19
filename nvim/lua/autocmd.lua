@@ -4,11 +4,10 @@ local id = vim.api.nvim_create_augroup('MyAutocmdGroup', { clear = true })
 
 
 autocmd(
-  { 'VimEnter', 'WinEnter', 'WinResized', 'VimResized' },
+  { "VimResized", "WinEnter", "WinResized", "BufEnter" },
   {
     group = id,
-    -- pattern = { '*' },
-    desc = 'keep the cursor in the middle of the window',
+    desc = "Keep the cursor in the middle of the window",
     callback = function()
       local winid = vim.api.nvim_get_current_win()
       local height = vim.fn.winheight(winid)
