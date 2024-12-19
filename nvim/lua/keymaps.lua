@@ -376,6 +376,7 @@ local map = {
     },
     ["q?"] = { "", "Disable command history" },
     ["q/"] = { "", "Disable command history" },
+    x = { '"_x', "Delete a character without saving it to any register" },
 
     gn = {
       function ()
