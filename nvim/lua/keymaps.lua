@@ -402,6 +402,14 @@ local map = {
     ["<C-j>"] = { "<ESC>o", "Append a new line below the current line" },
     ["<C-k>"] = { "<ESC>O", "Appent a new line above the current line" },
     ["<C-l>"] = { "<ESC>A", "Move cursor to the end of current line" },
+    ["<C-S-j>"] = {
+      "<ESC>mzo<ESC>`za",
+      "Append a new line below the current line without moving cursor",
+    },
+    ["<C-S-k>"] = {
+      "<ESC>mzO<ESC>`za",
+      "Append a new line above the current line without moving cursor",
+    },
 
     ["<C-,>"] = {
       function ()
