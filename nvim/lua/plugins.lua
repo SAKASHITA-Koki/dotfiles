@@ -191,7 +191,7 @@ local spec = {
     "norcalli/nvim-colorizer.lua",
     enabled = not is_vscode,
     lazy = true,
-    event = 'BufEnter',
+    event = "BufEnter",
     opts = {},
   },
 
@@ -349,9 +349,9 @@ local spec = {
     event = "VeryLazy",
     opts = {
       mappings = {
-        toggle = '',
-        split = '',
-        join = '',
+        toggle = "",
+        split = "",
+        join = "",
       }
     }
   },
@@ -674,10 +674,10 @@ local spec = {
       },
       -- event_handlers = {
       --   {
-      --     event = 'after_render',
+      --     event = "after_render",
       --     handler = function ()
-      --       local state = require('neo-tree.sources.manager').get_state('filesystem')
-      --       if not require('neo-tree.sources.common.preview').is_active() then
+      --       local state = require("neo-tree.sources.manager").get_state("filesystem")
+      --       if not require("neo-tree.sources.common.preview").is_active() then
       --         state.config = { use_float = true }
       --         state.commands.preview(state)
       --       end
