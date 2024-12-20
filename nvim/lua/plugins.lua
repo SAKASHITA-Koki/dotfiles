@@ -17,7 +17,8 @@ local spec = {
     "nvim-lualine/lualine.nvim",
     enabled = not is_vscode,
     dependencies = {
-      "nvim-tree/nvim-web-devicons"
+      "nvim-tree/nvim-web-devicons",
+      "folke/noice.nvim",
     },
     config = function ()
       require("configs/lualine")
@@ -712,6 +713,59 @@ local spec = {
       "nvim-tree/nvim-web-devicons",
       "MunifTanjim/nui.nvim",
     },
+  },
+
+  {
+    "folke/noice.nvim",
+    event = "VeryLazy",
+    opts = {
+      presets = {
+        bottom_search = false,
+        command_palette = true,
+        long_message_to_split = true,
+        inc_rename = false,
+        lsp_doc_border = false,
+      },
+    },
+    dependencies = {
+      "MunifTanjim/nui.nvim",
+      "rcarriga/nvim-notify",
+      "hrsh7th/nvim-cmp",
+    }
+  },
+
+  {
+    "rcarriga/nvim-notify",
+    event = "VeryLazy",
+    lazy = true,
+    opts = {
+      render = "minimal",
+      stages = "static",
+      timeout = 1500,
+    },
+    config = function (_, opts)
+      local highlight = {
+        NotifyERRORBorder = { link = "DiagnosticError" },
+        NotifyWARNBorder = { link = "DiagnosticWarn" },
+        NotifyINFOBorder = { link = "Comment" },
+        NotifyDEBUGBorder = { link = "DiagnosticHint" },
+        NotifyTRACEBorder = { link = "DiagnosticHint" },
+        NotifyERRORIcon = { link = "DiagnosticError" },
+        NotifyWARNIcon = { link = "DiagnosticWarn" },
+        NotifyINFOIcon = { link = "Comment" },
+        NotifyDEBUGIcon = { link = "DiagnosticHint" },
+        NotifyTRACEIcon = { link = "DiagnosticHint" },
+        NotifyERRORTitle = { link = "DiagnosticError" },
+        NotifyWARNTitle = { link = "DiagnosticWarn" },
+        NotifyINFOTitle = { link = "Comment" },
+        NotifyDEBUGTitle = { link = "DiagnosticHint" },
+        NotifyTRACETitle = { link = "DiagnosticHint" },
+      }
+      for name, config in pairs(highlight) do
+        vim.api.nvim_set_hl(0, name, config)
+      end
+      require("notify").setup(opts)
+    end
   },
 
   {

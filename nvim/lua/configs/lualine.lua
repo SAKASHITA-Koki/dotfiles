@@ -37,6 +37,11 @@ require("lualine").setup({
         colored = true,
         source = { "nvim-lsp" },
       },
+      {
+        require("noice").api.statusline.mode.get,
+        cond = require("noice").api.statusline.mode.has,
+        color = { fg = "#89b8c2" },
+      },
     },
     lualine_x = {
       {

@@ -14,15 +14,19 @@ local custom = {
   DiagnosticHint = { fg = "#6d7089" },
   DiagnosticUnderlineHint = { fg = "#6d7089", sp = "#6d7089", underline = true, bold = true },
   DiagnosticVirtualTextHint = { fg = "#6d7089" },
+  DiagnosticSignHint = { fg = "#6d7089" },
   DiagnosticInfo = { fg = "#89b8c2" },
   DiagnosticUnderlineInfo = { fg = "#89b8c2", sp = "#89b8c2", underline = true, bold = true },
   DiagnosticVirtualTextInfo = { fg = "#697f85" },
+  DiagnosticSignInfo = { fg = "#89b8c2" },
   DiagnosticWarn = { fg = "#e2a478" },
   DiagnosticUnderlineWarn = { fg = "#e2a478", sp = "#e2a478", underline = true, bold = true },
   DiagnosticVirtualTextWarn = { fg = "#755b4b" },
+  DiagnosticSignWarn = { fg = "#e2a478" },
   DiagnosticError = { fg = "#e27878" },
   DiagnosticUnderlineError = { fg = "#e27878", sp = "#e27878", underline = true, bold = true },
   DiagnosticVirtualTextError = { fg = "#795759" },
+  DiagnosticSignError = { fg = "#e27878" },
 }
 
 
