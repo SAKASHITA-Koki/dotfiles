@@ -20,7 +20,7 @@ git checkout --ours "<diffs>"
 git checkout --theirs "<diffs>"
 
 # Show the change history for a specific file
-git log -p -- "<git_files>"
+git log -p -- "<git_file>"
 
 # Revert all changes to the last commit
 git reset --hard
@@ -35,7 +35,10 @@ git reset --hard "<commit_hash>"
 
 $ branch: git branch | sed -e "s/[[:space:]]*\*\{0,1\}[[:space:]]*\(.*\)[[:space:]]*/\1/"
 
-$ git_files : git ls-files --- --preview 'bat --style=numbers --color=always --line-range :500 {}'
+$ git_file : git ls-files --- --preview 'bat --style=numbers --color=always {}'
+
+$ git_files : git ls-files --- --multi --expand --preview 'bat --style=numbers --color=always {}'
+
 
 $ diffs: git diff --name-only --diff-filter=U --- --multi --preview 'bat --style=numbers --color=always --line-range :500 {}'
 
