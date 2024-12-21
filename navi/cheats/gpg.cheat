@@ -1,11 +1,11 @@
 % gpg
-# list gpg keys
+# List gpg keys
 gpg --list-secret-keys --keyid-format LONG
 
-# encrypt file
+# Encrypt file
 gpg --output "<input_file>.encrypted.gpg" --encrypt --recipient "${mail}" "<input_file>"
 
-# decrypt file
+# Decrypt file
 gpg --output "<input_file>.decrypted.gpg" --decrypt --recipient "${mail}" "<input_file>"
 
 
