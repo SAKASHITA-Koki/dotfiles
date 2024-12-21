@@ -16,6 +16,9 @@ git rebase -i "<commit_hash>^"
 # Show the change history for a specific file
 git log -p -- "<git_file>"
 
+# Restore a specified commit state
+git restore -s "<commit_hash>" .
+
 # Restore changes to a specific file to the last commit
 project="$(git rev-parse --show-toplevel)"; for file in <modified_files>; do; file="$(grealpath --relative-to=$(pwd) $project/$file)"; git restore --staged "$file"; git restore -s HEAD "$file"; done
 
