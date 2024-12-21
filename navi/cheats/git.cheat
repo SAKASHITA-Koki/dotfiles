@@ -39,6 +39,7 @@ $ git_file : git ls-files --- --preview 'bat --style=numbers --color=always {}'
 
 $ git_files : git ls-files --- --multi --expand --preview 'bat --style=numbers --color=always {}'
 
+$ modified_files : git status --porcelain | grep -E "^([MTADC\?].)|(.[MTADC\?])" | awk '{ print $2 }' --- --multi --expand --preview 'bat --style=numbers --color=always "$(grealpath --relative-to=$(pwd) $(git rev-parse --show-toplevel)/$(echo {}))"'
 
 $ diffs: git diff --name-only --diff-filter=U --- --multi --preview 'bat --style=numbers --color=always --line-range :500 {}'
 
