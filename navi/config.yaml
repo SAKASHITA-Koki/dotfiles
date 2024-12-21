@@ -17,6 +17,7 @@ style:
 finder:
   command: fzf # equivalent to the --finder option
   overrides: --with-nth 2,1,3
+  overrides_var: --no-select-1
   # overrides_var: --tac # equivalent to the --fzf-overrides-var option
 
 cheats:
