@@ -19,7 +19,7 @@ git log -p -- "<git_file>"
 # Restore a specified commit state
 git restore -s "<commit_hash>" .
 
-# Restore changes to a specific file to the last commit
+# Restore specified files to the last commit state
 project="$(git rev-parse --show-toplevel)"; for file in <modified_files>; do; file="$(grealpath --relative-to=$(pwd) $project/$file)"; git restore --staged "$file"; git restore -s HEAD "$file"; done
 
 # Take "our" changes, discard "theirs" to resolve conflict
