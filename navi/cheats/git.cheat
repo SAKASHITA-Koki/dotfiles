@@ -13,12 +13,6 @@ git --amend -m "<message>"
 # Start interactive rebase
 git rebase -i "<commit_hash>^"
 
-# Take "our" changes, discard "theirs" to resolve conflict
-git restore --ours "<diffs>"
-
-# Take "their" changes, discard "ours" to resolve conflict
-git restore --theirs "<diffs>"
-
 # Show the change history for a specific file
 git log -p -- "<git_file>"
 
@@ -31,6 +25,12 @@ project="$(git rev-parse --show-toplevel)"; for file in <modified_files>; do; fi
 # Restore a specific commit
 git reset --hard "<commit_hash>"
 
+# Take "our" changes, discard "theirs" to resolve conflict
+for file in <conflicting_files>; do; git restore --ours "$file"; done
+
+# Take "their" changes, discard "ours" to resolve conflict
+for file in <conflicting_files>; do; git restore --theirs "$file"; done
+
 
 
 $ branch: git branch | sed -e "s/[[:space:]]*\*\{0,1\}[[:space:]]*\(.*\)[[:space:]]*/\1/"
@@ -41,6 +41,6 @@ $ git_files : git ls-files --- --multi --expand --preview 'bat --style=numbers -
 
 $ modified_files : git status --porcelain | grep -E "^([MTADC\?].)|(.[MTADC\?])" | awk '{ print $2 }' --- --multi --expand --preview 'bat --style=numbers --color=always "$(grealpath --relative-to=$(pwd) $(git rev-parse --show-toplevel)/$(echo {}))"'
 
-$ diffs: git diff --name-only --diff-filter=U --- --multi --preview 'bat --style=numbers --color=always --line-range :500 {}'
+$ conflicting_files: git diff --name-only --diff-filter=U --- --multi --expand --preview 'bat --style=numbers --color=always'
 
 $ commit_hash : git log --pretty=format:'%h %<(60,trunc)%s [%ad] %<(10,trunc)%an' --date=short --- --preview "echo {} | cut -d ' ' -f 1 | xargs git show --color=always" --map "cut -d ' ' -f 1"
