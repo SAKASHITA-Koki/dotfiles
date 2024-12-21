@@ -16,14 +16,8 @@ git rebase -i "<commit_hash>^"
 # Show the change history for a specific file
 git log -p -- "<git_file>"
 
-# Revert all changes to the last commit
-git reset --hard
-
 # Restore changes to a specific file to the last commit
 project="$(git rev-parse --show-toplevel)"; for file in <modified_files>; do; file="$(grealpath --relative-to=$(pwd) $project/$file)"; git restore --staged "$file"; git restore -s HEAD "$file"; done
-
-# Restore a specific commit
-git reset --hard "<commit_hash>"
 
 # Take "our" changes, discard "theirs" to resolve conflict
 for file in <conflicting_files>; do; git restore --ours "$file"; done
