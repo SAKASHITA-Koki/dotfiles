@@ -22,6 +22,9 @@ git restore -s "<commit_hash>" .
 # Restore specified files to the last commit state
 project="$(git rev-parse --show-toplevel)"; for file in <modified_files>; do; file="$(grealpath --relative-to=$(pwd) $project/$file)"; git restore --staged "$file"; git restore -s HEAD "$file"; done
 
+# Restore specified files to a specified commit state
+: <commit_hash>; for file in <modified_files_from_commit>; do; git restore --staged "$file"; git restore -s "<commit_hash>" "$file"; done
+
 # Take "our" changes, discard "theirs" to resolve conflict
 for file in <conflicting_files>; do; git restore --ours "$file"; done
 
@@ -37,6 +40,8 @@ $ git_file : git ls-files --- --preview 'bat --style=numbers --color=always {}'
 $ git_files : git ls-files --- --multi --expand --preview 'bat --style=numbers --color=always {}'
 
 $ modified_files : git status --porcelain | grep -E "^([MTADC\?].)|(.[MTADC\?])" | awk '{ print $2 }' --- --multi --expand --preview 'bat --style=numbers --color=always "$(grealpath --relative-to=$(pwd) $(git rev-parse --show-toplevel)/$(echo {}))"'
+
+$ modified_files_from_commit : git diff --name-only "<commit_hash>" HEAD --- --multi --expand --preview 'git diff --color=always $commit_hash HEAD -- {}'
 
 $ conflicting_files: git diff --name-only --diff-filter=U --- --multi --expand --preview 'bat --style=numbers --color=always'
 
