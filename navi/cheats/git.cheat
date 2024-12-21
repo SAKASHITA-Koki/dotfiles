@@ -14,10 +14,10 @@ git --amend -m "<message>"
 git rebase -i "<commit_hash>^"
 
 # Take "our" changes, discard "theirs" to resolve conflict
-git checkout --ours "<diffs>"
+git restore --ours "<diffs>"
 
 # Take "their" changes, discard "ours" to resolve conflict
-git checkout --theirs "<diffs>"
+git restore --theirs "<diffs>"
 
 # Show the change history for a specific file
 git log -p -- "<git_file>"
