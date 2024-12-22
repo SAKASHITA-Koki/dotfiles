@@ -28,6 +28,7 @@ export FZF_DEFAULT_OPTS=" \
   --height=75% \
   --layout=reverse \
   --bind ctrl-a:toggle-all,ctrl-d:deselect-all,pgdn:preview-down,pgup:preview-up"
+eval `gdircolors .colorrc`
 
 # ghcup-env
 [ -f "${HOME}/.local/share/ghcup/env" ] && source "${HOME}/.local/share/ghcup/env"
