@@ -33,6 +33,11 @@ function _install() {
 }
 
 
+function install_coreutils() {
+  _install coreutils
+}
+
+
 function install_curl() {
   _install curl
 }
@@ -167,6 +172,7 @@ function install_zabrze() {
 
 function setup() {
   check_pkg_manager
+  install_coreutils
   install_curl
   install_git
   install_nvim
