@@ -38,6 +38,11 @@ function install_coreutils() {
 }
 
 
+function install_mise() {
+  _install mise
+}
+
+
 function install_curl() {
   _install curl
 }
@@ -69,15 +74,6 @@ function install_rust() {
 }
 
 
-function install_starship() {
-  if ! command -v starship >/dev/null 2>&1; then
-    curl --proto '=https' --tlsv1.2 -sSf "https://starship.rs/install.sh" \
-    | sh -s -- -y
-    echo -e "starship installed"
-  fi
-}
-
-
 function _cargo_install() {
   if ! command -v "${2:-$1}" >/dev/null 2>&1; then
     if ! command -v cargo >/dev/null 2>&1; then
@@ -99,10 +95,6 @@ function _cargo_install_locked() {
   fi
 }
 
-
-function install_sheldon() {
-  _cargo_install sheldon
-}
 
 # cat
 function install_bat() {
@@ -135,28 +127,21 @@ function install_delta() {
 }
 
 
-function install_rtx_cli() {
-  _cargo_install rtx-cli "rtx"
-}
-
 function install_node() {
-  if [ ! "$(rtx ls | grep 'node')" ]; then
-    rtx install node@lts
-    rtx global node@lts
+  if [ ! "$(mise ls | grep 'node')" ]; then
+    mise use --global node@lts
   fi
 }
 
 function install_deno() {
-  if [ ! "$(rtx ls | grep 'deno')" ]; then
-    rtx install deno@latest
-    rtx global deno@latest
+  if [ ! "$(mise ls | grep 'deno')" ]; then
+    mise use --global deno@latest
   fi
 }
 
 function install_python() {
-  if [ ! "$(rtx ls | grep 'python')" ]; then
-    rtx install python@latest
-    rtx global python@latest
+  if [ ! "$(mise ls | grep 'python')" ]; then
+    mise use --global python@latest
   fi
 }
 
@@ -182,9 +167,7 @@ function setup() {
   install_nvim
   install_fzf
   install_rust
-  install_starship
-  install_sheldon
-  install_rtx_cli
+  install_mise
   install_node
   install_deno
   install_python

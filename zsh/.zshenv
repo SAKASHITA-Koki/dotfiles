@@ -2,6 +2,9 @@ export LANG="en_US.UTF-8"
 export LC_CTYPE="en_US.UTF-8"
 # export TERM=screen-256color
 export TERM='xterm-256color'
+export GPG_TTY=$(tty)
+export EDITOR=nvim
+export OPENER=open
 
 
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
@@ -12,6 +15,9 @@ export XDG_BIN_HOME="${XDG_BIN_HOME:-$HOME/.local/bin}"
 
 # zsh
 export ZDOTDIR="${XDG_CONFIG_HOME}/zsh"
+
+# fzf
+export FZF_DEFAULT_OPTS="--color='hl:green,hl+:green,bg+:#272c42,gutter:#161821,header:#616E88,info:#242940,pointer:magenta,marker:magenta' --cycle --border=rounded --height=75% --layout=reverse --bind ctrl-a:toggle-all,ctrl-d:deselect-all,pgdn:preview-down,pgup:preview-up"
 
 # gnupg
 export GNUPGHOME="${XDG_CONFIG_HOME}/gnupg"
@@ -36,3 +42,7 @@ export LESSHISTFILE="${XDG_STATE_HOME}/less/history"
 # navi
 export NAVI_CONFIG="$XDG_CONFIG_HOME/navi/config.yaml"
 export NAVI_PATH="$XDG_CONFIG_HOME/navi/cheats/"
+
+# variables
+export mail='59007706+SAKASHITA-Koki@users.noreply.github.com'
+
