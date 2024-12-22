@@ -14,3 +14,4 @@
 "${DOTFILES}/navi/cheats", "${XDG_DATA_HOME}/navi"
 "${DOTFILES}/bat/config", "${XDG_DATA_HOME}/bat/config"
 "${DOTFILES}/lazygit/config.yml", "${XDG_CONFIG_HOME}/lazygit/config.yml"
+"${DOTFILES}/zsh/.p10k.zsh", "${XDG_CONFIG_HOME}/zsh/.p10k.zsh"

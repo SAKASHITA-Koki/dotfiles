@@ -42,3 +42,6 @@ apply = [ 'defer' ]
 [plugins.zsh-replace-multiple-dots]
 github = 'momo-lab/zsh-replace-multiple-dots'
 apply = [ 'defer' ]
+
+[plugins.powerlevel10k]
+github = "romkatv/powerlevel10k"
