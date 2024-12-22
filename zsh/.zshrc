@@ -1,4 +1,9 @@
 bindkey -v
+bindkey -M viins 'jj' vi-cmd-mode
+bindkey -M viins '^J' history-search-forward
+bindkey -M viins '^K' history-search-backward
+bindkey -M viins '^L' vi-forward-char
+bindkey -M viins '^H' vi-backward-char
 
 function git_branch() {
   local branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
