@@ -31,6 +31,9 @@ for file in <conflicting_files>; do; git restore --ours "$file"; done
 # Take "their" changes, discard "ours" to resolve conflict
 for file in <conflicting_files>; do; git restore --theirs "$file"; done
 
+# Revert a specified commit
+git revert "<commit_hash>"
+
 
 
 $ branch: git branch | sed -e "s/[[:space:]]*\*\{0,1\}[[:space:]]*\(.*\)[[:space:]]*/\1/"
