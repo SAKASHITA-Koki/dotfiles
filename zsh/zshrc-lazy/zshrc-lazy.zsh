@@ -285,6 +285,14 @@ zshaddhistory() {
 }
 
 
+__ls() {
+    if [[ -t 1 ]]; then
+        exa --icons "$@"
+    else
+        command ls "$@"
+    fi
+}
+alias ls='__ls'
 
 # ------------------------------
 # Aliases
@@ -292,7 +300,6 @@ zshaddhistory() {
 
 alias tm='tmux'
 # alias cat='bat'
-alias ls='exa'
 # alias find='fd'
 # alias grep='rg'
 alias cd='z'
