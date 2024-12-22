@@ -39,10 +39,10 @@ $ git_file : git ls-files --- --preview 'bat --style=numbers --color=always {}'
 
 $ git_files : git ls-files --- --multi --expand --preview 'bat --style=numbers --color=always {}'
 
-$ modified_files : base="$(grealpath --relative-to="$(git rev-parse --show-toplevel)" "$(pwd)")"; git status --porcelain | awk '{ print $2 }' | xargs -I rootpath grealpath -m --relative-to="$base" "$(echo rootpath)" --- --multi --expand --preview 'git diff --color=always HEAD -- {}'
+$ modified_files : base="$(grealpath --relative-to="$(git rev-parse --show-toplevel)" "$(pwd)")"; git status --porcelain | awk '{ print $2 }' | xargs -I rootpath grealpath -m --relative-to="$base" "$(echo rootpath)" --- --multi --expand --preview 'git diff --color=always HEAD -- {} | delta'
 
-$ modified_files_from_commit : git diff --name-only "<commit_hash>" HEAD --- --multi --expand --preview 'git diff --color=always $commit_hash HEAD -- {}'
+$ modified_files_from_commit : git diff --name-only "<commit_hash>" HEAD --- --multi --expand --preview 'git diff --color=always $commit_hash HEAD -- {} | delta'
 
 $ conflicting_files: git diff --name-only --diff-filter=U --- --multi --expand --preview 'bat --style=numbers --color=always'
 
-$ commit_hash : git log --pretty=format:'%h %<(60,trunc)%s [%ad] %<(10,trunc)%an' --date=short --- --preview "echo {} | cut -d ' ' -f 1 | xargs git show --color=always" --map "cut -d ' ' -f 1"
+$ commit_hash : git log --pretty=format:'%h %<(60,trunc)%s [%ad] %<(10,trunc)%an' --date=short --- --preview "git show --pretty=format:'%C(magenta)%h %C(white)%an %C(008)(%ad)%Creset%n%n%C(008)%s%Creset' --date=format:'%Y-%m-%d %H:%M' --color=always $(echo {} | cut -d ' ' -f 1) | delta" --map "cut -d ' ' -f 1"
