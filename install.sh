@@ -130,6 +130,10 @@ function install_zoxide() {
 }
 
 
+function install_delta() {
+  _cargo_install git-delta "delta"
+}
+
 
 function install_rtx_cli() {
   _cargo_install rtx-cli "rtx"
@@ -189,6 +193,7 @@ function setup() {
   install_fd
   install_rg
   install_zoxide
+  install_delta
   install_navi
   install_zabrze
 }
