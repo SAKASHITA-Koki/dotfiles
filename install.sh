@@ -187,6 +187,13 @@ function install_zabrze() {
 }
 
 
+function install_yazi() {
+  if ! _exists yazi; then
+    _install_with_brew yazi
+  fi
+}
+
+
 # ------------------------------
 
 
@@ -210,6 +217,7 @@ function setup() {
   install_delta
   install_navi
   install_zabrze
+  install_yazi
 }
 
 

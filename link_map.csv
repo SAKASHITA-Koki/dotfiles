@@ -15,3 +15,6 @@
 "${DOTFILES}/bat/config", "${XDG_DATA_HOME}/bat/config"
 "${DOTFILES}/lazygit/config.yml", "${XDG_CONFIG_HOME}/lazygit/config.yml"
 "${DOTFILES}/zsh/.p10k.zsh", "${XDG_CONFIG_HOME}/zsh/.p10k.zsh"
+"${DOTFILES}/yazi/yazi.toml", "${XDG_CONFIG_HOME}/yazi/yazi.toml"
+"${DOTFILES}/yazi/theme.toml", "${XDG_CONFIG_HOME}/yazi/theme.toml"
+"${DOTFILES}/yazi/keymap.toml", "${XDG_CONFIG_HOME}/yazi/keymap.toml"
