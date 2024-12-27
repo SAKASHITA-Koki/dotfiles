@@ -13,6 +13,9 @@ git --amend -m "<message>"
 # Start interactive rebase
 git rebase -i "<commit_hash>^"
 
+# Show a specified commit
+git show "<commit_hash>"
+
 # Show the change history for a specific file
 git log -p -- "<git_file>"
 
