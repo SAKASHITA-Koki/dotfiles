@@ -2,19 +2,19 @@
 
 
 # Resize images by size[px]
-for file in <files>; do; magick "$file" -resize "<width>x<height>" -quality 100 "${file%/*}/<prefix>${file##*/}"; done;
+: <files>; : <width>; : <height>; : <extension>; extension="$(echo <extension>)"; for file in <files>; do; magick "$file" -resize "<width>x<height>" -quality 100 "${file}${extension:+.$extension}"; done;
 
 
 # Resize images by scale[%]
-for file in <files>; do; magick "$file" -resize "<scale>%" -quality 100 "${file%/*}/<prefix>${file##*/}"; done;
+: <files>; : <width>; : <height>; : <extension>; extension="$(echo <extension>)"; for file in <files>; do; magick "$file" -resize "<scale>%" -quality 100 "${file}${extension:+.$extension}"; done;
 
 
 # Resize all images in current directory by size[px]
-for file in $(find . -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" \); do; magick "$file" -resize "<width>x<height>" -quality 100 "${file%/*}/<prefix>${file##*/}"
+: <width>; : <height>; : <extension>; extension="$(echo <extension>)"; for file in $(find . -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" -o -name "*.webp"\); do; magick "$file" -resize "<width>x<height>" -quality 100 "${file}${extension:+.$extension}"; done;
 
 
 # Resize all images in current directory by scale[%]
-for file in $(find . -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" \); do; magick "$file" -resize "<scale>%" -quality 100 "${file%/*}/<prefix>${file##*/}"
+: <width>; : <height>; : <extension>; extension="$(echo <extension>)"; for file in $(find . -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" -o -name "*.webp"\); do; magick "$file" -resize "<scale>%" -quality 100 "${file}${extension:+.$extension}"; done;
 
 
 # Remove the transparent pixels from all sides of the images
@@ -32,6 +32,8 @@ for file in <files>; do; local file_basename="$(basename "${file}")"; file_basen
 
 
 $ files: find . \( -maxdepth 2 -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" -o -name "*.webp" \) --- --multi --expand
+
+$ extension: echo -e " \npng\njpg\ngif\nwebp"
 
 $ pointsize: echo -e "16\n24\n32\n40\n48\n56\n64\n72\n80\n96\n128\n160\n256"
 
