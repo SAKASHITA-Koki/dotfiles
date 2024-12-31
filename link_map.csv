@@ -3,6 +3,7 @@
 "${DOTFILES}/zsh/zshrc-lazy/zshrc-lazy.zsh", "${ZDOTDIR}/zshrc-lazy/zshrc-lazy.zsh"
 "${DOTFILES}/tmux/tmux.conf", "${XDG_CONFIG_HOME}/tmux/tmux.conf"
 "${DOTFILES}/alacritty/alacritty.toml", "${XDG_CONFIG_HOME}/alacritty/alacritty.toml"
+"${DOTFILES}/vim/.vimrc", "${HOME}/.vimrc"
 "${DOTFILES}/nvim", "${XDG_CONFIG_HOME}/nvim"
 "${DOTFILES}/emacs", "${XDG_CONFIG_HOME}/emacs"
 "${DOTFILES}/sheldon/plugins.toml", "${XDG_CONFIG_HOME}/sheldon/plugins.toml"
