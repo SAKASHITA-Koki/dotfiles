@@ -17,7 +17,8 @@ local spec = {
     "nvim-lualine/lualine.nvim",
     enabled = not is_vscode,
     dependencies = {
-      "nvim-tree/nvim-web-devicons"
+      "nvim-tree/nvim-web-devicons",
+      "folke/noice.nvim",
     },
     config = function ()
       require("configs/lualine")
@@ -28,6 +29,15 @@ local spec = {
   --   "tpope/vim-fugitive",
   --   lazy = true,
   -- },
+
+  {
+    "dinhhuy258/git.nvim",
+    lazy = true,
+    event = "VeryLazy",
+    opts = {
+      default_mappings = false,
+    }
+  },
 
   {
     "lewis6991/gitsigns.nvim",
@@ -74,63 +84,115 @@ local spec = {
     lazy = true,
     event = "VeryLazy",
     opts = {},
-    config = function (_, opts)
-      require("toggleterm").setup(opts)
-
-      local Terminal  = require("toggleterm.terminal").Terminal
-      local lazygit = Terminal:new({
-        cmd = "lazygit",
-        dir = "git_dir",
-        direction = "float",
-        float_opts = {
-          border = "rounded",
-        },
-        -- on_open = function (term)
-        --   vim.cmd("startinsert!")
-        --   -- vim.keymap.set("n", "q", "<CMD>close<CR>",
-        --   --   { noremap = true, silent = true, buffer = term.bufnr })
-        -- end
-      })
-      vim.keymap.set(
-        "n",
-        "<leader>g",
-        function ()
-          lazygit:toggle()
-        end,
-        { desc = "Open lazygit", noremap = true, silent = true }
-      )
-      local term = Terminal:new({
-        direction = "float",
-        float_opts = {
-          border = "rounded",
-        },
-        on_open = function (_)
-          vim.cmd("startinsert!")
-        end
-      })
-      vim.keymap.set(
-        "n",
-        "<LEADER>t",
-        function ()
-          term:toggle()
-        end,
-        { desc = "Open terminal", noremap = true, silent = true }
-      )
-    end,
-    reserved_keys = {
-      n = {
-        ["<LEADER>g"] = "Open Lazygit",
-        ["<LEADER>t"] = "Open terminal",
-      }
-    }
+    -- config = function (_, opts)
+    --   require("toggleterm").setup(opts)
+    --
+    --   local Terminal  = require("toggleterm.terminal").Terminal
+    --   local lazygit = Terminal:new({
+    --     cmd = "lazygit",
+    --     dir = "git_dir",
+    --     direction = "float",
+    --     float_opts = {
+    --       border = "rounded",
+    --     },
+    --     -- on_open = function (term)
+    --     --   vim.cmd("startinsert!")
+    --     --   -- vim.keymap.set("n", "q", "<CMD>close<CR>",
+    --     --   --   { noremap = true, silent = true, buffer = term.bufnr })
+    --     -- end
+    --   })
+    --   vim.keymap.set(
+    --     "n",
+    --     "<leader>g",
+    --     function ()
+    --       lazygit:toggle()
+    --     end,
+    --     { desc = "Open lazygit", noremap = true, silent = true }
+    --   )
+    --   local commit = Terminal:new({
+    --     cmd = "lazygit",
+    --     dir = "git_dir",
+    --     direction = "float",
+    --     float_opts = {
+    --       border = "rounded",
+    --     },
+    --     on_open = function (_)
+    --       local timer = vim.uv.new_timer()
+    --       timer:start(500, 0, vim.schedule_wrap(function()
+    --         vim.api.nvim_feedkeys(
+    --           vim.api.nvim_replace_termcodes("ac", true, true, true),
+    --           "in",
+    --           true
+    --         )
+    --       end))
+    --     end
+    --   })
+    --   vim.keymap.set(
+    --     "n",
+    --     "<leader>c",
+    --     function ()
+    --       commit:toggle()
+    --     end,
+    --     { desc = "Add all changed files and commit them", noremap = true, silent = true }
+    --   )
+    --   local term = Terminal:new({
+    --     direction = "float",
+    --     float_opts = {
+    --       border = "rounded",
+    --     },
+    --     on_open = function (_)
+    --       vim.cmd("startinsert!")
+    --     end
+    --   })
+    --   vim.keymap.set(
+    --     "n",
+    --     "<LEADER>t",
+    --     function ()
+    --       term:toggle()
+    --     end,
+    --     { desc = "Open terminal", noremap = true, silent = true }
+    --   )
+    -- end,
+    -- dependencies = {
+    --   "dinhhuy258/git.nvim",
+    -- },
+    -- reserved_keys = {
+    --   n = {
+    --     ["<LEADER>g"] = "Open Lazygit",
+    --     ["<LEADER>c"] = "Add all changed files and commit them",
+    --     ["<LEADER>t"] = "Open terminal",
+    --   }
+    -- },
   },
+
+  -- {
+  --   "numToStr/FTerm.nvim",
+  --   lazy = true,
+  --   event = "VeryLazy",
+  --   opts = {
+  --     ft = "Lazygit",
+  --     border = "rounded",
+  --     dimentions = {
+  --       width = 0.9,
+  --       height = 0.9,
+  --     },
+  --     cmd = "lazygit",
+  --     auto_close = true,
+  --   },
+  --   config = function (_, opts)
+  --     require("FTerm").setup(opts)
+  --     vim.keymap.set("n", "<LEADER>g", function ()
+  --       require("FTerm").toggle()
+  --     end, { desc = "Open Lazygit", noremap = true })
+  --   end
+  -- },
 
   -- color code highlight in its color
   {
     "norcalli/nvim-colorizer.lua",
     enabled = not is_vscode,
     lazy = true,
-    event = 'BufEnter',
+    event = "BufEnter",
     opts = {},
   },
 
@@ -276,10 +338,23 @@ local spec = {
   },
 
   {
-    'Wansmer/treesj',
+    "Wansmer/treesj",
     lazy = true,
     event = "VeryLazy",
     opts = { use_default_keymaps = false },
+  },
+
+  {
+    "echasnovski/mini.splitjoin",
+    lazy = true,
+    event = "VeryLazy",
+    opts = {
+      mappings = {
+        toggle = "",
+        split = "",
+        join = "",
+      }
+    }
   },
 
   {
@@ -394,29 +469,33 @@ local spec = {
     enabled = not is_vscode,
     lazy = true,
     event = "VimEnter",
-    config = function()
+    opts = {
+      log_level = "error",
+      auto_save_enabled = true,
+      auto_restore_enabled = true,
+      auto_resstion_create_enabled = true,
+      auto_session_suppress_dirs = {
+        "~/",
+        "~/Downloads",
+        "~/Desktop",
+        "/",
+      },
+    },
+    config = function(_, opts)
       local auto_session = require("auto-session")
-      auto_session.setup({
-        log_level = "error",
-        auto_session_suppress_dirs = {
-          "~/",
-          "~/Downloads",
-          "~/Desktop",
-          "/",
-        },
-      })
-      local id = vim.api.nvim_create_augroup(
-        "AutoSessionGroup", { clear = true } )
-      vim.api.nvim_create_autocmd(
-        { 'BufWritePost' },
-        {
-          group = id,
-          desc = "save session on BufWritePost",
-          callback = function()
-            auto_session.SaveSession()
-          end
-        }
-      )
+      auto_session.setup(opts)
+      -- local id = vim.api.nvim_create_augroup(
+      --   "AutoSessionGroup", { clear = true } )
+      -- vim.api.nvim_create_autocmd(
+      --   { "VimLeavePre" },
+      --   {
+      --     group = id,
+      --     desc = "save session on BufWritePost",
+      --     callback = function()
+      --       auto_session.SaveSession()
+      --     end
+      --   }
+      -- )
     end,
   },
 
@@ -449,13 +528,13 @@ local spec = {
       { "ray-x/lsp_signature.nvim" },
       "nvimdev/lspsaga.nvim",
       "j-hui/fidget.nvim",
-      {
-        "~whynothugo/lsp_lines.nvim",
-        name = "lsp_lines",
-        url = "https://git.sr.ht/~whynothugo/lsp_lines.nvim",
-        lazy = true,
-        opts = {},
-      },
+      -- {
+      --   "~whynothugo/lsp_lines.nvim",
+      --   name = "lsp_lines",
+      --   url = "https://git.sr.ht/~whynothugo/lsp_lines.nvim",
+      --   lazy = true,
+      --   opts = {},
+      -- },
     },
   },
 
@@ -479,7 +558,12 @@ local spec = {
         auto_close = true,
         close_after_jump = true,
         layout = "float",
-      }
+      },
+      definition = {
+        keys = {
+          quit = "q",
+        },
+      },
     },
   },
 
@@ -584,24 +668,104 @@ local spec = {
       },
       window = {
         position = "float",
+        mappings = {
+          ["<C-q>"] = "cancel",
+          qq = "cancel",
+        },
       },
+      -- event_handlers = {
+      --   {
+      --     event = "after_render",
+      --     handler = function ()
+      --       local state = require("neo-tree.sources.manager").get_state("filesystem")
+      --       if not require("neo-tree.sources.common.preview").is_active() then
+      --         state.config = { use_float = true }
+      --         state.commands.preview(state)
+      --       end
+      --     end
+      --   },
+      -- },
     },
     config = function (_, opts)
       require("neo-tree").setup(opts)
-      vim.api.nvim_set_hl(0, "NeoTreeGitAdded", { link = "NeoTreeNormal" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitDeleted", { link = "NeoTreeNormal" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitModified", { link = "NeoTreeNormal" })
+      -- vim.api.nvim_set_hl(0, "NeoTreeGitAdded", { link = "NeoTreeNormal" })
+      -- vim.api.nvim_set_hl(0, "NeoTreeGitDeleted", { link = "NeoTreeNormal" })
+      -- vim.api.nvim_set_hl(0, "NeoTreeGitModified", { link = "NeoTreeNormal" })
+      -- vim.api.nvim_set_hl(0, "NeoTreeGitConflict", { link = "DiagnosticERRORReverse" })
+      -- vim.api.nvim_set_hl(0, "NeoTreeGitRenamed", { link = "NeoTreeNormal" })
+      -- vim.api.nvim_set_hl(0, "NeoTreeGitStaged", { link = "NeoTreeNormal" })
+      -- vim.api.nvim_set_hl(0, "NeoTreeGitUnstaged", { link = "NeoTreeNormal" })
+      -- vim.api.nvim_set_hl(0, "NeoTreeGitUntracked", { link = "NeoTreeNormal" })
+
+      vim.api.nvim_set_hl(0, "NeoTreeFileName", { link = "Comment" })
+      vim.api.nvim_set_hl(0, "NeoTreeDirectoryName", { link = "Comment" })
+      vim.api.nvim_set_hl(0, "NeoTreeDirectoryIcon", { link = "NeoTreeDirectoryName" })
+      vim.api.nvim_set_hl(0, "NeoTreeGitAdded", { link = "Normal" })
+      vim.api.nvim_set_hl(0, "NeoTreeGitModified", { link = "DiagnosticInfo" })
       vim.api.nvim_set_hl(0, "NeoTreeGitConflict", { link = "DiagnosticERRORReverse" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitRenamed", { link = "NeoTreeNormal" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitStaged", { link = "NeoTreeNormal" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitUnstaged", { link = "NeoTreeNormal" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitUntracked", { link = "NeoTreeNormal" })
+      vim.api.nvim_set_hl(0, "NeoTreeGitRenamed", { link = "NeoTreeGitModified" })
+      vim.api.nvim_set_hl(0, "NeoTreeGitStaged", { link = "NeoTreeGitModified" })
+      vim.api.nvim_set_hl(0, "NeoTreeGitUnstaged", { link = "NeoTreeGitModified" })
+      vim.api.nvim_set_hl(0, "NeoTreeGitUntracked", { link = "NeoTreeGitAdded" })
     end,
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-tree/nvim-web-devicons",
       "MunifTanjim/nui.nvim",
     },
+  },
+
+  {
+    "folke/noice.nvim",
+    event = "VeryLazy",
+    opts = {
+      presets = {
+        bottom_search = false,
+        command_palette = true,
+        long_message_to_split = true,
+        inc_rename = false,
+        lsp_doc_border = false,
+      },
+    },
+    dependencies = {
+      "MunifTanjim/nui.nvim",
+      "rcarriga/nvim-notify",
+      "hrsh7th/nvim-cmp",
+    }
+  },
+
+  {
+    "rcarriga/nvim-notify",
+    event = "VeryLazy",
+    lazy = true,
+    opts = {
+      render = "minimal",
+      stages = "static",
+      timeout = 1500,
+    },
+    config = function (_, opts)
+      local highlight = {
+        NotifyERRORBorder = { link = "DiagnosticError" },
+        NotifyWARNBorder = { link = "DiagnosticWarn" },
+        NotifyINFOBorder = { link = "Comment" },
+        NotifyDEBUGBorder = { link = "DiagnosticHint" },
+        NotifyTRACEBorder = { link = "DiagnosticHint" },
+        NotifyERRORIcon = { link = "DiagnosticError" },
+        NotifyWARNIcon = { link = "DiagnosticWarn" },
+        NotifyINFOIcon = { link = "Comment" },
+        NotifyDEBUGIcon = { link = "DiagnosticHint" },
+        NotifyTRACEIcon = { link = "DiagnosticHint" },
+        NotifyERRORTitle = { link = "DiagnosticError" },
+        NotifyWARNTitle = { link = "DiagnosticWarn" },
+        NotifyINFOTitle = { link = "Comment" },
+        NotifyDEBUGTitle = { link = "DiagnosticHint" },
+        NotifyTRACETitle = { link = "DiagnosticHint" },
+      }
+      for name, config in pairs(highlight) do
+        vim.api.nvim_set_hl(0, name, config)
+      end
+      require("notify").setup(opts)
+    end
   },
 
   {
@@ -620,27 +784,21 @@ local spec = {
     lazy = true,
     ft = { "gdscript" },
     config = function()
-      -- vim-godot overrides the expandtab option.
-      -- there is no way to disable this behavior for now.
-      -- this is a workaround to avoid it.
-      -- https://github.com/habamax/vim-godot/issues/26
-      local options = require("options")
-      if options["expandtab"] ~= nil then
-        local id = vim.api.nvim_create_augroup("GDScriptGroup", { clear = true })
-        vim.api.nvim_create_autocmd({ "FileType" }, {
-          group = id,
-          pattern = { "gdscript" },
-          callback = function()
-              vim.api.nvim_set_option_value(
-                "expandtab",
-                options["expandtab"],
-                { scope = "local" }
-              )
-          end,
-        })
-      end
+      local id = vim.api.nvim_create_augroup("GDScriptGroup", { clear = true })
+      vim.api.nvim_create_autocmd({ "FileType" }, {
+        group = id,
+        pattern = { "gdscript" },
+        callback = function()
+          vim.api.nvim_set_hl(0, "Whitespace", { link = "NonText" })
+          require("lspconfig").gdscript.setup(require("cmp_nvim_lsp").default_capabilities())
+        end,
+      })
     end,
   },
+  dependencies = {
+    "hrsh7th/nvim-cmp",
+    "neovim/nvim-lspconfig",
+  }
 
 }
 

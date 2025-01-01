@@ -1,13 +1,12 @@
-% gpg, key, list, show
-# list gpg keys
-gpg -k
+% gpg
+# List gpg keys
+gpg --list-secret-keys --keyid-format LONG
 
-% gpg, encrypt
-# encrypt file
-gpg --output "<input>.encrypted.gpg" --encrypt --recipient "${mail}" "<input>"
-$ input: find . -maxdepth 2 | fzf -m --preview 'head -100 {}'
+# Encrypt file
+gpg --output "<input_file>.encrypted.gpg" --encrypt --recipient "${mail}" "<input_file>"
 
-% gpg, decrypt
-# decrypt file
-gpg --output "<input>.decrypted.gpg" --decrypt --recipient "${mail}" "<input>"
-$ input: find . -maxdepth 2 | fzf -m --preview 'head -100 {}'
+# Decrypt file
+gpg --output "<input_file>.decrypted.gpg" --decrypt --recipient "${mail}" "<input_file>"
+
+
+$ input_file: find . -not -path "*/.*" -maxdepth 3 -print 2>/dev/null -type f | tail -n +2 --- --preview "if [ -f {} ]; then; bat --color=always {}; fi"

@@ -1,3 +1,5 @@
+local commands = require("libs.commands")
+
 
 local map = {
 
@@ -129,50 +131,35 @@ local map = {
 
     -- Jump
     M = { "`", "Jump" },
-    ["]]"] = { "<C-i>", "Goto newer position in jump list" },
-    ["[["] = { "<C-o>", "Goto older position in jump list" },
-    f = {
-      function ()
-        require("hop").hint_char1({ current_line_only = true })
-      end,
-      "Jump",
-      { dependencies = { "smoka7/hop.nvim" } },
-    },
-    ["_f"] = { "f", 'Escaped normal "f"', { dependencies = { "smoka7/hop.nvim" } } },
+    ["<C-[>"] = { "`[", "Jump to begging of previously changed or yanked text" },
+    ["<C-]>"] = { "`]", "Jump to end of previously changed or yanked text" },
+    -- ["{"] = { "<C-o>", "Jump to older position in jump list" },
+    -- ["}"] = { "<C-i>", "Jump to newer position in jump list" },
     F = {
       function ()
-        require("hop").hint_char2({ current_line_only = false, multi_windows = true })
+        require("hop").hint_char2({ current_line_only = false, multi_windows = false })
       end,
       "Jump across windows",
       { dependencies = { "smoka7/hop.nvim" } },
     },
-    ["_F"] = { "F", 'Escaped normal "F"', { dependencies = { "smoka7/hop.nvim" } } },
-    t = {
-      function ()
-        require("hop").hint_char1({ current_line_only = true, hint_offset = -1 })
-      end,
-      "Jump",
-      { dependencies = { "smoka7/hop.nvim" } },
-    },
-    ["_t"] = { "t", 'Escaped normal "t"', { dependencies = { "smoka7/hop.nvim" } } },
 
     p = {
-      "<Plug>(YankyPutAfter)",
+      "<Plug>(YankyPutAfter)`]",
       "Put after",
       { dependencies = { "gbprod/yanky.nvim" }},
     },
     P = {
-      "<Plug>(YankyPutBefore)",
+      "<Plug>(YankyPutBefore)`[",
       "Put before",
       { dependencies = { "gbprod/yanky.nvim" }},
     },
     ["<C-p>"] = {
-      "<Plug>(YankyPreviousEntry)",
+      "<Plug>(YankyPreviousEntry)`]",
       "Yanky previous",
       { dependencies = { "gbprod/yanky.nvim" }},
     },
     ["<C-S-p>"] = {
-      "<Plug>(YankyNextEntry)",
+      "<Plug>(YankyNextEntry)`]",
       "Yanky next",
       { dependencies = { "gbprod/yanky.nvim" }},
     },
@@ -181,7 +168,7 @@ local map = {
     ["+"] = { "<C-a>", "Increment" },
     ["-"] = { "<C-x>", "Decrement" },
 
-    ["//"] = {
+    ["*"] = {
       function ()
         vim.fn.setreg("/", vim.fn.expand("<cword>"))
         vim.o.hlsearch = true
@@ -189,6 +176,7 @@ local map = {
       "Search the word under the cursor",
       { silent = false }
     },
+    ["<ESC><ESC>"] = { ":noh<CR>", "No highlight search" },
     -- Move current line
     ["<c-j>"] = { '"zdd"zp', "Move current line down" },
     ["<c-k>"] = { '"zdd<UP>"zP', "Move current line up" },
@@ -217,17 +205,53 @@ local map = {
     -- Join / Split
     gj = {
       function ()
-        require("treesj").split()
+        local langs = require("treesj.langs")["presets"]
+        if langs[vim.bo.filetype] then
+          require("treesj").split()
+        else
+          require("mini.splitjoin").split()
+        end
       end,
       "Split node under the curosr",
-      { dependencies = { "gbprod/substitute.nvim" } },
+      {
+        dependencies = {
+          "gbprod/substitute.nvim",
+          "echasnovski/mini.splitjoin",
+        }
+      },
     },
     gk = {
       function ()
-        require("treesj").join()
+        local langs = require("treesj.langs")["presets"]
+        if langs[vim.bo.filetype] then
+          require("treesj").join()
+        else
+          require("mini.splitjoin").join()
+        end
       end,
       "Join node under the cursor",
-      { dependencies = { "gbprod/substitute.nvim" } },
+      {
+        dependencies = {
+          "gbprod/substitute.nvim",
+          "echasnovski/mini.splitjoin",
+        }
+      },
+    },
+    ["g*"] = {
+      "*''cgn",
+      "Substitute the word under cursor"
+    },
+    ["<C-,>"] = {
+      function ()
+        commands.toggleCharAtEndOfLine(",")
+      end,
+      'Append "," to the current line',
+    },
+    ["<C-;>"] = {
+      function ()
+        commands.toggleCharAtEndOfLine(";")
+      end,
+      'Append ";" to the current line',
     },
 
     ["<C-s>"] = { ":w<CR>", "Save current file" },
@@ -239,7 +263,7 @@ local map = {
       "Find file",
       { dependencies = { "nvim-telescope/telescope.nvim" } },
     },
-    ["<LEADER>F"] = {
+    ["<LEADER>j"] = {
       function ()
         require("neo-tree.command").execute({ action = "focus" })
       end,
@@ -256,7 +280,7 @@ local map = {
       "Find buffer",
       { dependencies = { "nvim-telescope/telescope.nvim" } },
     },
-    ["?"] = {
+    ["<LEADER>h"] = {
       function () require("telescope.builtin").help_tags() end,
       "Search help",
       { dependencies = { "nvim-telescope/telescope.nvim" } },
@@ -296,6 +320,20 @@ local map = {
       "List diagnostics",
       { dependencies = { "nvim-telescope/telescope.nvim" } },
     },
+    ["<LEADER>t"] = {
+      function ()
+        require("configs/toggleterm").terminal:toggle()
+      end,
+      "Open terminal",
+      { dependencies = { "akinsho/toggleterm.nvim" } },
+    },
+    ["<LEADER>g"] = {
+      function ()
+        require("configs/toggleterm").lazygit:toggle()
+      end,
+      "Open lazygit",
+      { dependencies = { "akinsho/toggleterm.nvim" } },
+    },
     ["<C-n>"] = {
       function () vim.diagnostic.goto_next({ float = true }) end,
       "Goto next diagnostic"
@@ -306,36 +344,24 @@ local map = {
     },
     ["<LEADER><LEADER>"] = {
       function ()
-        local diagnostics = vim.diagnostic.get(0)
-        local cursor = vim.api.nvim_win_get_cursor(0)
-        local line = cursor[1] - 1
-        local column = cursor[2]
-        for _, diagnostic in ipairs(diagnostics) do
-          local one_line = (diagnostic.lnum == diagnostic.end_lnum) and diagnostic.lnum == line and diagnostic.col <= column and column <= diagnostic.end_col
-          local start = diagnostic.lnum == line and diagnostic.end_lnum < line and diagnostic.col <= column
-          local end_ = diagnostic.lnum < line and diagnostic.end_lnum == line and column <= diagnostic.end_col
-          if one_line or start or end_ then
-            vim.diagnostic.open_float()
-            return
-          end
-        end
+        vim.cmd([[Lspsaga peek_definition]])
+      end,
+      "Peek definition",
+      { dependencies = { "nvimdev/lspsaga.nvim"} },
+    },
+    ["?"] = {
+      function ()
         local win_config = vim.api.nvim_win_get_config(0)
         local is_hover = win_config.zindex ~= nil and win_config.zindex > 0
-        vim.print(win_config.relative .. " hello")
         if is_hover then
           vim.api.nvim_win_close(0, false)
         else
           vim.lsp.buf.hover()
         end
       end,
-      "Open diagnostic or hint in float window"
+      "Open/close LSP hint floating window"
     },
 
-    -- ["<LEADER>g"] = {
-    --   ":1ToggleTerm<CR>",
-    --   "Toggle lazygit",
-    --   { dependencies = { "akinsho/toggleterm.nvim" } },
-    -- },
 
     ["|"] = {
       ":ToggleHLChunk<CR>",
@@ -350,6 +376,22 @@ local map = {
     },
     ["q?"] = { "", "Disable command history" },
     ["q/"] = { "", "Disable command history" },
+    x = { '"_x', "Delete a character without saving it to any register" },
+
+    gn = {
+      function ()
+        require("gitsigns").next_hunk()
+      end,
+      "Jump to the next hunk",
+      { dependencies = { "lewis6991/gitsigns.nvim" } }
+    },
+    gN = {
+      function ()
+        require("gitsigns").prev_hunk()
+      end,
+      "Jump to the previous hunk",
+      { dependencies = { "lewis6991/gitsigns.nvim" } }
+    },
 
   },
 
@@ -361,36 +403,31 @@ local map = {
     ["<C-j>"] = { "<ESC>o", "Append a new line below the current line" },
     ["<C-k>"] = { "<ESC>O", "Appent a new line above the current line" },
     ["<C-l>"] = { "<ESC>A", "Move cursor to the end of current line" },
+    ["<C-S-j>"] = {
+      "<ESC>mzo<ESC>`za",
+      "Append a new line below the current line without moving cursor",
+    },
+    ["<C-S-k>"] = {
+      "<ESC>mzO<ESC>`za",
+      "Append a new line above the current line without moving cursor",
+    },
 
-    [",,"] = { "<ESC>mzA,<ESC>`za", 'Append "," to current line' },
-    [";;"] = { "<ESC>mzA;<ESC>`za", 'Append ";" to current line' },
+    ["<C-,>"] = {
+      function ()
+        commands.toggleCharAtEndOfLine(",")
+      end,
+      'Append "," to current line',
+    },
+    ["<C-;>"] = {
+      function ()
+        commands.toggleCharAtEndOfLine(";")
+      end,
+      'Append ";" to current line',
+    },
 
-    ["<C-p>"] = { "<ESC>p`[i", "p paste in insert mode" },
+    ["<C-p>"] = { "<ESC>p`]a", "p paste in insert mode" },
     ["<C-S-p>"] = { "<ESC>P`[i", "P paste in insert mode" },
 
-
-    -- ["<Tab>"] = {
-    --   function ()
-    --     local ls = require("luasnip")
-    --     if ls.expand_or_jumpable() then
-    --       ls.expand_or_jump()
-    --     else
-    --       vim.api.nvim_feedkeys(
-    --         vim.api.nvim_replace_termcodes("\t", true, true, true),
-    --         "i",
-    --         true
-    --       )
-    --     end
-    --   end,
-    --   "Luasnip: Super-tab",
-    --   { noremap = false }
-    -- },
-    -- ["<S-Tab>"] = {
-    --   function ()
-    --     require("luasnip").jump(-1)
-    --   end,
-    --   "Luasnip: Jump backwards"
-    -- }
   },
 
 
@@ -399,6 +436,8 @@ local map = {
     -- Move selected block
     ["<C-j>"] = { '"zx"zp`[V`]', "Move selected block down" },
     ["<C-k>"] = { '"zx<UP>"zP`[V`]', "Move selected block up" },
+
+    y = { "y`]", "Yank the selected block" },
   },
 
 
@@ -444,19 +483,14 @@ local map = {
 
   o = {
 
-    f = {
+    F = {
       function ()
         require("hop").hint_char1({ current_line_only = true })
       end,
       "Jump current line",
       { dependencies = { "smoka7/hop.nvim" } },
     },
-    ["_f"] = {
-      "f",
-      'Escaped normal "f"',
-      { dependencies = { "smoka7/hop.nvim" } }
-    },
-    t = {
+    T = {
       function ()
         require("hop").hint_char1({
           current_line_only = true,
@@ -466,11 +500,9 @@ local map = {
       "Jump current line",
       { dependencies = { "smoka7/hop.nvim" } },
     },
-    ["_t"] = {
-      "t",
-      'Escaped normal "t"',
-      { dependencies = { "smoka7/hop.nvim" } },
-    },
+
+    H = { "^", "Move cursor to the start of current line" },
+    L = { "$", "Move cursor to the end of current line" },
 
   }
 

@@ -7,10 +7,15 @@ set -u
 source './zsh/.zshenv'
 
 
+function _exists() {
+  command -v "$1" >/dev/null 2>&1
+}
+
+
 function check_pkg_manager() {
-  if command -v brew >/dev/null 2>&1; then
+  if _exists brew; then
     echo -e "$(brew --version) found"
-  elif command -v apt >/dev/null 2>&1; then
+  elif _exists apt; then
     echo -e "$(apt --version) found"
   else
     echo -e \
@@ -21,15 +26,84 @@ function check_pkg_manager() {
 }
 
 
-function _install() {
-  if ! command -v "${2:-$1}" >/dev/null 2>&1; then
-    if command -v brew >/dev/null 2>&1; then
-      brew install $1
-    elif command -v apt >/dev/null 2>&1; then
-      apt install -y $1
-    fi
-    echo -e "${1} installed"
+function _install_with_brew() {
+  if ! _exists brew; then
+    return 1
   fi
+  brew install "$1"
+  local status=$?
+  if [ $status -eq 0 ]; then
+    return 0
+  else
+    echo "Failed to install $1"
+    return 1
+  fi
+}
+
+
+function _install_with_apt() {
+  if ! _exists apt; then
+    return 1
+  fi
+  apt install -y "$1"
+  local status=$?
+  if [ $status -eq 0 ]; then
+    return 0
+  else
+    echo "Failed to install $1"
+    return 1
+  fi
+}
+
+
+function _install() {
+  if ! _exists "${2:-$1}"; then
+    _install_with_brew "$1" || \
+    _install_with_apt "$1"
+  fi
+}
+
+
+function install_rust() {
+  if ! _exists rustup; then
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+    source "${CARGO_HOME:-"${HOME}/.cargo"}/env"
+    rustup self update
+    rustup update
+    echo -e "rustup, rustc, cargo installed"
+  fi
+}
+
+
+function _install_with_cargo() {
+  if ! _exists "${2:-$1}"; then
+    if ! _exists cargo; then
+      install_rust
+    fi
+    cargo install $1
+    echo -e "${1:-$2} installed"
+  fi
+}
+
+
+function _install_with_cargo_locked() {
+  if ! _exists "${2:-$1}"; then
+    if ! _exists cargo; then
+      install_rust
+    fi
+    cargo install $1 --locked
+    echo -e "${1:-$2} installed"
+  fi
+}
+
+
+function install_coreutils() {
+  _install coreutils
+}
+
+
+function install_mise() {
+  _install mise
 }
 
 
@@ -53,112 +127,70 @@ function install_fzf() {
 }
 
 
-function install_rust() {
-  if ! command -v rustup >/dev/null 2>&1; then
-    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-    source "${CARGO_HOME:-"${HOME}/.cargo"}/env"
-    rustup self update
-    rustup update
-    echo -e "rustup, rustc, cargo installed"
-  fi
-}
-
-
-function install_starship() {
-  if ! command -v starship >/dev/null 2>&1; then
-    curl --proto '=https' --tlsv1.2 -sSf "https://starship.rs/install.sh" \
-    | sh -s -- -y
-    echo -e "starship installed"
-  fi
-}
-
-
-function _cargo_install() {
-  if ! command -v "${2:-$1}" >/dev/null 2>&1; then
-    if ! command -v cargo >/dev/null 2>&1; then
-      install_rust
-    fi
-    cargo install $1
-    echo -e "${1:-$2} installed"
-  fi
-}
-
-
-function _cargo_install_locked() {
-  if ! command -v "${2:-$1}" >/dev/null 2>&1; then
-    if ! command -v cargo >/dev/null 2>&1; then
-      install_rust
-    fi
-    cargo install $1 --locked
-    echo -e "${1:-$2} installed"
-  fi
-}
-
-
-function install_sheldon() {
-  _cargo_install sheldon
-}
-
 # cat
 function install_bat() {
-  _cargo_install bat
+  _install_with_cargo bat
 }
 
 # ls
 function install_exa() {
-  _cargo_install exa
+  _install_with_cargo exa
 }
 
 # find
 function install_fd() {
-  _cargo_install fd-find "fd"
+  _install_with_cargo fd-find "fd"
 }
 
 # grep
 function install_rg() {
-  _cargo_install ripgrep "rg"
+  _install_with_cargo ripgrep "rg"
 }
 
 # cd
 function install_zoxide() {
-  _cargo_install_locked zoxide "z"
+  _install_with_cargo_locked zoxide "z"
 }
 
 
-
-function install_rtx_cli() {
-  _cargo_install rtx-cli "rtx"
+function install_delta() {
+  _install_with_cargo git-delta "delta"
 }
+
 
 function install_node() {
-  if [ ! "$(rtx ls | grep 'node')" ]; then
-    rtx install node@lts
-    rtx global node@lts
+  if [ ! "$(mise ls | grep 'node')" ]; then
+    mise use --global node@lts
   fi
 }
 
 function install_deno() {
-  if [ ! "$(rtx ls | grep 'deno')" ]; then
-    rtx install deno@latest
-    rtx global deno@latest
+  if [ ! "$(mise ls | grep 'deno')" ]; then
+    mise use --global deno@latest
   fi
 }
 
 function install_python() {
-  if [ ! "$(rtx ls | grep 'python')" ]; then
-    rtx install python@latest
-    rtx global python@latest
+  if [ ! "$(mise ls | grep 'python')" ]; then
+    mise use --global python@latest
   fi
 }
 
 
 function install_navi() {
-  _cargo_install navi
+  _install_with_cargo navi
 }
 
 
 function install_zabrze() {
-  _cargo_install zabrze
+  _install_with_cargo zabrze
+}
+
+
+function install_yazi() {
+  if ! _exists yazi; then
+    _install_with_brew yazi
+  fi
 }
 
 
@@ -167,14 +199,13 @@ function install_zabrze() {
 
 function setup() {
   check_pkg_manager
+  install_coreutils
   install_curl
   install_git
   install_nvim
   install_fzf
   install_rust
-  install_starship
-  install_sheldon
-  install_rtx_cli
+  install_mise
   install_node
   install_deno
   install_python
@@ -183,8 +214,10 @@ function setup() {
   install_fd
   install_rg
   install_zoxide
+  install_delta
   install_navi
   install_zabrze
+  install_yazi
 }
 
 

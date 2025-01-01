@@ -41,38 +41,6 @@ cmp.setup({
     -- documentation = cmp.config.window.bordered(),
   },
 
-  -- mapping = cmp.mapping.preset.insert({
-  --   ["<C-b>"] = cmp.mapping.scroll_docs(-4),
-  --   ["<C-f>"] = cmp.mapping.scroll_docs(4),
-  --   ["<C-Space>"] = cmp.mapping.complete(),
-  --   ["<ESC>"] = cmp.mapping.abort(),
-  --   -- Accept currently selected item.
-  --   -- Set `select` to `false` to only confirm explicitly selected items.
-  --   ["<CR>"] = cmp.mapping.confirm({ select = false }),
-  --   ["<Tab>"] = cmp.mapping(function(fallback)
-  --     if should_complete() then
-  --       if cmp.visible() then
-  --         cmp.select_next_item()
-  --       elseif luasnip.expand_or_jumpable() then
-  --         luasnip.expand_or_jump()
-  --       else
-  --         cmp.complete()
-  --       end
-  --     else
-  --       fallback()
-  --     end
-  --   end),
-  --   ["<S-Tab>"] = cmp.mapping(function(fallback)
-  --     if cmp.visible() then
-  --       cmp.select_prev_item()
-  --     elseif luasnip.expand_or_jumpable(-1) then
-  --       luasnip.expand_or_jump(-1)
-  --     else
-  --       fallback()
-  --     end
-  --   end)
-  -- }, { 'i', 's' }),
-
   mapping = {
     ["<ESC>"] = cmp.mapping.abort(),
     -- Accept currently selected item.
@@ -112,15 +80,6 @@ cmp.setup({
   }),
 })
 
--- Set configuration for specific filetype.
--- cmp.setup.filetype('gitcommit', {
---   sources = cmp.config.sources({
---     -- You can specify the `cmp_git` source if you were installed it.
---     { name = 'cmp_git' },
---   }, {
---     { name = 'buffer' },
---   })
--- })
 
 -- Use buffer source for `/` and `?` (if you enabled `native_menu`, this won't work anymore).
 cmp.setup.cmdline({ "/", "?" }, {

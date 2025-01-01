@@ -1,0 +1,42 @@
+% imagemagick, image
+
+
+# Resize images by size[px]
+: <files>; : <width>; : <height>; : <extension>; extension="$(echo <extension>)"; for file in <files>; do; magick "$file" -resize "<width>x<height>" -quality 100 "${file}${extension:+.$extension}"; done;
+
+
+# Resize images by scale[%]
+: <files>; : <width>; : <height>; : <extension>; extension="$(echo <extension>)"; for file in <files>; do; magick "$file" -resize "<scale>%" -quality 100 "${file}${extension:+.$extension}"; done;
+
+
+# Resize all images in current directory by size[px]
+: <width>; : <height>; : <extension>; extension="$(echo <extension>)"; for file in $(find . -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" -o -name "*.webp"\); do; magick "$file" -resize "<width>x<height>" -quality 100 "${file}${extension:+.$extension}"; done;
+
+
+# Resize all images in current directory by scale[%]
+: <width>; : <height>; : <extension>; extension="$(echo <extension>)"; for file in $(find . -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" -o -name "*.webp"\); do; magick "$file" -resize "<scale>%" -quality 100 "${file}${extension:+.$extension}"; done;
+
+
+# Remove the transparent pixels from all sides of the images
+for file in <files>; do; magick "$file" -trim +repage "${file%/*}/<prefix>${file##*/}"; done;
+
+
+# Add filenames text onto their respective images
+for file in <files>; do; magick "$file" -font "Noto-Sans-JP-Medium" -pointsize <pointsize> -gravity <gravity> -fill <color> -draw "text 0,0 $(basename "${file}")" "${file%/*}/<prefix>${file##*/}"; done;
+
+
+# Add sed-processed filenames text onto their respective images
+for file in <files>; do; local file_basename="$(basename "${file}")"; file_basename="${file_basename%.*}"; magick "$file" -font "Noto-Sans-JP-Medium" -pointsize "<pointsize>" -gravity "<gravity>" -fill "<color>" -draw "text 0,0 $(echo "${file_basename}" | sed -e "s|<text_pattern>|<text_replace>|")" "${file%/*}/<prefix>${file##*/}"; done;
+
+
+
+
+$ files: find . \( -maxdepth 2 -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" -o -name "*.webp" \) --- --multi --expand
+
+$ extension: echo -e " \npng\njpg\ngif\nwebp"
+
+$ pointsize: echo -e "16\n24\n32\n40\n48\n56\n64\n72\n80\n96\n128\n160\n256"
+
+$ gravity: echo -e "center\nnorth\nnortheast\neast\nsoutheast\nsouth\nsouthwest\nwest\nnorthwest"
+
+$ color: echo -e "black\nsilver\ngray\nwhite\nred\npurple\nmagenta\ngreen\nlime\nyellow\nblue\ncyan"

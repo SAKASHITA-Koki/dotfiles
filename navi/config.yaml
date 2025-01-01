@@ -3,19 +3,21 @@
 
 style:
   tag:
-    color: cyan # text color. possible values: https://bit.ly/3gloNNI
-    width_percentage: 15 # column width relative to the terminal window
+    color: blue # text color. possible values: https://bit.ly/3gloNNI
+    width_percentage: 3 # column width relative to the terminal window
     min_width: 10 # minimum column width as number of characters
   comment:
-    color: blue
-    width_percentage: 40
+    color: white
+    width_percentage: 42
     min_width: 45
   snippet:
-    color: white
+    color: dark_grey
+    width_percentage: 55
 
 finder:
   command: fzf # equivalent to the --finder option
-  # overrides: --tac # equivalent to the --fzf-overrides option
+  overrides: --with-nth 2,1,3
+  overrides_var: --no-select-1
   # overrides_var: --tac # equivalent to the --fzf-overrides-var option
 
 cheats:
