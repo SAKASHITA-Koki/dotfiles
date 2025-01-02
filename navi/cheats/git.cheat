@@ -16,6 +16,9 @@ git rebase -i "<commit_hash>^"
 # Show a specified commit
 git show "<commit_hash>"
 
+# View a file from a specified commit
+git show <commit_hash>:<git_file> | nvim -R -
+
 # Show the change history for a specific file
 git log -p -- "<git_file>"
 
