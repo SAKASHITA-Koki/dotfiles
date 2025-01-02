@@ -467,36 +467,17 @@ local spec = {
   {
     "rmagatti/auto-session",
     enabled = not is_vscode,
-    lazy = true,
-    event = "VimEnter",
     opts = {
       log_level = "error",
-      auto_save_enabled = true,
-      auto_restore_enabled = true,
-      auto_resstion_create_enabled = true,
-      auto_session_suppress_dirs = {
+      suppressed_dirs = {
         "~/",
         "~/Downloads",
         "~/Desktop",
         "/",
       },
+      args_allow_single_directory = false,
+      args_allow_files_auto_save = false,
     },
-    config = function(_, opts)
-      local auto_session = require("auto-session")
-      auto_session.setup(opts)
-      -- local id = vim.api.nvim_create_augroup(
-      --   "AutoSessionGroup", { clear = true } )
-      -- vim.api.nvim_create_autocmd(
-      --   { "VimLeavePre" },
-      --   {
-      --     group = id,
-      --     desc = "save session on BufWritePost",
-      --     callback = function()
-      --       auto_session.SaveSession()
-      --     end
-      --   }
-      -- )
-    end,
   },
 
   -- ref: https://github.com/nvim-treesitter/nvim-treesitter/#supported-languages
