@@ -724,7 +724,19 @@ local spec = {
         command_palette = true,
         long_message_to_split = true,
         inc_rename = false,
-        lsp_doc_border = false,
+        lsp_doc_border = true,
+      },
+      lsp = {
+        signature = {
+          enabled = true,
+          opts = {
+            size = {
+              max_width = 70,
+              height = 10,
+            },
+            scrollbar = false,
+          },
+        },
       },
     },
     dependencies = {
