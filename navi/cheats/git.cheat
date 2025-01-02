@@ -10,6 +10,9 @@ git branch -d "<branch>"
 # Edit latest commit messasge
 git --amend -m "<message>"
 
+# Copy commit hash to clipboard
+echo -n "<commit_hash>" | pbcopy
+
 # Start interactive rebase
 git rebase -i "<commit_hash>^"
 
