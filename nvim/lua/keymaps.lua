@@ -383,14 +383,14 @@ local map = {
     ["q/"] = { "", "Disable command history" },
     x = { '"_x', "Delete a character without saving it to any register" },
 
-    gn = {
+    ["<C-g>"] = {
       function ()
         require("gitsigns").next_hunk()
       end,
       "Jump to the next hunk",
       { dependencies = { "lewis6991/gitsigns.nvim" } }
     },
-    gN = {
+    ["<C-S-G>"] = {
       function ()
         require("gitsigns").prev_hunk()
       end,
