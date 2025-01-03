@@ -254,7 +254,12 @@ local map = {
       'Append ";" to the current line',
     },
 
-    ["<C-s>"] = { ":w<CR>", "Save current file" },
+    ["<C-s>"] = {
+      function ()
+        vim.api.nvim_command('write')
+      end,
+      "Save current file"
+    },
 
     ["<LEADER>f"] = {
       function ()
