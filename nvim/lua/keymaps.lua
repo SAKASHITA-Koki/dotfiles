@@ -270,7 +270,7 @@ local map = {
     },
     ["<LEADER>j"] = {
       function ()
-        require("neo-tree.command").execute({ action = "focus" })
+        require("neo-tree.command").execute({ action = "focus", reveal = true })
       end,
       "Open File System",
       { dependencies = { "nvim-neo-tree/neo-tree.nvim" } }
