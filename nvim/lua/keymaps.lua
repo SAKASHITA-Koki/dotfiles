@@ -385,14 +385,24 @@ local map = {
 
     ["<C-g>"] = {
       function ()
-        require("gitsigns").next_hunk()
+        require("gitsigns").nav_hunk("next", {
+          wrap = true,
+          navigation_message = false,
+          preview = false,
+          target = "all"
+        })
       end,
       "Jump to the next hunk",
       { dependencies = { "lewis6991/gitsigns.nvim" } }
     },
     ["<C-S-G>"] = {
       function ()
-        require("gitsigns").prev_hunk()
+        require("gitsigns").nav_hunk("prev", {
+          wrap = true,
+          navigation_message = false,
+          preview = false,
+          target = "all"
+        })
       end,
       "Jump to the previous hunk",
       { dependencies = { "lewis6991/gitsigns.nvim" } }
