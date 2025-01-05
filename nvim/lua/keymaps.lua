@@ -484,6 +484,21 @@ local map = {
       { dependencies = { "gbprod/substitute.nvim" } },
     },
 
+    ih = {
+      function ()
+        require("gitsigns").select_hunk()
+      end,
+      "Select hunk",
+      { dependencies = { "lewis6991/gitsigns.nvim" }}
+    },
+    ah = {
+      function ()
+        require("gitsigns").select_hunk()
+      end,
+      "Select hunk",
+      { dependencies = { "lewis6991/gitsigns.nvim" }}
+    },
+
   },
 
   o = {
@@ -504,6 +519,20 @@ local map = {
       end,
       "Jump current line",
       { dependencies = { "smoka7/hop.nvim" } },
+    },
+    ih = {
+      function ()
+        require("gitsigns").select_hunk()
+      end,
+      "Select hunk",
+      { dependencies = { "lewis6991/gitsigns.nvim" }}
+    },
+    ah = {
+      function ()
+        require("gitsigns").select_hunk()
+      end,
+      "Select hunk",
+      { dependencies = { "lewis6991/gitsigns.nvim" }}
     },
 
     H = { "^", "Move cursor to the start of current line" },
