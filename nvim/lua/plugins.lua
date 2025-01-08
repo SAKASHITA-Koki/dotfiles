@@ -25,11 +25,6 @@ local spec = {
     end
   },
 
-  -- {
-  --   "tpope/vim-fugitive",
-  --   lazy = true,
-  -- },
-
   {
     "dinhhuy258/git.nvim",
     lazy = true,
@@ -84,108 +79,7 @@ local spec = {
     lazy = true,
     event = "VeryLazy",
     opts = {},
-    -- config = function (_, opts)
-    --   require("toggleterm").setup(opts)
-    --
-    --   local Terminal  = require("toggleterm.terminal").Terminal
-    --   local lazygit = Terminal:new({
-    --     cmd = "lazygit",
-    --     dir = "git_dir",
-    --     direction = "float",
-    --     float_opts = {
-    --       border = "rounded",
-    --     },
-    --     -- on_open = function (term)
-    --     --   vim.cmd("startinsert!")
-    --     --   -- vim.keymap.set("n", "q", "<CMD>close<CR>",
-    --     --   --   { noremap = true, silent = true, buffer = term.bufnr })
-    --     -- end
-    --   })
-    --   vim.keymap.set(
-    --     "n",
-    --     "<leader>g",
-    --     function ()
-    --       lazygit:toggle()
-    --     end,
-    --     { desc = "Open lazygit", noremap = true, silent = true }
-    --   )
-    --   local commit = Terminal:new({
-    --     cmd = "lazygit",
-    --     dir = "git_dir",
-    --     direction = "float",
-    --     float_opts = {
-    --       border = "rounded",
-    --     },
-    --     on_open = function (_)
-    --       local timer = vim.uv.new_timer()
-    --       timer:start(500, 0, vim.schedule_wrap(function()
-    --         vim.api.nvim_feedkeys(
-    --           vim.api.nvim_replace_termcodes("ac", true, true, true),
-    --           "in",
-    --           true
-    --         )
-    --       end))
-    --     end
-    --   })
-    --   vim.keymap.set(
-    --     "n",
-    --     "<leader>c",
-    --     function ()
-    --       commit:toggle()
-    --     end,
-    --     { desc = "Add all changed files and commit them", noremap = true, silent = true }
-    --   )
-    --   local term = Terminal:new({
-    --     direction = "float",
-    --     float_opts = {
-    --       border = "rounded",
-    --     },
-    --     on_open = function (_)
-    --       vim.cmd("startinsert!")
-    --     end
-    --   })
-    --   vim.keymap.set(
-    --     "n",
-    --     "<LEADER>t",
-    --     function ()
-    --       term:toggle()
-    --     end,
-    --     { desc = "Open terminal", noremap = true, silent = true }
-    --   )
-    -- end,
-    -- dependencies = {
-    --   "dinhhuy258/git.nvim",
-    -- },
-    -- reserved_keys = {
-    --   n = {
-    --     ["<LEADER>g"] = "Open Lazygit",
-    --     ["<LEADER>c"] = "Add all changed files and commit them",
-    --     ["<LEADER>t"] = "Open terminal",
-    --   }
-    -- },
   },
-
-  -- {
-  --   "numToStr/FTerm.nvim",
-  --   lazy = true,
-  --   event = "VeryLazy",
-  --   opts = {
-  --     ft = "Lazygit",
-  --     border = "rounded",
-  --     dimentions = {
-  --       width = 0.9,
-  --       height = 0.9,
-  --     },
-  --     cmd = "lazygit",
-  --     auto_close = true,
-  --   },
-  --   config = function (_, opts)
-  --     require("FTerm").setup(opts)
-  --     vim.keymap.set("n", "<LEADER>g", function ()
-  --       require("FTerm").toggle()
-  --     end, { desc = "Open Lazygit", noremap = true })
-  --   end
-  -- },
 
   -- color code highlight in its color
   {
@@ -429,17 +323,6 @@ local spec = {
       require("hlchunk").setup(opts)
     end,
   },
-
-  -- Currently disabled, because it's conflicting with hlchunk
-  -- https://github.com/shellRaining/hlchunk.nvim/issues/112#issuecomment-2227170588
-  -- maybe fixed soon
-  -- {
-  --   "kevinhwang91/nvim-hlslens",
-  --   enabled = not is_vscode,
-  --   lazy = true,
-  --   event = "VeryLazy",
-  --   config = true,
-  -- },
 
   {
     "smoka7/hop.nvim",
