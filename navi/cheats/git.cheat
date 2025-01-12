@@ -7,6 +7,9 @@ git switch "<branch>"
 # Remove branch
 git branch -d "<branch>"
 
+# Clean up local Git branches that have been deleted from the remote repository
+git fetch --prune && git branch -vv | grep ': gone]' | awk '{print $1}' | xargs -r git branch -d
+
 # Edit latest commit messasge
 git --amend -m "<message>"
 
