@@ -115,7 +115,11 @@ eval "$(zoxide init zsh)"
 # eval "$(fzf --zsh)"
 # Initialize zabrze(abbriviation)
 # [!] You should initialize zabrze after setting key-bindings.
+# [!] If abbreviations fail to expand and cause unexpected line breaks,
+#     there might be an issue with this configuration file.
+#     You should check the syntax and ensure config file.
 eval "$(zabrze init --bind-keys)"
+bindkey "/" __zabrze::expand-and-self-insert
 
 
 # Activate mise(environment manager)
