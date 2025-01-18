@@ -193,29 +193,9 @@ function project() {
     fi
   fi
 }
-function prj() {
-  project "$1"
-  return $?
-}
-function pr() {
-  project "$1"
-  return $?
-}
-function p() {
-  project "$1"
-  return $?
-}
 
 function project_edit() {
   project "$1" && $EDITOR
-  return $?
-}
-function pre() {
-  project_edit "$1"
-  return $?
-}
-function pe() {
-  project_edit "$1"
   return $?
 }
 
@@ -237,23 +217,6 @@ function make_project() {
     fi
   fi
 }
-function mkprj() {
-  make_project "$1"
-  return $?
-}
-function mkpr() {
-  make_project "$1"
-  return $?
-}
-function mkp() {
-  make_project "$1"
-  return $?
-}
-function mp() {
-  make_project "$1"
-  return $?
-}
-
 
 function fuzzy_find() {
   local base_dir="${1:-.}"
@@ -267,11 +230,6 @@ function fuzzy_find() {
     return 1
   fi
 }
-function ffd() {
-  fuzzy_find "$1"
-  return $?
-}
-
 
 function live_grep() {
   local rg_prefix="rg --column --line-number --no-heading --color=always --smart-case "
@@ -279,11 +237,6 @@ function live_grep() {
       --ansi --phony --query "${1}" \
       --preview 'if [ -n "$(echo {q} | sed "s/^ *//"| sed "s/ *$//")" ]; then; bat --color=always --line-range=$(( ($(echo {} | cut -f 2 -d :) - 5) > 0 ? ($(echo {} | cut -f 2 -d :) - 5) : 0 )): -H $(echo {} | cut -f 2 -d :)  $(echo {} | cut -f 1 -d :); else; bat --color=always $(echo {} | cut -f 1 -d :); fi' | cut -f 1 -d ":"
 }
-function frg() {
-  live_grep "$1"
-  return $?
-}
-
 
 # print color list (useful for prompt customization)
 function colorlist() {
@@ -304,22 +257,9 @@ function dot() {
   _interactive_cd "${HOME}/dotfiles/" "$1" 1
   return $?
 }
-function d() {
-  dot "$1"
-  return $?
-}
 
 function dot_edit() {
   dot "$1" && $EDITOR
-}
-function dote() {
-  dot_edit "$1"
-}
-function dte() {
-  dot_edit "$1"
-}
-function de() {
-  dot_edit "$1"
 }
 
 
@@ -331,12 +271,6 @@ function queried_navi() {
     read -r query <<< "$*"
     navi -q "$query"
   fi
-}
-function nv() {
-  queried_navi "${*}"
-}
-function q() {
-  queried_navi "${*}"
 }
 
 
