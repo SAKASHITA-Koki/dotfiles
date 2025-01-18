@@ -111,8 +111,10 @@ zstyle ':completion:*' list-colors "${LS_COLORS}"
 
 # Initialize zoxide(modern replacement of `cd`)
 eval "$(zoxide init zsh)"
+
 # Integrate fzf
-# eval "$(fzf --zsh)"
+eval "$(fzf --zsh)"
+
 # Initialize zabrze(abbriviation)
 # [!] You should initialize zabrze after setting key-bindings.
 # [!] If abbreviations fail to expand and cause unexpected line breaks,
