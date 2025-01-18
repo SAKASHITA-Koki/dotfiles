@@ -325,6 +325,36 @@ __ls() {
 }
 alias ls='__ls'
 
+
+# ------------------------------
+# Widget
+# ------------------------------
+
+
+function zd_widget() {
+  zd
+  zle reset-prompt
+}
+zle -N zd_widget
+bindkey '^j' zd_widget
+
+
+function navi_widget() {
+  navi
+  zle reset-prompt
+}
+zle -N navi_widget
+bindkey '^k' navi_widget
+
+
+function project_edit_widget() {
+  project_edit
+  zle reset-prompt
+}
+zle -N project_edit_widget
+bindkey '^h' project_edit_widget
+
+
 # ------------------------------
 # Aliases
 # ------------------------------
