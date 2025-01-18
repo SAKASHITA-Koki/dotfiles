@@ -274,6 +274,29 @@ function queried_navi() {
 }
 
 
+function interactive_stash() {
+  if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    echo "Error: This directory is not under Git version control." >&2
+    return 1
+  fi
+
+  local delimiter="	"
+  local push_prefix="Push"
+  local pop_prefix="Pop"
+  local stash_list=$(git stash list --pretty=format:"${pop_prefix}${delimiter}%gd")
+  local choices=$(echo -e "${push_prefix}\n$stash_list")
+  local selected=$(echo "$choices" | fzf --header="Choose '$push_prefix' to stash changes or select a stash to pop" --preview="if [[ {1} =~ ^${pop_prefix} ]]; then git stash show -p {2} --color=always | delta; else git diff --color=always | delta; fi" --delimiter="${delimiter}")
+
+  if [[ "$selected" =~ "^$push_prefix" ]]; then
+    git stash push -a
+  elif [[ "$selected" =~ "^$pop_prefix" ]]; then
+    local stash_id=$(echo "$selected" | cut -d"${delimiter}" -f 2)
+    git stash pop "stash@{$stash_id}"
+  else
+    echo "No valid selection made." >&2
+  fi
+}
+
 # dispatch notification on mac
 if [[ "${OSTYPE}" == "darwin"* ]]; then
   function _notify() {
