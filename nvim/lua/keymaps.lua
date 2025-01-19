@@ -332,7 +332,7 @@ local map = {
       "Open terminal",
       { dependencies = { "akinsho/toggleterm.nvim" } },
     },
-    ["<LEADER>gg"] = {
+    ["<LEADER>g"] = {
       function ()
         require("configs/toggleterm").lazygit:toggle()
       end,
@@ -395,7 +395,7 @@ local map = {
       "Jump to the next hunk",
       { dependencies = { "lewis6991/gitsigns.nvim" } }
     },
-    ["<C-S-G>"] = {
+    ["<C-S-g>"] = {
       function ()
         require("gitsigns").nav_hunk("prev", {
           wrap = true,
@@ -407,14 +407,14 @@ local map = {
       "Jump to the previous hunk",
       { dependencies = { "lewis6991/gitsigns.nvim" } }
     },
-    ["<LEADER>ga"] = {
+    ["<C-a>"] = {
       function ()
         require("gitsigns").stage_hunk()
       end,
       "Stage a hunk on cursor",
       { dependencies = { "lewis6991/gitsigns.nvim" } }
     },
-    ["<LEADER>gA"] = {
+    ["<C-S-a>"] = {
       function ()
         require("gitsigns").stage_buffer()
       end,
