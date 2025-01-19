@@ -135,12 +135,19 @@ local map = {
     ["<C-]>"] = { "`]", "Jump to end of previously changed or yanked text" },
     -- ["{"] = { "<C-o>", "Jump to older position in jump list" },
     -- ["}"] = { "<C-i>", "Jump to newer position in jump list" },
-    F = {
+    -- F = {
+    --   function ()
+    --     require("hop").hint_char2({ current_line_only = false, multi_windows = false })
+    --   end,
+    --   "Jump across windows",
+    --   { dependencies = { "smoka7/hop.nvim" } },
+    -- },
+    ["<C-f>"] = {
       function ()
-        require("hop").hint_char2({ current_line_only = false, multi_windows = false })
+        require("flash").jump()
       end,
-      "Jump across windows",
-      { dependencies = { "smoka7/hop.nvim" } },
+      "Flash search",
+      { dependencies = { "folke/flash.nvim" } },
     },
 
     p = {
@@ -526,23 +533,23 @@ local map = {
 
   o = {
 
-    F = {
-      function ()
-        require("hop").hint_char1({ current_line_only = true })
-      end,
-      "Jump current line",
-      { dependencies = { "smoka7/hop.nvim" } },
-    },
-    T = {
-      function ()
-        require("hop").hint_char1({
-          current_line_only = true,
-          hint_offset = -1,
-        })
-      end,
-      "Jump current line",
-      { dependencies = { "smoka7/hop.nvim" } },
-    },
+    -- F = {
+    --   function ()
+    --     require("hop").hint_char1({ current_line_only = true })
+    --   end,
+    --   "Jump current line",
+    --   { dependencies = { "smoka7/hop.nvim" } },
+    -- },
+    -- T = {
+    --   function ()
+    --     require("hop").hint_char1({
+    --       current_line_only = true,
+    --       hint_offset = -1,
+    --     })
+    --   end,
+    --   "Jump current line",
+    --   { dependencies = { "smoka7/hop.nvim" } },
+    -- },
     ih = {
       function ()
         require("gitsigns").select_hunk()

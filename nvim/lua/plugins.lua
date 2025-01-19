@@ -324,20 +324,27 @@ local spec = {
     end,
   },
 
+  -- {
+  --   "smoka7/hop.nvim",
+  --   lazy = true,
+  --   event = "VeryLazy",
+  --   opts = {
+  --     keys = "etovxqpdygfblzhckisuran"
+  --   },
+  --   config = function (_, opts)
+  --     require("hop").setup(opts)
+  --     vim.api.nvim_set_hl(0, "HopUnmatched", { link = "NonText" })
+  --     vim.api.nvim_set_hl(0, "HopNextKey", { link = "DiagnosticInfo" })
+  --     vim.api.nvim_set_hl(0, "HopNextKey1", { link = "DiagnosticWarn" })
+  --     vim.api.nvim_set_hl(0, "HopNextKey2", { link = "DiagnosticInfo" })
+  --   end
+  -- },
+
   {
-    "smoka7/hop.nvim",
+    "folke/flash.nvim",
     lazy = true,
     event = "VeryLazy",
-    opts = {
-      keys = "etovxqpdygfblzhckisuran"
-    },
-    config = function (_, opts)
-      require("hop").setup(opts)
-      vim.api.nvim_set_hl(0, "HopUnmatched", { link = "NonText" })
-      vim.api.nvim_set_hl(0, "HopNextKey", { link = "DiagnosticInfo" })
-      vim.api.nvim_set_hl(0, "HopNextKey1", { link = "DiagnosticWarn" })
-      vim.api.nvim_set_hl(0, "HopNextKey2", { link = "DiagnosticInfo" })
-    end
+    opts = {},
   },
 
   {
