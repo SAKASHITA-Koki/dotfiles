@@ -82,6 +82,14 @@ abbrevs:
   - abbr: st
     snippet: interactive_stash
 
+  - abbr: sw
+    snippet: switch
+    global: true
+    context: '^git\s'
+
+  - abbr: switch
+    snippet: git switch
+
   - abbr: ga
     snippet: git add -A
 
