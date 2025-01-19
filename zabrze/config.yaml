@@ -76,6 +76,9 @@ abbrevs:
     global: true
     context: '^git\s'
 
+  - abbr: stash
+    snippet: interactive_stash
+
   - abbr: st
     snippet: interactive_stash
 
