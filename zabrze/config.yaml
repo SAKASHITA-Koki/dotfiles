@@ -97,6 +97,12 @@ abbrevs:
   - abbr: switch
     snippet: git switch
 
+  - abbr: sw
+    snippet: git switch
+
+  - abbr: swc
+    snippet: git switch -c
+
   - abbr: ga
     snippet: git add -A
 
