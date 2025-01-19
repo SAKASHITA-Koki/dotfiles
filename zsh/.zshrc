@@ -31,6 +31,7 @@ zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 # fzf-tab is quite useful. but it's too laggy for my pc. so currently disable it.
 # zinit light Aloxaf/fzf-tab
+zinit light hlissner/zsh-autopair
 
 # Add in snippets
 zinit snippet OMZL::git.zsh
