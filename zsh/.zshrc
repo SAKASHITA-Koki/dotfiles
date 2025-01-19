@@ -136,6 +136,25 @@ eval "$(mise activate zsh)"
 # ------------------------------
 
 
+function _interactive_select_dir() {
+  local base_dir="${1:-.}"
+  base_dir="${base_dir%/}"
+  local directories=$(find "${base_dir}" -type d -maxdepth ${3:-1} | tail -n +2 | grep -Ev "/\.")
+  local directory_names=$(echo "${directories}" | sed "s/^\.\///" | sed "s|^${base_dir}\/||")
+  local selected_dir
+  selected_dir=$(echo "${directory_names}" | fzf -0 -1 -q "$2" --preview "if [ -d '${base_dir}/{}' ]; then; if [ -d '${base_dir}/{}/.git' ]; then; git -C '${base_dir}/{}' log --pretty=format:'%h %<(60,trunc)%s [%ad] %<(10,trunc)%an' --date=short; else; exa -T --color=always --icons '${base_dir}/{}'; fi; fi;")
+  if [ -z "${selected_dir}" ]; then
+    return 1
+  elif [ -d "${base_dir}/${selected_dir}" ]; then
+    echo "${base_dir}/${selected_dir}"
+    return 0
+  else
+    echo "No directory selected" >&2
+    return 1
+  fi
+}
+
+
 function _interactive_cd() {
   local base_dir="${1:-.}"
   base_dir="${base_dir%/}"
@@ -332,28 +351,44 @@ alias ls='__ls'
 # ------------------------------
 
 
-function zd_widget() {
-  zd
+function interactive_cd_widget() {
+  local selected_dir="$(_interactive_select_dir ./ "" 3)"
+  if [ -d "${selected_dir}" ]; then
+    BUFFER="cd ${selected_dir}"
+    zle accept-line
+  fi
   zle reset-prompt
 }
-zle -N zd_widget
-bindkey '^j' zd_widget
+zle -N interactive_cd_widget
+bindkey '^j' interactive_cd_widget
 
 
 function navi_widget() {
-  navi
-  zle reset-prompt
+  BUFFER="navi"
+  zle accept-line
 }
 zle -N navi_widget
 bindkey '^k' navi_widget
 
 
+function nvim_widget() {
+  BUFFER="nvim"
+  zle accept-line
+}
+zle -N nvim_widget
+bindkey '^n' nvim_widget
+
+
 function project_edit_widget() {
-  project_edit
+  local selected_dir="$(_interactive_select_dir "${HOME}/Projects/" "" 1)"
+  if [ -d "${selected_dir}" ]; then
+    BUFFER="cd ${selected_dir} && nvim"
+    zle accept-line
+  fi
   zle reset-prompt
 }
 zle -N project_edit_widget
-bindkey '^h' project_edit_widget
+bindkey '^p' project_edit_widget
 
 
 # ------------------------------
