@@ -317,7 +317,7 @@ function interactive_stash() {
     git stash push -a
   elif [[ "$selected" =~ "^$pop_prefix" ]]; then
     local stash_id=$(echo "$selected" | cut -d"${delimiter}" -f 2)
-    git stash pop "stash@{$stash_id}"
+    git stash pop "$stash_id"
   else
     echo "No valid selection made." >&2
   fi
