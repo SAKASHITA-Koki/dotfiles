@@ -89,6 +89,12 @@ abbrevs:
   - abbr: st
     snippet: interactive_stash
 
+  - abbr: sta
+    snippet: interactive_stash
+
+  - abbr: stas
+    snippet: interactive_stash
+
   - abbr: sw
     snippet: switch
     global: true
