@@ -24,6 +24,14 @@
 [interactive]
   diffFilter = delta --color-only
 
+[log]
+  date = short
+  decorate = short
+  abbrevCommit = true
+  graph = true
+
+[format]
+  pretty = %C(blue bold)%h %C(reset)%s%n       %C(red bold)%d%C(reset) %C(008)%ad - %an%C(reset)%n
 
 [gpg]
   program = gpg
@@ -65,4 +73,3 @@
   smudge = git-lfs smudge -- %f
   process = git-lfs filter-process
   required = true
-
