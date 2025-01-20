@@ -300,9 +300,58 @@ function queried_navi() {
 }
 
 
-function interactive_stash() {
+function ___is_under_git() {
   if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-    echo "Error: This directory is not under Git version control." >&2
+    echo "This directory is not under Git version control." >&2
+    return 1
+  fi
+  return 0
+}
+
+
+function interactive_switch() {
+  if ! ___is_under_git; then
+    return 1
+  fi
+  local branches="$(git branch --list | grep -v '^\*' | sed 's/^ *//')"
+  if [ $# -eq 0 ]; then
+    local result
+    result="$(echo "$branches" | fzf --print-query --preview='git show {} | delta')"
+    if [ $? -eq 0 ]; then
+      local branch="$(echo "$result" | tail -n +2)"
+      git switch "$branch"
+      return $?
+    else
+      local branch="$(echo "$result" | head -n 1)"
+      if [ -n "$branch" ]; then
+        git switch -c "$branch"
+        return $?
+      else
+        return 1
+      fi
+    fi
+  else
+    local result
+    result="$(echo "$branches" | fzf -0 -1 -q "$*" --print-query)"
+    if [ $? -eq 0 ]; then
+      local branch="$(echo "$result" | tail -n +2)"
+      git switch "$branch"
+      return $?
+    else
+      local branch="$(echo "$result" | head -n 1)"
+      if [ -n "$branch" ]; then
+        git switch -c "$branch"
+        return $?
+      else
+        return 1
+      fi
+    fi
+  fi
+}
+
+
+function interactive_stash() {
+  if ! ___is_under_git; then
     return 1
   fi
 
