@@ -17,7 +17,7 @@ git --amend -m "<message>"
 echo -n "<commit_hash>" | pbcopy
 
 # Start interactive rebase
-git rebase -i "<commit_hash>^"
+git rebase -i "<unpushed_commit_hash>^"
 
 # Show a specified commit
 git show "<commit_hash>"
@@ -61,3 +61,5 @@ $ modified_files_from_commit : git diff --name-only "<commit_hash>" HEAD --- --m
 $ conflicting_files: git diff --name-only --diff-filter=U --- --multi --expand --preview 'bat --style=numbers --color=always {}'
 
 $ commit_hash : git log --pretty=format:'%h %<(60,trunc)%s [%ad] %<(10,trunc)%an' --date=short --- --preview "git show --pretty=format:'%C(magenta)%h %C(white)%an %C(008)(%ad)%Creset%n%n%C(008)%s%Creset' --date=format:'%Y-%m-%d %H:%M' --color=always $(echo {} | cut -d ' ' -f 1) | delta" --map "cut -d ' ' -f 1"
+
+$ unpushed_commit_hash : git log origin/$(git rev-parse --abbrev-ref HEAD)..HEAD --pretty=format:'%h %<(60,trunc)%s [%ad] %<(10,trunc)%an' --date=short --- --preview "git show --pretty=format:'%C(magenta)%h %C(white)%an %C(008)(%ad)%Creset%n%n%C(008)%s%Creset' --date=format:'%Y-%m-%d %H:%M' --color=always $(echo {} | cut -d ' ' -f 1) | delta" --map "cut -d ' ' -f 1"
