@@ -95,13 +95,22 @@ abbrevs:
     context: '^git\s'
 
   - abbr: switch
-    snippet: git switch
+    snippet: interactive_switch
 
   - abbr: sw
-    snippet: git switch
+    snippet: interactive_switch
 
-  - abbr: swc
-    snippet: git switch -c
+  - abbr: swi
+    snippet: interactive_switch
+
+  - abbr: swit
+    snippet: interactive_switch
+
+  - abbr: switc
+    snippet: interactive_switch
+
+  - abbr: swit
+    snippet: interactive_switch
 
   - abbr: ga
     snippet: git add -A
