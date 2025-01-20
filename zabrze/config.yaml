@@ -78,6 +78,36 @@ abbrevs:
     global: true
     context: '^git\s'
 
+  - abbr: l
+    snippet: log
+    global: true
+    context: '^git\s'
+
+  - abbr: g
+    snippet: log --graph
+    global: true
+    context: '^git\s'
+
+  - abbr: g
+    snippet: --graph
+    global: true
+    context: '^git log\s'
+
+  - abbr: graph
+    snippet: log --graph
+    global: true
+    context: '^git\s'
+
+  - abbr: g
+    snippet: log --graph
+    global: true
+    context: '^git\slog\s'
+
+  - abbr: gr
+    snippet: log --graph
+    global: true
+    context: '^git\s'
+
   - abbr: st
     snippet: stash
     global: true
