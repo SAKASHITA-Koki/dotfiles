@@ -54,10 +54,10 @@ zinit cdreplay -q
 
 bindkey -v
 bindkey -M viins 'jj' vi-cmd-mode
-bindkey -M viins '^J' history-search-forward
-bindkey -M viins '^K' history-search-backward
-bindkey -M viins '^L' vi-forward-char
-bindkey -M viins '^H' vi-backward-char
+# accept zsh-autosuggestions
+bindkey -M viins '^h' forward-char
+bindkey -M vicmd 'H' beginning-of-line
+bindkey -M vicmd 'L' end-of-line
 
 
 # ------------------------------
