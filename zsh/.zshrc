@@ -363,7 +363,7 @@ function interactive_stash() {
   local selected=$(echo "$choices" | fzf --header="Choose '$push_prefix' to stash changes or select a stash to pop" --preview="if [[ {1} =~ ^${pop_prefix} ]]; then git stash show -p {2} --color=always | delta; else git diff --color=always | delta; fi" --delimiter="${delimiter}")
 
   if [[ "$selected" =~ "^$push_prefix" ]]; then
-    git stash push -a
+    git stash push -u
   elif [[ "$selected" =~ "^$pop_prefix" ]]; then
     local stash_id=$(echo "$selected" | cut -d"${delimiter}" -f 2)
     git stash pop "$stash_id"
