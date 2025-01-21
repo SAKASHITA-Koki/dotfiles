@@ -513,7 +513,6 @@ local spec = {
               ["<c-j>"] = actions.move_selection_next,
               ["<c-k>"] = actions.move_selection_previous,
               ["<c-q>"] = actions.close,
-              ["jj"] = actions.close,
               ["<c-v>"] = actions.select_vertical,
               ["<c-s>"] = actions.select_horizontal,
               ["<cr>"] = telescope_custom_actions.multi_selection_open,
