@@ -180,6 +180,11 @@ abbrevs:
     global: true
     context: '^git\s'
 
+  - abbr: f
+    snippet: fetch
+    global: true
+    context: '^git\s'
+
   - abbr: p
     snippet: push
     global: true
