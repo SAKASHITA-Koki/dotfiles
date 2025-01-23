@@ -139,7 +139,7 @@ eval "$(mise activate zsh)"
 function _interactive_select_dir() {
   local base_dir="${1:-.}"
   base_dir="${base_dir%/}"
-  local directories=$(find "${base_dir}" -type d -maxdepth ${3:-1} | tail -n +2 | grep -Ev "/\.")
+  local directories=$(fd "${base_dir}" --type d --max-depth ${3:-1} --follow | grep -Ev "/\.")
   local directory_names=$(echo "${directories}" | sed "s/^\.\///" | sed "s|^${base_dir}\/||")
   local selected_dir
   selected_dir=$(echo "${directory_names}" | fzf -0 -1 -q "$2" --preview "if [ -d '${base_dir}/{}' ]; then; if [ -d '${base_dir}/{}/.git' ]; then; git -C '${base_dir}/{}' log --pretty=format:'%h %<(60,trunc)%s [%ad] %<(10,trunc)%an' --date=short; else; exa -T --color=always --icons '${base_dir}/{}'; fi; fi;")
