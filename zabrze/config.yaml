@@ -42,6 +42,22 @@ abbrevs:
   - abbr: frg
     snippet: live_grep
 
+  - abbr: la
+    snippet: ls -a
+
+  - abbr: a
+    snippet: -a
+    global: true
+    context: '^ls\s'
+
+  - abbr: ll
+    snippet: ls -l
+
+  - abbr: l
+    snippet: -l
+    global: true
+    context: '^ls\s'
+
   # ------------------------------
   # paths
   # ------------------------------
