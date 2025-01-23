@@ -91,7 +91,7 @@ zshaddhistory() {
 # ------------------------------
 
 # Set LS_COLORS
-eval "$(gdircolors "$(pwd)/.colorrc" 2>/dev/null)"
+eval "$(gdircolors "${HOME}/dotfiles/zsh/.colorrc")"
 
 # Completion styling
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
