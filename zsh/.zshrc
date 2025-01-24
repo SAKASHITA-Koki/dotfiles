@@ -402,8 +402,11 @@ alias ls='__ls'
 
 
 function interactive_cd_widget() {
-  local selected_dir="$(_interactive_select_dir ./ "" 3)"
-  if [ -d "${selected_dir}" ]; then
+  local selected_dir
+  local result
+  selected_dir="$(_interactive_select_dir ./ "" 1)"
+  result=$?
+  if [ $result -eq 0 -a -d "${selected_dir}" ]; then
     BUFFER="cd ${selected_dir}"
     zle accept-line
   fi
