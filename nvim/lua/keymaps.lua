@@ -222,7 +222,7 @@ local map = {
       "Split node under the curosr",
       {
         dependencies = {
-          "gbprod/substitute.nvim",
+          "Wansmer/treesj",
           "echasnovski/mini.splitjoin",
         }
       },
@@ -239,7 +239,7 @@ local map = {
       "Join node under the cursor",
       {
         dependencies = {
-          "gbprod/substitute.nvim",
+          "Wansmer/treesj",
           "echasnovski/mini.splitjoin",
         }
       },
