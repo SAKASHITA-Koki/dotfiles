@@ -259,7 +259,8 @@ function fuzzy_find() {
 
 function live_grep() {
   local rg_prefix="rg --column --line-number --no-heading --color=always --smart-case "
-  fzf --bind "change:reload:${rg_prefix} {q} || true" \
+  fzf --bind "start:reload:${rg_prefix} {q} || true" \
+      --bind "change:reload:${rg_prefix} {q} || true" \
       --ansi --phony --query "${1}" \
       --preview 'if [ -n "$(echo {q} | sed "s/^ *//"| sed "s/ *$//")" ]; then; bat --color=always --line-range=$(( ($(echo {} | cut -f 2 -d :) - 5) > 0 ? ($(echo {} | cut -f 2 -d :) - 5) : 0 )): -H $(echo {} | cut -f 2 -d :)  $(echo {} | cut -f 1 -d :); else; bat --color=always $(echo {} | cut -f 1 -d :); fi' | cut -f 1 -d ":"
 }
