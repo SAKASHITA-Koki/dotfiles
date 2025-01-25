@@ -5,10 +5,8 @@
 # Compress videos
 for file in <inputs>; do; ffmpeg -i "$file" -r 30.0 -vf "scale=if(gte(iw\,ih)\,min(<size>\,iw)\,-2):if(lt(iw\,ih)\,min(<size>\,ih)\,-2)" -an -crf 28 -hide_banner -loglevel warning "${file}.mp4"; done;
 
-
 # Compress videos without scale-down
 for file in <inputs>; do; ffmpeg -i "$file" -r 30.0 -an -crf 28 -hide-banner -loglevel warning "${file}.mp4"; done;
-
 
 # Mute videos
 for file in <inputs>; do; ffmpeg -i "$file" -an -hide_banner -loglevel warning "${file}.mp4"; done;
@@ -20,4 +18,4 @@ $ input: find . \( -maxdepth 2 -name "*.mov" -o -name "*.avi" -o -name "*.mp4" \
 
 $ inputs: find . \( -maxdepth 2 -name "*.mov" -o -name "*.avi" -o -name "*.mp4" \) --- --preview "ffprobe {} 2>&1 | head -n 6" --multi --expand
 
-$ size: echo -e "1920 (FHD)\n1600 (HD+)\n1280 (720p)\n960\n640\n426 (240p)\n256 (144p)" | fzf | sed 's/ *(.*)$//'
+$ size: echo -e "1920	1080	(FHD)\n1600	900	(HD+)\n1280	720	(720p)\n960	540\n640	360" --- --column 1 --delimiter "	"
