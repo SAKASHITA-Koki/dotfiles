@@ -189,12 +189,12 @@ abbrevs:
     context: '^git\s'
 
   - abbr: p
-    snippet: push
+    snippet: pull
     global: true
     context: '^git\s'
 
   - abbr: P
-    snippet: pull
+    snippet: push
     global: true
     context: '^git\s'
 
