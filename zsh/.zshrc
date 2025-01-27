@@ -310,7 +310,7 @@ function ___is_under_git() {
 }
 
 
-function interactive_switch() {
+function switch() {
   if ! ___is_under_git; then
     return 1
   fi
