@@ -164,9 +164,6 @@ abbrevs:
   - abbr: switc
     snippet: interactive_switch
 
-  - abbr: swit
-    snippet: interactive_switch
-
   - abbr: ga
     snippet: git add -A
 
