@@ -94,6 +94,9 @@ abbrevs:
     global: true
     context: '^git\s'
 
+  - abbr: gl
+    snippet: git log
+
   - abbr: l
     snippet: log
     global: true
@@ -197,7 +200,3 @@ abbrevs:
 
   - abbr: lg
     snippet: lazygit
-
-  - abbr: gl
-    snippet: lazygit
-
