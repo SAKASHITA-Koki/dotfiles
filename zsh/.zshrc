@@ -351,7 +351,7 @@ function switch() {
 }
 
 
-function interactive_stash() {
+function stash() {
   if ! ___is_under_git; then
     return 1
   fi

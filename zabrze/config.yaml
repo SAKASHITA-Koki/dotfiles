@@ -132,17 +132,14 @@ abbrevs:
     global: true
     context: '^git\s'
 
-  - abbr: stash
-    snippet: interactive_stash
-
   - abbr: st
-    snippet: interactive_stash
+    snippet: stash
 
   - abbr: sta
-    snippet: interactive_stash
+    snippet: stash
 
   - abbr: stas
-    snippet: interactive_stash
+    snippet: stash
 
   - abbr: sw
     snippet: switch
