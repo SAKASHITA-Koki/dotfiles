@@ -46,6 +46,9 @@ for file in <conflicting_files>; do; git restore --theirs "$file"; done
 # Revert a specified commit
 git revert "<commit_hash>"
 
+# Stash specified files
+git stash push -u -- <modified_files>
+
 
 
 $ branch: git branch | sed -e "s/[[:space:]]*\*\{0,1\}[[:space:]]*\(.*\)[[:space:]]*/\1/"
