@@ -193,13 +193,13 @@ ORPHAN  01;05;30;41
 MISSING 01;05;30;41
 
 # files with execute permission
-EXEC 01;31  # Unix
-.cmd 01;31  # Win
-.exe 01;31  # Win
-.com 01;31  # Win
-.bat 01;31  # Win
-.reg 01;31  # Win
-.app 01;31  # OSX
+EXEC 01;04;32  # Unix
+.cmd 01;04;32  # Win
+.exe 01;04;32  # Win
+.com 01;04;32  # Win
+.bat 01;04;32  # Win
+.reg 01;04;32  # Win
+.app 01;04;32  # OSX
 
 #############################################################################
 ### By extension
