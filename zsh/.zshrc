@@ -373,6 +373,35 @@ function stash() {
   fi
 }
 
+
+function git_push() {
+  if ! ___is_under_git; then
+    return 1
+  fi
+
+  local current_branch
+  current_branch="$(git rev-parse --abbrev-ref HEAD)"
+  local remote="${1:-origin}"
+  local remote_branch="${2:-$current_branch}"
+
+  local unpushed_commits
+  unpushed_commits="$(git log "$remote/$remote_branch..HEAD" --pretty=format:%s --not --remotes 2>/dev/null)"
+
+  if echo "$unpushed_commits" | grep -Ei '^squash' > /dev/null; then
+    echo -e "\e[31mError: There are unpushed commits that start with 'squash'.\e[0m"
+    echo -e "\e[31mPlease fix them before pushing again.\e[0m"
+    return 1
+  fi
+
+  if git rev-parse --verify "$remote/$remote_branch" >/dev/null 2>&1; then
+    git push "$remote" "$remote_branch"
+  else
+    git push -u "$remote" "$remote_branch"
+  fi
+  return $?
+}
+
+
 # dispatch notification on mac
 if [[ "${OSTYPE}" == "darwin"* ]]; then
   function _notify() {
