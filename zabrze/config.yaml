@@ -179,10 +179,21 @@ abbrevs:
     global: true
     context: '^git\s'
 
+  - abbr: gp
+    snippet: git pull
+
   - abbr: P
     snippet: push
     global: true
     context: '^git\s'
+
+  - abbr: pp
+    snippet: push
+    global: true
+    context: '^git\s'
+
+  - abbr: gpp
+    snippet: git_push
 
   - abbr: lg
     snippet: lazygit
