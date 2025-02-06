@@ -50,8 +50,19 @@ git revert "<commit_hash>"
 git stash push -u -- <modified_files>
 
 
+# Create pull-request (pr)
+gh pr create --head "<remote_head_branch>" --base "<remote_base_branch>"
+
+
+
 
 $ branch: git branch | sed -e "s/[[:space:]]*\*\{0,1\}[[:space:]]*\(.*\)[[:space:]]*/\1/"
+
+$ remote_branch: git branch -r | grep -v '\->' | sed 's|[ 	]*\([^/]*\)/|\1	|' --- --preview 'git log {1}/{2} --color=always' --delimiter "	" --column 2
+
+$ remote_base_branch: remote_branches="$(git branch -r | grep -v '\->' | sed 's|[ 	]*\([^/]*\)/|\1	|')"; remote_develop_branch="$(echo "${remote_branches}" | grep '	develop$')"; remote_main_branch="$(echo "${remote_branches}" | grep '	main$')"; remote_other_branches="$(echo "${remote_branches}" | grep -v '	develop$' | grep -v '	main$' | sort)"; echo -e "${remote_develop_branch}\n${remote_main_branch}\n${remote_other_branches}" | grep -v '^[[:space:]]*$' --- --preview 'git log {1}/{2} --color=always' --delimiter "	" --column 2 --header 'Base branch (to)'
+
+$ remote_head_branch: current_branch="$(git rev-parse --abbrev-ref HEAD)"; remote_branches="$(git branch -r | grep -v '\->' | sed 's|[ 	]*\([^/]*\)/|\1	|')"; remote_current_branch="$(echo "${remote_branches}" | grep "${current_branch}")"; remote_develop_branch="$(echo "${remote_branches}" | grep '	develop$')"; remote_main_branch="$(echo "${remote_branches}" | grep '	main$')"; remote_other_branches="$(echo "${remote_branches}" | grep -v "${current_branch}" | grep -v '	develop$' | grep -v '	main$' | sort)"; echo -e "${remote_current_branch}\n\n${remote_develop_branch}\n${remote_main_branch}\n${remote_other_branches}" | grep -v '^[[:space:]]*$' --- --preview 'git log {1}/{2} --color=always' --delimiter "	" --column 2 --header 'Head branch (from)'
 
 $ git_file : git ls-files --- --preview 'bat --style=numbers --color=always {}'
 
