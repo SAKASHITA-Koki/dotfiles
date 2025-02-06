@@ -300,6 +300,16 @@ function queried_navi() {
   fi
 }
 
+function navi_print() {
+  if [ $# -eq 0 ]; then
+    navi --print
+  else
+    local query
+    read -r query <<< "$*"
+    navi -q "$query" --print
+  fi
+}
+
 
 function ___is_under_git() {
   if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
