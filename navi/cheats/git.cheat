@@ -76,8 +76,8 @@ $ modified_files_from_commit : git diff --name-only "<commit_hash>" HEAD --- --m
 
 $ conflicting_files: git diff --name-only --diff-filter=U --- --multi --expand --preview 'bat --style=numbers --color=always {}'
 
-$ commit_hash : git log --pretty=format:'%h %<(60,trunc)%s [%ad] %<(10,trunc)%an' --date=short --- --preview "git show --pretty=format:'%C(magenta)%h %C(white)%an %C(008)(%ad)%Creset%n%n%C(008)%s%Creset' --date=format:'%Y-%m-%d %H:%M' --color=always $(echo {} | cut -d ' ' -f 1) | delta" --map "cut -d ' ' -f 1"
+$ commit_hash : git log --pretty=format:'%Cblue%h%Creset	%s' --color=always --- --preview "git show --color=always {1} | delta" --column 1 --delimite "	"
 
-$ unpushed_commit_hash : git log origin/$(git rev-parse --abbrev-ref HEAD)..HEAD --pretty=format:'%h %<(60,trunc)%s [%ad] %<(10,trunc)%an' --date=short --- --preview "git show --pretty=format:'%C(magenta)%h %C(white)%an %C(008)(%ad)%Creset%n%n%C(008)%s%Creset' --date=format:'%Y-%m-%d %H:%M' --color=always $(echo {} | cut -d ' ' -f 1) | delta" --map "cut -d ' ' -f 1"
+$ unpushed_commit_hash : current_branch="$(git rev-parse --abbrev-ref HEAD)"; target_range="${current_branch}"; if git branch -r | grep -v '\->' | grep -q "origin/${current_branch}"; then target_range="origin/${current_branch}..HEAD"; fi; git log "${target_range}" --pretty=format:'%Cblue%h%Creset	%s' --color=always --- --preview "git show --color=always {1} | delta" --column 1 --delimiter "	"
 
 $ pr_number: gh pr list | awk '{ print $2 "	" $3 "	" $1 }' --- --preview 'gh pr view {3}' --column 3 --delimiter "	"
