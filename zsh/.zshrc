@@ -394,21 +394,30 @@ function git_push() {
   local remote="${1:-origin}"
   local remote_branch="${2:-$current_branch}"
 
-  local unpushed_commits
-  unpushed_commits="$(git log "$remote/$remote_branch..HEAD" --pretty=format:%s --not --remotes 2>/dev/null)"
+  local remote_branch_exists
+  git branch -r | grep -q "${remote}/${remote_branch}"
+  remote_branch_exists=$?
 
-  if echo "$unpushed_commits" | grep -Ei '^squash' > /dev/null; then
+  local unpushed_commits
+  if [ $remote_branch_exists -eq 0 ]; then
+    unpushed_commits="$(git log "$remote/$remote_branch..HEAD" --pretty=format:%s --not --remotes 2>/dev/null)"
+  else
+    unpushed_commits="$(git log "${current_branch}" --pretty=format:%s --not --remotes 2>/dev/null)"
+  fi
+
+  if echo "$unpushed_commits" | grep -Ei '^squash' >/dev/null; then
     echo -e "\e[31mError: There are unpushed commits that start with 'squash'.\e[0m"
     echo -e "\e[31mPlease fix them before pushing again.\e[0m"
     return 1
-  fi
-
-  if git rev-parse --verify "$remote/$remote_branch" >/dev/null 2>&1; then
-    git push "$remote" "$remote_branch"
   else
-    git push -u "$remote" "$remote_branch"
+    if [ $remote_branch_exists -eq 0 ]; then
+      git push "$remote" "$remote_branch"
+      return $?
+    else
+      git push -u "$remote" "$remote_branch"
+      return $?
+    fi
   fi
-  return $?
 }
 
 
