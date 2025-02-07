@@ -31,7 +31,7 @@
   graph = true
 
 [format]
-  pretty = %n%C(blue bold)%h %C(reset)%s%n	%C(red bold)%d%C(reset) %C(008)%ad - %an%C(reset)
+  pretty = %n%C(blue bold)%h	 %C(reset)%s%n	%C(red bold)%d%C(reset) %C(008)%ad - %an%C(reset)
 
 [gpg]
   program = gpg
