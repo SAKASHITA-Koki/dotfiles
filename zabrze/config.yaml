@@ -177,6 +177,8 @@ abbrevs:
   - abbr: gp
     snippet: git pull
 
+  - abbr: gP
+    snippet: git_push
 
   - abbr: gpp
     snippet: git_push
