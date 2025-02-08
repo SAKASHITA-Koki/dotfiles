@@ -384,7 +384,7 @@ function stash() {
 }
 
 
-function git_push() {
+function push() {
   if ! ___is_under_git; then
     return 1
   fi
