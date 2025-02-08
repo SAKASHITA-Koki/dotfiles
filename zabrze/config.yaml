@@ -153,6 +153,21 @@ abbrevs:
   - abbr: switc
     snippet: switch
 
+  - abbr: b
+    snippet: branch
+    global: true
+    context: '^git\s'
+
+  - abbr: a
+    snippet: -a
+    global: true
+    context: '^git\sbranch\s'
+
+  - abbr: r
+    snippet: -r
+    global: true
+    context: '^git\sbranch\s'
+
   - abbr: ga
     snippet: git add -A
 
