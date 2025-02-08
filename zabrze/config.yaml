@@ -196,10 +196,10 @@ abbrevs:
     snippet: git pull
 
   - abbr: gP
-    snippet: git_push
+    snippet: push
 
   - abbr: gpp
-    snippet: git_push
+    snippet: push
 
   - abbr: lg
     snippet: lazygit
