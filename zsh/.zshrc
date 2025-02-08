@@ -420,6 +420,49 @@ function git_push() {
   fi
 }
 
+function merge() {
+  if ! ___is_under_git; then
+    return 1
+  fi
+  git fetch --all
+  local current_branch="$(git rev-parse --abbrev-ref HEAD)"
+  local local_branches="$(git branch | grep -v '^*' | sed 's/ *//')"
+  local remote_branches="$(git branch -r | grep -v '\->' | sed 's/ *//')"
+  local branches="${local_branches}\n${remote_branches}"
+
+  local current_tracking_branches="$(echo "${remote_branches}" | grep "${current_branch}$")"
+  if [[ -n "${current_tracking_branches}" ]]; then
+    for current_tracking_branches in $(echo "${current_tracking_branches}"); do
+      local behind_count=$(git rev-list --left-only --count $current_branch..$current_tracking_branches)
+      if [[ $behind_count -gt 0 ]]; then
+        echo -e "\e[31mError: Merge aborted. Your local branch is ${behind_count} commits behind the remote branch.\e[0m" >&2
+        echo -e "\e[31mRun 'git pull' to update before attempting merge."
+        return 1
+      fi
+    done
+  fi
+
+  target_branch="$(echo "$branches" | fzf -1 -q "$1")"
+  if [[ $? -ne 0 ]]; then
+    echo -e "\e[31mMerge aborted.\e[0m"
+    return 1
+  fi
+  local target_tracking_branches="$(echo "${remote_branches}" | grep "${target_branch}$")"
+  if [[ -n "$target_tracking_branches" ]]; then
+    for target_tracking_branch in $(echo "${target_tracking_branches}"); do
+      local behind_count=$(git rev-list --left-only --count $target_branch..$target_tracking_branch)
+      if [[ $behind_count -gt 0 ]]; then
+        echo -e "\e[31mError: Merge aborted. Your local branch ${target_branch} is ${behind_count} commits behind the remote branch ${target_tracking_branch}.\e[0m"
+        echo -e "\e[31mRun 'git pull' on ${target_branch} to update before attempting merge."
+        return 1
+      fi
+    done
+  fi
+
+  git merge "$target_branch"
+  return $?
+}
+
 
 # dispatch notification on mac
 if [[ "${OSTYPE}" == "darwin"* ]]; then
