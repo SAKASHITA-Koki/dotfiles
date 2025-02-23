@@ -58,6 +58,16 @@ abbrevs:
     global: true
     context: '^ls\s'
 
+  - abbr: r
+    snippet: -r
+    global: true
+    context: '^rm\s'
+
+  - abbr: f
+    snippet: -f
+    global: true
+    context: '^rm\s'
+
   # ------------------------------
   # paths
   # ------------------------------
