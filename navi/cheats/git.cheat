@@ -81,6 +81,6 @@ $ conflicting_files: git diff --name-only --diff-filter=U --- --multi --expand -
 
 $ commit_hash : git log --pretty=format:'%Cblue%h%Creset	%s' --color=always --- --preview "git show --color=always {1} | delta" --column 1 --delimiter "	"
 
-$ unpushed_commit_hash : current_branch="$(git rev-parse --abbrev-ref HEAD)"; target_range="${current_branch}"; if git branch -r | grep -v '\->' | grep -q "origin/${current_branch}"; then target_range="origin/${current_branch}..HEAD"; fi; git log "${target_range}" --pretty=format:'%Cblue%h%Creset	%s' --color=always --- --preview "git show --color=always {1} | delta" --column 1 --delimiter "	"
+$ unpushed_commit_hash : current_branch="$(git rev-parse --abbrev-ref HEAD)"; target_range="${current_branch}"; if git branch -r | grep -v '\->' | grep -q "origin/${current_branch}"; then target_range="origin/${current_branch}..HEAD"; fi; git log "${target_range}" --pretty=format:'%Cblue%h%Creset	%s' --color=always --not --remotes --- --preview "git show --color=always {1} | delta" --column 1 --delimiter "	"
 
 $ pr_number: gh pr list | awk '{ print $2 "	" $3 "	" $1 }' --- --preview 'gh pr view {3}' --column 3 --delimiter "	"
