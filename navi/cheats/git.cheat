@@ -17,7 +17,10 @@ git --amend -m "<message>"
 echo -n "<commit_hash>" | pbcopy
 
 # Start interactive rebase
-git rebase -i "<unpushed_commit_hash>^"
+local current_branch="$(git rev-parse --abbrev-ref HEAD)"; local target_range="${current_branch}"; if git branch -r | grep -v '\->' | grep -q "origin/${current_branch}"; then target_range="origin/${current_branch}..HEAD"; fi; local oldest_unpushed_commit_hash="$(git log "${target_range}" --format='%h' --not --remotes | tail -n 1)"; git rebase --autostash -i "${oldest_unpushed_commit_hash}~"
+
+# Start interactive rebase with specified commit
+git rebase --autostash -i "<unpushed_commit_hash>^"
 
 # Show a specified commit
 git show "<commit_hash>"
