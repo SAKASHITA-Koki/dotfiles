@@ -42,7 +42,7 @@ set ambiwidth=double
 set preserveindent
 set backspace=indent,eol,start
 set complete=.,w,b,u,t,i
-set completeopt=popup
+set completeopt=menu,menuone
 
 set autoindent
 set copyindent
@@ -226,6 +226,8 @@ inoremap <silent> <CR> <ESC>:call SmartEnter()<CR>
 inoremap <silent> <BS> <ESC>:call SmartBackspace()<CR>
 inoremap <silent> ,, <ESC>:call ToggleLineEndChar(",")<CR>
 inoremap <silent> ;; <ESC>:call ToggleLineEndChar(";")<CR>
+inoremap <expr><TAB> SmartTab()
+inoremap <expr><S-TAB> pumvisible() ? "\<c-p>" : "\<c-d>"
 
 inoremap <silent> <C-p> <ESC>p`]a
 inoremap <silent> <C-S-p> <ESC>P`[i
@@ -361,6 +363,19 @@ function! SmartBackspace()
   else
     call cursor(line("."), col(".")+1)
     startinsert
+  endif
+endfunction
+
+
+function! SmartTab()
+  if pumvisible()
+    return "\<C-n>"
+  endif
+  let l:column = col(".") - 1
+  if l:column < 0 || getline(".")[l:column-1] !~ '\k'
+    return "\<TAB>"
+  else
+    return "\<C-n>"
   endif
 endfunction
 
