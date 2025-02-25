@@ -284,8 +284,16 @@ endfunction
 
 function! Insert2CharsOrEscape(char)
   let l:line = getline(".")
+  if len(l:line) == 0
+    execute "normal! i" . a:char . a:char
+    startinsert
+    return
+  endif
+
   let l:column = col(".")
-  let l:right_char = line[column]
+  let l:line_length = len(line)
+  let l:right_char = line[column >= line_length ? line_length - 1 : column]
+
   if a:char ==# l:right_char
     execute "normal! l"
     if col(".") == len(getline("."))
@@ -295,9 +303,13 @@ function! Insert2CharsOrEscape(char)
       startinsert
     endif
   else
-    execute "normal! a" . a:char
-    execute "normal! a" . a:char
-    startinsert
+    if l:column == 1
+      execute "normal! i" . a:char . a:char
+      startinsert
+    else
+      execute "normal! a" . a:char . a:char
+      startinsert
+    endif
   endif
 endfunction
 
