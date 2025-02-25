@@ -441,3 +441,5 @@ highlight StatusLineNC term=NONE cterm=NONE ctermfg=darkgray
 highlight TabLine term=NONE cterm=NONE ctermfg=darkgray ctermbg=NONE
 highlight TabLineSel term=bold cterm=bold ctermfg=white ctermbg=NONE
 highlight TabLineFill term=NONE cterm=NONE ctermfg=black ctermbg=NONE
+highlight Pmenu ctermbg=black ctermfg=lightgray
+highlight PmenuSel cterm=bold ctermbg=darkgray ctermfg=lightgray
