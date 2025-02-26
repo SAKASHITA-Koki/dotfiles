@@ -223,7 +223,7 @@ inoremap ' <ESC>:call Insert2CharsOrEscape("'")<CR>
 inoremap " <ESC>:call Insert2CharsOrEscape('"')<CR>
 inoremap ` <ESC>:call Insert2CharsOrEscape("`")<CR>
 inoremap <silent> <CR> <ESC>:call SmartEnter()<CR>
-inoremap <silent> <BS> <ESC>:call SmartBackspace()<CR>
+inoremap <expr> <BS> SmartBackspace()
 inoremap <silent> ,, <ESC>:call ToggleLineEndChar(",")<CR>
 inoremap <silent> ;; <ESC>:call ToggleLineEndChar(";")<CR>
 inoremap <expr><TAB> SmartTab()
@@ -364,18 +364,11 @@ endfunction
 function! SmartBackspace()
   let l:column = col(".")
   let l:line = getline(".")
-  let l:text = strpart(line, column-1, 2)
-  if text ==# "()" || text ==# "{}" || text ==# "[]" || text ==# '""' || text ==# "''" || text ==# "``"
-    execute "normal! la\<BS>\<BS>"
-  else
-    execute "normal! a\<BS>"
+  let l:cursor_around = strcharpart(l:line, l:column - 2, 2)
+  if l:cursor_around ==# "()" || l:cursor_around ==# "{}" || l:cursor_around ==# "[]" || l:cursor_around ==# '""' || l:cursor_around ==# "''" || l:cursor_around ==# "``"
+    return "\<RIGHT>\<BS>\<BS>"
   endif
-  if col(".") == len(getline("."))
-    startinsert!
-  else
-    call cursor(line("."), col(".")+1)
-    startinsert
-  endif
+  return "\<BS>"
 endfunction
 
 
