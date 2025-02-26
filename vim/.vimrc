@@ -189,7 +189,7 @@ nnoremap <C-S-t> :tabprevious<CR>
 nnoremap + <C-a>
 nnoremap - <C-x>
 
-nnoremap <silent> * :let @/ = "\<" . expand("<cword>") . "\>"<CR>:set hlsearch<CR>
+nnoremap <silent> * :let @/="\\<".expand("<cword>")."\\>"<CR>:set hlsearch<CR>
 nnoremap g* *''cgn
 nnoremap <silent> <C-j> "zdd"zp
 nnoremap <silent> <C-k> "zdd<UP>"zP
