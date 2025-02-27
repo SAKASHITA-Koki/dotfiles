@@ -427,6 +427,7 @@ local spec = {
         win_position = "right",
         auto_preview = true,
         auto_close = true,
+        detail = false,
         close_after_jump = true,
         layout = "normal",
       },
