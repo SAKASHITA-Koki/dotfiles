@@ -424,11 +424,11 @@ local spec = {
         enable = false,
       },
       outline = {
-        win_position = "center",
+        win_position = "right",
         auto_preview = true,
         auto_close = true,
         close_after_jump = true,
-        layout = "float",
+        layout = "normal",
       },
       definition = {
         keys = {
