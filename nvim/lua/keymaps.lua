@@ -389,6 +389,7 @@ local map = {
     ["q?"] = { "", "Disable command history" },
     ["q/"] = { "", "Disable command history" },
     x = { '"_x', "Delete a character without saving it to any register" },
+    ["_d"] = { '"_d', "Delete without affecting registers" },
 
     ["<C-g>"] = {
       function ()
@@ -473,6 +474,7 @@ local map = {
     ["<C-k>"] = { '"zx<UP>"zP`[V`]', "Move selected block up" },
 
     y = { "y`]", "Yank the selected block" },
+    ["_d"] = { '"_d', "Delete without affecting registers" },
   },
 
 
