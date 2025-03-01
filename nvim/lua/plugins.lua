@@ -388,13 +388,13 @@ local spec = {
     end,
   },
 
-  {
-    "nvim-treesitter/nvim-treesitter-context",
-    opts = {},
-    dependencies = {
-      "nvim-treesitter/nvim-treesitter",
-    },
-  },
+  -- {
+  --   "nvim-treesitter/nvim-treesitter-context",
+  --   opts = {},
+  --   dependencies = {
+  --     "nvim-treesitter/nvim-treesitter",
+  --   },
+  -- },
 
   {
     "williamboman/mason.nvim",
