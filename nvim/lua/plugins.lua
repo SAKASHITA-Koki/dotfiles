@@ -389,6 +389,14 @@ local spec = {
   },
 
   {
+    "nvim-treesitter/nvim-treesitter-context",
+    opts = {},
+    dependencies = {
+      "nvim-treesitter/nvim-treesitter",
+    },
+  },
+
+  {
     "williamboman/mason.nvim",
     config = function()
       require("configs/mason")
