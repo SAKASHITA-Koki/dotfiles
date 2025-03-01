@@ -313,8 +313,8 @@ local map = {
       { dependencies = { "nvimdev/lspsaga.nvim"} },
     },
     ["<LEADER>D"] = {
-      function () require("telescope.builtin").lsp_workspace_symbols() end,
-      "Find symbol",
+      function () vim.lsp.buf.definition() end,
+      "Jumps to the definition",
       { dependencies = { "nvim-telescope/telescope.nvim" } },
     },
     ["<LEADER>o"] = {
