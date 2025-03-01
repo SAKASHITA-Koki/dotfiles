@@ -429,7 +429,9 @@ local spec = {
         enable = false,
       },
       symbol_in_winbar = {
-        enable = false,
+        enable = true,
+        show_file = false,
+        color_mode = true,
       },
       outline = {
         win_position = "right",
