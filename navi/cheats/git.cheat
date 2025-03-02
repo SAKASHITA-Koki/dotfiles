@@ -1,6 +1,9 @@
 % git
 
 
+# Add hunks of specified files interactively
+git add -p <modified_files>
+
 # Switch branch
 git switch "<branch>"
 
