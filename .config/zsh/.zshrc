@@ -45,7 +45,7 @@ zinit cdreplay -q
 
 
 # To customize prompt, run `p10k configure` or edit ~/dotfiles/zsh/.p10k.zsh.
-[[ ! -f ~/dotfiles/zsh/.p10k.zsh ]] || source ~/dotfiles/zsh/.p10k.zsh
+[[ ! -f ~/.config/zsh/.p10k.zsh ]] || source ~/.config/zsh/.p10k.zsh
 
 
 # ------------------------------
@@ -70,7 +70,6 @@ setopt no_beep
 
 # History
 HISTSIZE=3000
-HISTFILE=~/.zsh_history
 SAVEHIST=$HISTSIZE
 HISTDUP=erase
 setopt appendhistory
@@ -91,7 +90,7 @@ zshaddhistory() {
 # ------------------------------
 
 # Set LS_COLORS
-eval "$(gdircolors "${HOME}/dotfiles/zsh/.colorrc")"
+eval "$(gdircolors "${HOME}/dotfiles/.config/zsh/.colorrc")"
 
 # Completion styling
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
