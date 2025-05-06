@@ -4,7 +4,7 @@ local id = vim.api.nvim_create_augroup("MyAutocmdGroup", { clear = true })
 
 
 autocmd(
-  { "VimResized", "WinEnter", "WinResized", "BufEnter" },
+  { "VimResized", "WinEnter", "WinResized", "BufEnter", "CursorMoved" },
   {
     group = id,
     desc = "Keep the cursor in the middle of the window",

@@ -25,11 +25,6 @@ local spec = {
     end
   },
 
-  -- {
-  --   "tpope/vim-fugitive",
-  --   lazy = true,
-  -- },
-
   {
     "dinhhuy258/git.nvim",
     lazy = true,
@@ -84,108 +79,7 @@ local spec = {
     lazy = true,
     event = "VeryLazy",
     opts = {},
-    -- config = function (_, opts)
-    --   require("toggleterm").setup(opts)
-    --
-    --   local Terminal  = require("toggleterm.terminal").Terminal
-    --   local lazygit = Terminal:new({
-    --     cmd = "lazygit",
-    --     dir = "git_dir",
-    --     direction = "float",
-    --     float_opts = {
-    --       border = "rounded",
-    --     },
-    --     -- on_open = function (term)
-    --     --   vim.cmd("startinsert!")
-    --     --   -- vim.keymap.set("n", "q", "<CMD>close<CR>",
-    --     --   --   { noremap = true, silent = true, buffer = term.bufnr })
-    --     -- end
-    --   })
-    --   vim.keymap.set(
-    --     "n",
-    --     "<leader>g",
-    --     function ()
-    --       lazygit:toggle()
-    --     end,
-    --     { desc = "Open lazygit", noremap = true, silent = true }
-    --   )
-    --   local commit = Terminal:new({
-    --     cmd = "lazygit",
-    --     dir = "git_dir",
-    --     direction = "float",
-    --     float_opts = {
-    --       border = "rounded",
-    --     },
-    --     on_open = function (_)
-    --       local timer = vim.uv.new_timer()
-    --       timer:start(500, 0, vim.schedule_wrap(function()
-    --         vim.api.nvim_feedkeys(
-    --           vim.api.nvim_replace_termcodes("ac", true, true, true),
-    --           "in",
-    --           true
-    --         )
-    --       end))
-    --     end
-    --   })
-    --   vim.keymap.set(
-    --     "n",
-    --     "<leader>c",
-    --     function ()
-    --       commit:toggle()
-    --     end,
-    --     { desc = "Add all changed files and commit them", noremap = true, silent = true }
-    --   )
-    --   local term = Terminal:new({
-    --     direction = "float",
-    --     float_opts = {
-    --       border = "rounded",
-    --     },
-    --     on_open = function (_)
-    --       vim.cmd("startinsert!")
-    --     end
-    --   })
-    --   vim.keymap.set(
-    --     "n",
-    --     "<LEADER>t",
-    --     function ()
-    --       term:toggle()
-    --     end,
-    --     { desc = "Open terminal", noremap = true, silent = true }
-    --   )
-    -- end,
-    -- dependencies = {
-    --   "dinhhuy258/git.nvim",
-    -- },
-    -- reserved_keys = {
-    --   n = {
-    --     ["<LEADER>g"] = "Open Lazygit",
-    --     ["<LEADER>c"] = "Add all changed files and commit them",
-    --     ["<LEADER>t"] = "Open terminal",
-    --   }
-    -- },
   },
-
-  -- {
-  --   "numToStr/FTerm.nvim",
-  --   lazy = true,
-  --   event = "VeryLazy",
-  --   opts = {
-  --     ft = "Lazygit",
-  --     border = "rounded",
-  --     dimentions = {
-  --       width = 0.9,
-  --       height = 0.9,
-  --     },
-  --     cmd = "lazygit",
-  --     auto_close = true,
-  --   },
-  --   config = function (_, opts)
-  --     require("FTerm").setup(opts)
-  --     vim.keymap.set("n", "<LEADER>g", function ()
-  --       require("FTerm").toggle()
-  --     end, { desc = "Open Lazygit", noremap = true })
-  --   end
-  -- },
 
   -- color code highlight in its color
   {
@@ -430,31 +324,27 @@ local spec = {
     end,
   },
 
-  -- Currently disabled, because it's conflicting with hlchunk
-  -- https://github.com/shellRaining/hlchunk.nvim/issues/112#issuecomment-2227170588
-  -- maybe fixed soon
   -- {
-  --   "kevinhwang91/nvim-hlslens",
-  --   enabled = not is_vscode,
+  --   "smoka7/hop.nvim",
   --   lazy = true,
   --   event = "VeryLazy",
-  --   config = true,
+  --   opts = {
+  --     keys = "etovxqpdygfblzhckisuran"
+  --   },
+  --   config = function (_, opts)
+  --     require("hop").setup(opts)
+  --     vim.api.nvim_set_hl(0, "HopUnmatched", { link = "NonText" })
+  --     vim.api.nvim_set_hl(0, "HopNextKey", { link = "DiagnosticInfo" })
+  --     vim.api.nvim_set_hl(0, "HopNextKey1", { link = "DiagnosticWarn" })
+  --     vim.api.nvim_set_hl(0, "HopNextKey2", { link = "DiagnosticInfo" })
+  --   end
   -- },
 
   {
-    "smoka7/hop.nvim",
+    "folke/flash.nvim",
     lazy = true,
     event = "VeryLazy",
-    opts = {
-      keys = "etovxqpdygfblzhckisuran"
-    },
-    config = function (_, opts)
-      require("hop").setup(opts)
-      vim.api.nvim_set_hl(0, "HopUnmatched", { link = "NonText" })
-      vim.api.nvim_set_hl(0, "HopNextKey", { link = "DiagnosticInfo" })
-      vim.api.nvim_set_hl(0, "HopNextKey1", { link = "DiagnosticWarn" })
-      vim.api.nvim_set_hl(0, "HopNextKey2", { link = "DiagnosticInfo" })
-    end
+    opts = {},
   },
 
   {
@@ -467,36 +357,17 @@ local spec = {
   {
     "rmagatti/auto-session",
     enabled = not is_vscode,
-    lazy = true,
-    event = "VimEnter",
     opts = {
       log_level = "error",
-      auto_save_enabled = true,
-      auto_restore_enabled = true,
-      auto_resstion_create_enabled = true,
-      auto_session_suppress_dirs = {
+      suppressed_dirs = {
         "~/",
         "~/Downloads",
         "~/Desktop",
         "/",
       },
+      args_allow_single_directory = false,
+      args_allow_files_auto_save = false,
     },
-    config = function(_, opts)
-      local auto_session = require("auto-session")
-      auto_session.setup(opts)
-      -- local id = vim.api.nvim_create_augroup(
-      --   "AutoSessionGroup", { clear = true } )
-      -- vim.api.nvim_create_autocmd(
-      --   { "VimLeavePre" },
-      --   {
-      --     group = id,
-      --     desc = "save session on BufWritePost",
-      --     callback = function()
-      --       auto_session.SaveSession()
-      --     end
-      --   }
-      -- )
-    end,
   },
 
   -- ref: https://github.com/nvim-treesitter/nvim-treesitter/#supported-languages
@@ -516,6 +387,14 @@ local spec = {
       })
     end,
   },
+
+  -- {
+  --   "nvim-treesitter/nvim-treesitter-context",
+  --   opts = {},
+  --   dependencies = {
+  --     "nvim-treesitter/nvim-treesitter",
+  --   },
+  -- },
 
   {
     "williamboman/mason.nvim",
@@ -550,14 +429,17 @@ local spec = {
         enable = false,
       },
       symbol_in_winbar = {
-        enable = false,
+        enable = true,
+        show_file = false,
+        color_mode = true,
       },
       outline = {
-        win_position = "center",
+        win_position = "right",
         auto_preview = true,
         auto_close = true,
+        detail = false,
         close_after_jump = true,
-        layout = "float",
+        layout = "normal",
       },
       definition = {
         keys = {
@@ -609,6 +491,31 @@ local spec = {
     enabled = not is_vscode,
     opts = function ()
       local actions = require("telescope.actions")
+      local action_state = require('telescope.actions.state')
+      local telescope_custom_actions = {}
+
+      function telescope_custom_actions._multiopen(prompt_bufnr, open_cmd)
+        local picker = action_state.get_current_picker(prompt_bufnr)
+        local selected_entry = action_state.get_selected_entry()
+        local num_selections = #picker:get_multi_selection()
+        if not num_selections or num_selections <= 1 then
+            actions.add_selection(prompt_bufnr)
+        end
+        actions.send_selected_to_qflist(prompt_bufnr)
+        vim.cmd("cfdo " .. open_cmd)
+      end
+      function telescope_custom_actions.multi_selection_open_vsplit(prompt_bufnr)
+        telescope_custom_actions._multiopen(prompt_bufnr, "vsplit")
+      end
+      function telescope_custom_actions.multi_selection_open_split(prompt_bufnr)
+        telescope_custom_actions._multiopen(prompt_bufnr, "split")
+      end
+      function telescope_custom_actions.multi_selection_open_tab(prompt_bufnr)
+        telescope_custom_actions._multiopen(prompt_bufnr, "tabe")
+      end
+      function telescope_custom_actions.multi_selection_open(prompt_bufnr)
+        telescope_custom_actions._multiopen(prompt_bufnr, "edit")
+      end
       return {
         defaults = {
           file_ignore_patterns = { "node_modules" },
@@ -619,14 +526,15 @@ local spec = {
               ["<c-q>"] = actions.close,
               ["<c-v>"] = actions.select_vertical,
               ["<c-s>"] = actions.select_horizontal,
+              ["<cr>"] = telescope_custom_actions.multi_selection_open,
             },
             i = {
               ["<c-j>"] = actions.move_selection_next,
               ["<c-k>"] = actions.move_selection_previous,
               ["<c-q>"] = actions.close,
-              ["jj"] = actions.close,
               ["<c-v>"] = actions.select_vertical,
               ["<c-s>"] = actions.select_horizontal,
+              ["<cr>"] = telescope_custom_actions.multi_selection_open,
             },
           },
         },
@@ -724,7 +632,19 @@ local spec = {
         command_palette = true,
         long_message_to_split = true,
         inc_rename = false,
-        lsp_doc_border = false,
+        lsp_doc_border = true,
+      },
+      lsp = {
+        signature = {
+          enabled = true,
+          opts = {
+            size = {
+              max_width = 70,
+              height = 10,
+            },
+            scrollbar = false,
+          },
+        },
       },
     },
     dependencies = {

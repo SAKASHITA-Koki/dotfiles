@@ -135,12 +135,19 @@ local map = {
     ["<C-]>"] = { "`]", "Jump to end of previously changed or yanked text" },
     -- ["{"] = { "<C-o>", "Jump to older position in jump list" },
     -- ["}"] = { "<C-i>", "Jump to newer position in jump list" },
-    F = {
+    -- F = {
+    --   function ()
+    --     require("hop").hint_char2({ current_line_only = false, multi_windows = false })
+    --   end,
+    --   "Jump across windows",
+    --   { dependencies = { "smoka7/hop.nvim" } },
+    -- },
+    ["<C-f>"] = {
       function ()
-        require("hop").hint_char2({ current_line_only = false, multi_windows = false })
+        require("flash").jump()
       end,
-      "Jump across windows",
-      { dependencies = { "smoka7/hop.nvim" } },
+      "Flash search",
+      { dependencies = { "folke/flash.nvim" } },
     },
 
     p = {
@@ -215,7 +222,7 @@ local map = {
       "Split node under the curosr",
       {
         dependencies = {
-          "gbprod/substitute.nvim",
+          "Wansmer/treesj",
           "echasnovski/mini.splitjoin",
         }
       },
@@ -232,7 +239,7 @@ local map = {
       "Join node under the cursor",
       {
         dependencies = {
-          "gbprod/substitute.nvim",
+          "Wansmer/treesj",
           "echasnovski/mini.splitjoin",
         }
       },
@@ -254,7 +261,12 @@ local map = {
       'Append ";" to the current line',
     },
 
-    ["<C-s>"] = { ":w<CR>", "Save current file" },
+    ["<C-s>"] = {
+      function ()
+        vim.api.nvim_command('write')
+      end,
+      "Save current file"
+    },
 
     ["<LEADER>f"] = {
       function ()
@@ -265,7 +277,7 @@ local map = {
     },
     ["<LEADER>j"] = {
       function ()
-        require("neo-tree.command").execute({ action = "focus" })
+        require("neo-tree.command").execute({ action = "focus", reveal = true })
       end,
       "Open File System",
       { dependencies = { "nvim-neo-tree/neo-tree.nvim" } }
@@ -301,8 +313,8 @@ local map = {
       { dependencies = { "nvimdev/lspsaga.nvim"} },
     },
     ["<LEADER>D"] = {
-      function () require("telescope.builtin").lsp_workspace_symbols() end,
-      "Find symbol",
+      function () vim.lsp.buf.definition() end,
+      "Jumps to the definition",
       { dependencies = { "nvim-telescope/telescope.nvim" } },
     },
     ["<LEADER>o"] = {
@@ -377,20 +389,44 @@ local map = {
     ["q?"] = { "", "Disable command history" },
     ["q/"] = { "", "Disable command history" },
     x = { '"_x', "Delete a character without saving it to any register" },
+    ["_d"] = { '"_d', "Delete without affecting registers" },
 
-    gn = {
+    ["<C-g>"] = {
       function ()
-        require("gitsigns").next_hunk()
+        require("gitsigns").nav_hunk("next", {
+          wrap = true,
+          navigation_message = false,
+          preview = false,
+          target = "all"
+        })
       end,
       "Jump to the next hunk",
       { dependencies = { "lewis6991/gitsigns.nvim" } }
     },
-    gN = {
+    ["<C-S-g>"] = {
       function ()
-        require("gitsigns").prev_hunk()
+        require("gitsigns").nav_hunk("prev", {
+          wrap = true,
+          navigation_message = false,
+          preview = false,
+          target = "all"
+        })
       end,
       "Jump to the previous hunk",
       { dependencies = { "lewis6991/gitsigns.nvim" } }
+    },
+    ["<C-a>"] = {
+      function ()
+        require("gitsigns").stage_hunk()
+      end,
+      "Stage a hunk on cursor",
+      { dependencies = { "lewis6991/gitsigns.nvim" } }
+    },
+    ["<C-S-a>"] = {
+      function ()
+        require("gitsigns").stage_buffer()
+      end,
+      "Stage current buffer"
     },
 
   },
@@ -438,6 +474,7 @@ local map = {
     ["<C-k>"] = { '"zx<UP>"zP`[V`]', "Move selected block up" },
 
     y = { "y`]", "Yank the selected block" },
+    ["_d"] = { '"_d', "Delete without affecting registers" },
   },
 
 
@@ -479,26 +516,55 @@ local map = {
       { dependencies = { "gbprod/substitute.nvim" } },
     },
 
+    ih = {
+      function ()
+        require("gitsigns").select_hunk()
+      end,
+      "Select hunk",
+      { dependencies = { "lewis6991/gitsigns.nvim" }}
+    },
+    ah = {
+      function ()
+        require("gitsigns").select_hunk()
+      end,
+      "Select hunk",
+      { dependencies = { "lewis6991/gitsigns.nvim" }}
+    },
+
   },
 
   o = {
 
-    F = {
+    -- F = {
+    --   function ()
+    --     require("hop").hint_char1({ current_line_only = true })
+    --   end,
+    --   "Jump current line",
+    --   { dependencies = { "smoka7/hop.nvim" } },
+    -- },
+    -- T = {
+    --   function ()
+    --     require("hop").hint_char1({
+    --       current_line_only = true,
+    --       hint_offset = -1,
+    --     })
+    --   end,
+    --   "Jump current line",
+    --   { dependencies = { "smoka7/hop.nvim" } },
+    -- },
+    ih = {
       function ()
-        require("hop").hint_char1({ current_line_only = true })
+        require("gitsigns").select_hunk()
       end,
-      "Jump current line",
-      { dependencies = { "smoka7/hop.nvim" } },
+      "Select hunk",
+      { dependencies = { "lewis6991/gitsigns.nvim" }}
     },
-    T = {
+    ah = {
       function ()
-        require("hop").hint_char1({
-          current_line_only = true,
-          hint_offset = -1,
-        })
+        require("gitsigns").select_hunk()
       end,
-      "Jump current line",
-      { dependencies = { "smoka7/hop.nvim" } },
+      "Select hunk",
+      { dependencies = { "lewis6991/gitsigns.nvim" }}
     },
 
     H = { "^", "Move cursor to the start of current line" },

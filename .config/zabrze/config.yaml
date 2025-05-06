@@ -1,0 +1,215 @@
+# ~/.config/zabrze/config.yaml
+
+abbrevs:
+
+  # ------------------------------
+  # aliases
+  # ------------------------------
+
+  - abbr: x
+    snippet: exit
+
+  - abbr: cl
+    snippet: clear
+
+  - abbr: c
+    snippet: clear
+
+  - abbr: n
+    snippet: nvim
+
+  - abbr: p
+    snippet: project
+
+  - abbr: pe
+    snippet: project_edit
+
+  - abbr: mkprj
+    snippet: make_project
+
+  - abbr: d
+    snippet: dot
+
+  - abbr: de
+    snippet: dot_edit
+
+  - abbr: q
+    snippet: queried_navi
+
+  - abbr: ffd
+    snippet: fuzzy_find
+
+  - abbr: frg
+    snippet: live_grep
+
+  - abbr: la
+    snippet: ls -a
+
+  - abbr: a
+    snippet: -a
+    global: true
+    context: '^ls\s'
+
+  - abbr: ll
+    snippet: ls -l
+
+  - abbr: l
+    snippet: -l
+    global: true
+    context: '^ls\s'
+
+  - abbr: r
+    snippet: -r
+    global: true
+    context: '^rm\s'
+
+  - abbr: f
+    snippet: -f
+    global: true
+    context: '^rm\s'
+
+  # ------------------------------
+  # paths
+  # ------------------------------
+
+  - abbr: '..'
+    snippet: cd ..
+
+  # ------------------------------
+  # variables
+  # ------------------------------
+
+  - abbr: mail
+    snippet: ${mail}
+    evaluate: true
+    global: true
+
+  - abbr: home
+    snippet: ${HOME}
+    evaluate: true
+    global: true
+
+  # ------------------------------
+  # git
+  # ------------------------------
+
+  - abbr: g
+    snippet: git
+
+  - abbr: gs
+    snippet: git status
+
+  - abbr: s
+    snippet: status
+    global: true
+    context: '^git\s'
+
+  - abbr: gl
+    snippet: git log
+
+  - abbr: l
+    snippet: log
+    global: true
+    context: '^git\s'
+
+  - abbr: g
+    snippet: log --graph
+    global: true
+    context: '^git\s'
+
+  - abbr: g
+    snippet: --graph
+    global: true
+    context: '^git log\s'
+
+  - abbr: graph
+    snippet: log --graph
+    global: true
+    context: '^git\s'
+
+  - abbr: g
+    snippet: log --graph
+    global: true
+    context: '^git\slog\s'
+
+  - abbr: gr
+    snippet: log --graph
+    global: true
+    context: '^git\s'
+
+  - abbr: st
+    snippet: stash
+    global: true
+    context: '^git\s'
+
+  - abbr: st
+    snippet: stash
+
+  - abbr: sta
+    snippet: stash
+
+  - abbr: stas
+    snippet: stash
+
+  - abbr: sw
+    snippet: switch
+
+  - abbr: swi
+    snippet: switch
+
+  - abbr: swit
+    snippet: switch
+
+  - abbr: switc
+    snippet: switch
+
+  - abbr: b
+    snippet: branch
+    global: true
+    context: '^git\s'
+
+  - abbr: a
+    snippet: -a
+    global: true
+    context: '^git\sbranch\s'
+
+  - abbr: r
+    snippet: -r
+    global: true
+    context: '^git\sbranch\s'
+
+  - abbr: ga
+    snippet: git add -A
+
+  - abbr: a
+    snippet: add
+    global: true
+    context: '^git\s'
+
+  - abbr: gc
+    snippet: git commit -m "{}"
+
+  - abbr: c
+    snippet: commit -m "{}"
+    global: true
+    context: '^git\s'
+
+  - abbr: f
+    snippet: fetch
+    global: true
+    context: '^git\s'
+
+  - abbr: gf
+    snippet: git fetch
+
+  - abbr: gp
+    snippet: git pull
+
+  - abbr: gP
+    snippet: push
+
+  - abbr: gpp
+    snippet: push
+
+  - abbr: lg
+    snippet: lazygit

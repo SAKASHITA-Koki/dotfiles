@@ -4,8 +4,9 @@ vim.cmd("colorscheme iceberg")
 
 local custom = {
   Whitespace = { link = "ErrorMsg" },
-  Search = { bg = "#33374c", underline = true },
-  CurSearch = { link = "Cursor" },
+  Search = { bg = "#33374c" },
+  CurSearch = { bg = "#33374c", bold = true, underline = true },
+  IncSearch = { link = "CurSearch" },
   WinSeparator = { fg = "#242940", bg = "#0f1117" },
 
   NormalFloat = { bg = "bg" },

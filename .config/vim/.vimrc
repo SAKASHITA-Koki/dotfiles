@@ -42,7 +42,7 @@ set ambiwidth=double
 set preserveindent
 set backspace=indent,eol,start
 set complete=.,w,b,u,t,i
-set completeopt=popup
+set completeopt=menu,menuone
 
 set autoindent
 set copyindent
@@ -189,7 +189,7 @@ nnoremap <C-S-t> :tabprevious<CR>
 nnoremap + <C-a>
 nnoremap - <C-x>
 
-nnoremap <silent> * :let @/ = "\<" . expand("<cword>") . "\>"<CR>:set hlsearch<CR>
+nnoremap <silent> * :let @/="\\<".expand("<cword>")."\\>"<CR>:set hlsearch<CR>
 nnoremap g* *''cgn
 nnoremap <silent> <C-j> "zdd"zp
 nnoremap <silent> <C-k> "zdd<UP>"zP
@@ -223,9 +223,11 @@ inoremap ' <ESC>:call Insert2CharsOrEscape("'")<CR>
 inoremap " <ESC>:call Insert2CharsOrEscape('"')<CR>
 inoremap ` <ESC>:call Insert2CharsOrEscape("`")<CR>
 inoremap <silent> <CR> <ESC>:call SmartEnter()<CR>
-inoremap <silent> <BS> <ESC>:call SmartBackspace()<CR>
+inoremap <expr> <BS> SmartBackspace()
 inoremap <silent> ,, <ESC>:call ToggleLineEndChar(",")<CR>
 inoremap <silent> ;; <ESC>:call ToggleLineEndChar(";")<CR>
+inoremap <expr><TAB> SmartTab()
+inoremap <expr><S-TAB> pumvisible() ? "\<c-p>" : "\<c-d>"
 
 inoremap <silent> <C-p> <ESC>p`]a
 inoremap <silent> <C-S-p> <ESC>P`[i
@@ -282,8 +284,16 @@ endfunction
 
 function! Insert2CharsOrEscape(char)
   let l:line = getline(".")
+  if len(l:line) == 0
+    execute "normal! i" . a:char . a:char
+    startinsert
+    return
+  endif
+
   let l:column = col(".")
-  let l:right_char = line[column]
+  let l:line_length = len(line)
+  let l:right_char = line[column >= line_length ? line_length - 1 : column]
+
   if a:char ==# l:right_char
     execute "normal! l"
     if col(".") == len(getline("."))
@@ -293,9 +303,13 @@ function! Insert2CharsOrEscape(char)
       startinsert
     endif
   else
-    execute "normal! a" . a:char
-    execute "normal! a" . a:char
-    startinsert
+    if l:column == 1
+      execute "normal! i" . a:char . a:char
+      startinsert
+    else
+      execute "normal! a" . a:char . a:char
+      startinsert
+    endif
   endif
 endfunction
 
@@ -350,17 +364,23 @@ endfunction
 function! SmartBackspace()
   let l:column = col(".")
   let l:line = getline(".")
-  let l:text = strpart(line, column-1, 2)
-  if text ==# "()" || text ==# "{}" || text ==# "[]" || text ==# '""' || text ==# "''" || text ==# "``"
-    execute "normal! la\<BS>\<BS>"
-  else
-    execute "normal! a\<BS>"
+  let l:cursor_around = strcharpart(l:line, l:column - 2, 2)
+  if l:cursor_around ==# "()" || l:cursor_around ==# "{}" || l:cursor_around ==# "[]" || l:cursor_around ==# '""' || l:cursor_around ==# "''" || l:cursor_around ==# "``"
+    return "\<RIGHT>\<BS>\<BS>"
   endif
-  if col(".") == len(getline("."))
-    startinsert!
+  return "\<BS>"
+endfunction
+
+
+function! SmartTab()
+  if pumvisible()
+    return "\<C-n>"
+  endif
+  let l:column = col(".") - 1
+  if l:column < 0 || getline(".")[l:column-1] !~ '\k'
+    return "\<TAB>"
   else
-    call cursor(line("."), col(".")+1)
-    startinsert
+    return "\<C-n>"
   endif
 endfunction
 
@@ -414,3 +434,5 @@ highlight StatusLineNC term=NONE cterm=NONE ctermfg=darkgray
 highlight TabLine term=NONE cterm=NONE ctermfg=darkgray ctermbg=NONE
 highlight TabLineSel term=bold cterm=bold ctermfg=white ctermbg=NONE
 highlight TabLineFill term=NONE cterm=NONE ctermfg=black ctermbg=NONE
+highlight Pmenu ctermbg=black ctermfg=lightgray
+highlight PmenuSel cterm=bold ctermbg=darkgray ctermfg=lightgray
