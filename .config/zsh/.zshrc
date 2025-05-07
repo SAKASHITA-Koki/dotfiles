@@ -157,7 +157,8 @@ function _interactive_select_dir() {
 function _interactive_cd() {
   local base_dir="${1:-.}"
   base_dir="${base_dir%/}"
-  local directories=$(find "${base_dir}" -type d -maxdepth ${3:-1} | tail -n +2 | grep -Ev "/\.")
+  local directories=$(find "${base_dir}" -type d -maxdepth ${3:-1} | tail -n +2)
+  # local directories=$(find "${base_dir}" -type d -maxdepth ${3:-1} | tail -n +2 | grep -Ev "/\.")
   local directory_names=$(echo "${directories}" | sed "s/^\.\///" | sed "s|^${base_dir}\/||")
   local selected_dir
   selected_dir=$(echo "${directory_names}" | fzf -0 -1 -q "$2" --preview "if [ -d '${base_dir}/{}' ]; then; exa -T --color=always --icons --git-ignore -L 2 '${base_dir}/{}'; fi;")
@@ -280,7 +281,7 @@ function colorlist() {
 
 
 function dot() {
-  _interactive_cd "${HOME}/dotfiles/" "$1" 1
+  _interactive_cd "${HOME}/dotfiles/.config/" "$1" 1
   return $?
 }
 
