@@ -8,6 +8,7 @@ vim.g.mapleader = " "
 require('options')
 require('keymaps')
 require('abbreviation')
+require('commands')
 require('autocmd')
 
 
