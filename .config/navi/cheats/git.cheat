@@ -62,11 +62,17 @@ gh pr create --head "<remote_head_branch>" --base "<remote_base_branch>"
 # Merge pull-request (pr)
 gh pr merge <pr_number> --merge --delete-branch
 
+# Compare a specified file between two branches
+: <base_branch>; : <head_branch>; : <modified_file_between_branches>; git diff "<base_branch>:<modified_file_between_branches>" "<head_branch>:<modified_file_between_branches>"
+
 
 
 $ branch: git branch | sed -e "s/[[:space:]]*\*\{0,1\}[[:space:]]*\(.*\)[[:space:]]*/\1/"
 
 $ remote_branch: git branch -r | grep -v '\->' | sed 's|[ 	]*\([^/]*\)/|\1	|' --- --preview 'git log {1}/{2} --color=always' --delimiter "	" --column 2
+
+$ base_branch: git branch -a | grep -v '\->' | sed 's/^[ 	\*]*//' --- --preview 'git log {} --color=always'
+$ head_branch: git branch -a | grep -v '\->' | sed 's/^[ 	\*]*//' --- --preview 'git log {} --color=always'
 
 $ remote_base_branch: remote_branches="$(git branch -r | grep -v '\->' | sed 's|[ 	]*\([^/]*\)/|\1	|')"; remote_develop_branch="$(echo "${remote_branches}" | grep '	develop$')"; remote_main_branch="$(echo "${remote_branches}" | grep '	main$')"; remote_other_branches="$(echo "${remote_branches}" | grep -v '	develop$' | grep -v '	main$' | sort)"; echo -e "${remote_develop_branch}\n${remote_main_branch}\n${remote_other_branches}" | grep -v '^[[:space:]]*$' --- --preview 'git log {1}/{2} --color=always' --delimiter "	" --column 2 --header 'Base branch (to)'
 
@@ -79,6 +85,8 @@ $ git_files : git ls-files --- --multi --expand --preview 'bat --style=numbers -
 $ modified_files : base="$(grealpath --relative-to="$(git rev-parse --show-toplevel)" "$(pwd)")"; git status --porcelain | awk '{ print $2 }' | xargs -I rootpath grealpath -m --relative-to="$base" "$(echo rootpath)" --- --multi --expand --preview 'git diff --color=always HEAD -- {} | delta'
 
 $ modified_files_from_commit : git diff --name-only "<commit_hash>" HEAD --- --multi --expand --preview 'git diff --color=always $commit_hash HEAD -- {} | delta'
+
+$ modified_file_between_branches : git diff --name-only "<base_branch>" "<head_branch>"
 
 $ conflicting_files: git diff --name-only --diff-filter=U --- --multi --expand --preview 'bat --style=numbers --color=always {}'
 
