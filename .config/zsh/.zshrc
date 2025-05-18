@@ -250,7 +250,11 @@ function fuzzy_find() {
   local files=$(find "${1:-.}" -not -path '*/.*' -maxdepth "${2:-3}" -print 2>/dev/null | tail -n +2 | sed "s/^\.\///" | sed "s|^${base_dir}\/||")
   local selected="$(echo $files | fzf +m --preview "if [ -f ${base_dir}/{} ]; then; bat --color=always ${base_dir}/{}; elif [ -d {} ]; then; ls ${base_dir}/{}; else; echo 'preview unavailable'; fi;")"
   if [ -e "${selected}" ]; then
-    echo "${base_dir}/${selected}"
+    if [ -t 1 ]; then
+      echo "${base_dir}/${selected}"
+    else
+      printf "%s" "${base_dir}/${selected}"
+    fi
     return 0
   else;
     return 1
