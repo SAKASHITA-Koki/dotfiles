@@ -168,6 +168,9 @@ abbrevs:
     global: true
     context: '^git\s'
 
+  - abbr: gb
+    snippet: git branch
+
   - abbr: a
     snippet: -a
     global: true
