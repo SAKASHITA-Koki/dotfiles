@@ -6,7 +6,7 @@
 for file in <inputs>; do; ffmpeg -i "$file" -r 30.0 -vf "scale=if(gte(iw\,ih)\,min(<size>\,iw)\,-2):if(lt(iw\,ih)\,min(<size>\,ih)\,-2)" -an -crf 28 -hide_banner -loglevel warning "${file}.mp4"; done;
 
 # Compress videos without scale-down
-for file in <inputs>; do; ffmpeg -i "$file" -r 30.0 -an -crf 28 -hide-banner -loglevel warning "${file}.mp4"; done;
+for file in <inputs>; do; ffmpeg -i "$file" -r 30.0 -an -crf 28 -hide_banner -loglevel warning "${file}.mp4"; done;
 
 # Mute videos
 for file in <inputs>; do; ffmpeg -i "$file" -an -hide_banner -loglevel warning "${file}.mp4"; done;
