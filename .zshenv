@@ -14,6 +14,12 @@ export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 export XDG_BIN_HOME="${XDG_BIN_HOME:-$HOME/.local/bin}"
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$UID}"
 
+
+export PROJECT="${HOME}/Projects"
+export DOT="${HOME}/dotfiles"
+
+export PATH="${DOT}/bin:${PATH}"
+
 # zsh
 export ZDOTDIR="${XDG_CONFIG_HOME}/zsh"
 export SHELL_SESSIONS_DISABLE=1

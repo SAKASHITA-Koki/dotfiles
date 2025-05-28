@@ -22,25 +22,25 @@ abbrevs:
     snippet: project
 
   - abbr: pe
-    snippet: project_edit
+    snippet: project-edit
 
   - abbr: mkprj
-    snippet: make_project
+    snippet: make-project
 
   - abbr: d
     snippet: dot
 
   - abbr: de
-    snippet: dot_edit
+    snippet: dot-edit
 
   - abbr: q
-    snippet: queried_navi
+    snippet: navi-queried
 
   - abbr: ffd
-    snippet: fuzzy_find
+    snippet: fuzzy-find
 
   - abbr: frg
-    snippet: live_grep
+    snippet: live-grep
 
   - abbr: la
     snippet: ls -a
@@ -143,25 +143,25 @@ abbrevs:
     context: '^git\s'
 
   - abbr: st
-    snippet: stash
+    snippet: git-stash
 
   - abbr: sta
-    snippet: stash
+    snippet: git-stash
 
   - abbr: stas
-    snippet: stash
+    snippet: git-stash
 
   - abbr: sw
-    snippet: switch
+    snippet: git-switch
 
   - abbr: swi
-    snippet: switch
+    snippet: git-switch
 
   - abbr: swit
-    snippet: switch
+    snippet: git-switch
 
   - abbr: switc
-    snippet: switch
+    snippet: git-switch
 
   - abbr: b
     snippet: branch
@@ -209,10 +209,10 @@ abbrevs:
     snippet: git pull
 
   - abbr: gP
-    snippet: push
+    snippet: git-push
 
   - abbr: gpp
-    snippet: push
+    snippet: git-push
 
   - abbr: lg
     snippet: lazygit

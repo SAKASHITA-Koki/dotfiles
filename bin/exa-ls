@@ -1,0 +1,8 @@
+#!/bin/zsh
+
+
+if [[ -t 1 ]]; then
+  exa --icons "$@"
+else
+  command ls "$@"
+fi

@@ -1,0 +1,8 @@
+#!/bin/zsh
+
+
+if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  echo "This directory is not under Git version control." >&2
+  exit 1
+fi
+exit 0

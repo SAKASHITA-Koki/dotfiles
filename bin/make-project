@@ -1,0 +1,20 @@
+#!/bin/zsh
+
+
+if [ -z "$1" ]; then
+  echo "project name required" >&2
+  exit 1
+else
+  local project_path="${PROJECT}/$1"
+  if [ -e "$project_path" ]; then
+    echo "given project already exists" >&2
+    exit 1
+  else
+    mkdir "$project_path"
+    if [ -d "$HOME/Desktop" ]; then
+      ln -s "$project_path" "$HOME/Desktop/$1"
+    fi
+    echo "$project_path"
+    exit 0
+  fi
+fi

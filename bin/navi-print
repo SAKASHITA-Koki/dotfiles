@@ -1,0 +1,10 @@
+#!/bin/zsh
+
+
+if [ $# -eq 0 ]; then
+  navi --print
+else
+  local query
+  read -r query <<< "$*"
+  navi -q "$query" --print
+fi
