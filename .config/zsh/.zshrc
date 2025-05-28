@@ -113,7 +113,7 @@ zstyle ':completion:*' list-colors "${LS_COLORS}"
 eval "$(zoxide init zsh)"
 
 # Integrate fzf
-eval "$(fzf --zsh)"
+# eval "$(fzf --zsh)"
 
 # Initialize zabrze(abbriviation)
 # [!] You should initialize zabrze after setting key-bindings.
