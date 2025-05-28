@@ -127,7 +127,7 @@ bindkey "/" __zabrze::expand-and-self-insert
 # Activate mise(environment manager)
 eval "$(mise activate zsh)"
 # ghcup-env(haskell)
-[ -f "${HOME}/.local/share/ghcup/env" ] && source "${HOME}/.local/share/ghcup/env"
+# [ -f "${HOME}/.local/share/ghcup/env" ] && source "${HOME}/.local/share/ghcup/env"
 
 
 # ------------------------------
