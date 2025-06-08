@@ -1,4 +1,5 @@
 % gpg
+
 # List gpg keys
 gpg --list-secret-keys --keyid-format LONG
 
