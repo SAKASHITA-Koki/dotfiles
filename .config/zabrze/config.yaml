@@ -151,6 +151,9 @@ abbrevs:
   - abbr: stas
     snippet: git-stash
 
+  - abbr: stash
+    snippet: git-stash
+
   - abbr: sw
     snippet: git-switch
 
@@ -161,6 +164,9 @@ abbrevs:
     snippet: git-switch
 
   - abbr: switc
+    snippet: git-switch
+
+  - abbr: switch
     snippet: git-switch
 
   - abbr: b
@@ -208,10 +214,22 @@ abbrevs:
   - abbr: gp
     snippet: git pull
 
+  - abbr: pul
+    snippet: git pull
+
+  - abbr: pull
+    snippet: git pull
+
   - abbr: gP
     snippet: git-push
 
   - abbr: gpp
+    snippet: git-push
+
+  - abbr: pus
+    snippet: git-push
+
+  - abbr: push
     snippet: git-push
 
   - abbr: lg
