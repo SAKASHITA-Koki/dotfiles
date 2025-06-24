@@ -26,6 +26,11 @@ local spec = {
   },
 
   {
+    "tiagovla/scope.nvim",
+    config = true,
+  },
+
+  {
     "dinhhuy258/git.nvim",
     lazy = true,
     event = "VeryLazy",
