@@ -455,6 +455,19 @@ local spec = {
   },
 
   {
+    "ray-x/lsp_signature.nvim",
+    event = "InsertEnter",
+    opts = {
+      bind = true,
+      hint_enable = false,
+      handler_opts = {
+        -- double, rounded, single, shadow, none, or a table of borders
+        border = 'rounded',
+      },
+    }
+  },
+
+  {
     "j-hui/fidget.nvim",
     lazy = true,
     tag = "legacy",

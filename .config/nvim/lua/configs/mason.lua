@@ -76,31 +76,7 @@ vim.lsp.handlers['textDocument/signatureHelp'] = vim.lsp.with(
 )
 
 
-mason_lspconfig.setup_handlers({
-  function(server)
-    local capabilities = require('cmp_nvim_lsp').default_capabilities()
-
-    local options = {
-
-      capabilities = capabilities,
-
-      on_attach = function(client, bufnr)
-
-        -- Signature setup
-        require('lsp_signature').on_attach({
-          bind = true,
-          hint_enable = false,
-          handler_opts = {
-            -- double, rounded, single, shadow, none, or a table of borders
-            border = 'rounded',
-          },
-        }, bufnr)
-
-        -- disable lsp syntax highliting (use treesitter)
-        -- client.server_capabilities.semanticTokensProvider = nil
-      end
-    }
-    require('lspconfig')[server].setup(options)
-  end
+vim.lsp.config("*", {
+  capabilities = require("cmp_nvim_lsp").default_capabilities(),
 })
 
