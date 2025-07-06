@@ -27,6 +27,13 @@ require("lualine").setup({
     },
     lualine_c = {
       {
+        function()
+          local clients = vim.lsp.get_clients({ bufnr = 0 })
+          return #clients > 0 and "" or ""
+        end,
+        color = { fg = "Normal" },
+      },
+      {
         "diagnostics",
         colored = true,
         source = { "nvim-lsp" },
