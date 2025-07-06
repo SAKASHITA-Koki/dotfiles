@@ -28,12 +28,6 @@ require("lualine").setup({
     lualine_c = {
       {
         "diagnostics",
-        diagnostics_color = {
-          error = "DiagnosticError",
-          warn  = "DiagnosticWarn",
-          info  = "DiagnosticInfo",
-          hint  = "DiagnosticHint",
-        },
         colored = true,
         source = { "nvim-lsp" },
       },
