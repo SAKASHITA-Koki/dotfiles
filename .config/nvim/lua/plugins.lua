@@ -464,6 +464,7 @@ local spec = {
         -- double, rounded, single, shadow, none, or a table of borders
         border = 'rounded',
       },
+      floating_window_off_y = -8,
     }
   },
 
