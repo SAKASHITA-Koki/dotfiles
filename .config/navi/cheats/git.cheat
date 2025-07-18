@@ -20,10 +20,10 @@ git --amend -m "<message>"
 echo -n "<commit_hash>" | pbcopy
 
 # Start interactive rebase
-local current_branch="$(git rev-parse --abbrev-ref HEAD)"; local target_range="${current_branch}"; if git branch -r | grep -v '\->' | grep -q "origin/${current_branch}"; then target_range="origin/${current_branch}..HEAD"; fi; local oldest_unpushed_commit_hash="$(git log "${target_range}" --format='%h' --not --remotes | tail -n 1)"; git rebase --autostash -i "${oldest_unpushed_commit_hash}~"
+local current_branch="$(git rev-parse --abbrev-ref HEAD)"; local target_range="${current_branch}"; if git branch -r | grep -v '\->' | grep -q "origin/${current_branch}"; then target_range="origin/${current_branch}..HEAD"; fi; local oldest_unpushed_commit_hash="$(git log "${target_range}" --format='%h' --not --remotes | tail -n 1)"; git rebase --autostash --autosquash -i "${oldest_unpushed_commit_hash}~"
 
 # Start interactive rebase with specified commit
-git rebase --autostash -i "<unpushed_commit_hash>^"
+git rebase --autostash --autosquash -i "<unpushed_commit_hash>^"
 
 # Create a fixup commit targeting a specific unpushed commit
 git commit --fixup=<unpushed_commit_hash>
