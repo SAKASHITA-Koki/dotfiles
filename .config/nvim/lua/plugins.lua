@@ -409,7 +409,7 @@ local spec = {
     dependencies = {
       { "neovim/nvim-lspconfig" },
       { "williamboman/mason-lspconfig.nvim" },
-      { "ray-x/lsp_signature.nvim" },
+      -- { "ray-x/lsp_signature.nvim" },
       "nvimdev/lspsaga.nvim",
       "j-hui/fidget.nvim",
       -- {
@@ -454,19 +454,19 @@ local spec = {
     },
   },
 
-  {
-    "ray-x/lsp_signature.nvim",
-    event = "InsertEnter",
-    opts = {
-      bind = true,
-      hint_enable = false,
-      handler_opts = {
-        -- double, rounded, single, shadow, none, or a table of borders
-        border = 'rounded',
-      },
-      floating_window_off_y = -8,
-    }
-  },
+  -- {
+  --   "ray-x/lsp_signature.nvim",
+  --   event = "InsertEnter",
+  --   opts = {
+  --     bind = true,
+  --     hint_enable = false,
+  --     handler_opts = {
+  --       -- double, rounded, single, shadow, none, or a table of borders
+  --       border = 'rounded',
+  --     },
+  --     -- floating_window_off_y = -8,
+  --   }
+  -- },
 
   {
     "j-hui/fidget.nvim",
@@ -655,7 +655,7 @@ local spec = {
       },
       lsp = {
         signature = {
-          enabled = true,
+          enabled = false,
           opts = {
             size = {
               max_width = 70,
