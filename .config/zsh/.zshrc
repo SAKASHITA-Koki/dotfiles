@@ -84,7 +84,7 @@ setopt hist_ignore_dups
 setopt hist_find_no_dups
 zshaddhistory() {
     local line="${1%%$'\n'}"
-    [[ ! "$line" =~ "^(cd|ls|exit|clear|nvim)($| )" ]]
+    [[ ! "$line" =~ "^(cd|ls|mv|rm|open|exit|clear|nvim)($| )" ]]
 }
 
 
