@@ -11,6 +11,8 @@ for file in *; do; if [ -f "$file" ]; then; mv "$file" "$(dirname $file)/$(echo 
 # Remove files
 for file in <files>; do; rm "$file"; done;
 
+# Remove zsh_history
+rm "$XDG_CONFIG_HOME/zsh/.zsh_history"
 
 
 
