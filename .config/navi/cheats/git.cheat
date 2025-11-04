@@ -68,6 +68,9 @@ gh pr merge <pr_number> --merge --delete-branch
 # Compare a specified file between two branches
 : <base_branch>; : <head_branch>; : <modified_file_between_branches>; git diff "<base_branch>:<modified_file_between_branches>" "<head_branch>:<modified_file_between_branches>"
 
+# Remove index.lock file
+rm .git/index.lock
+
 
 
 $ branch: git branch | sed -e "s/[[:space:]]*\*\{0,1\}[[:space:]]*\(.*\)[[:space:]]*/\1/"
