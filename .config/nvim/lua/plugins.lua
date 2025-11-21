@@ -537,7 +537,10 @@ local spec = {
       end
       return {
         defaults = {
-          file_ignore_patterns = { "node_modules" },
+          file_ignore_patterns = {
+            "node_modules",
+            ".gd.uid$",
+          },
           mappings = {
             n = {
               ["<c-j>"] = actions.move_selection_next,
@@ -600,6 +603,13 @@ local spec = {
           qq = "cancel",
         },
       },
+      filesystem = {
+        filtered_items = {
+          hide_by_pattern = {
+            "*.gd.uid"
+          },
+        },
+      }
       -- event_handlers = {
       --   {
       --     event = "after_render",
