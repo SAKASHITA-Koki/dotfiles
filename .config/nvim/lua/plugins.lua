@@ -539,6 +539,7 @@ local spec = {
         defaults = {
           file_ignore_patterns = {
             "node_modules",
+            "^addons/",
             ".gd.uid$",
           },
           mappings = {
