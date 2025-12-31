@@ -213,7 +213,7 @@ local spec = {
 
 
   {
-    "echasnovski/mini.align",
+    "nvim-mini/mini.align",
     vertion = false,
     lazy = true,
     event = "VeryLazy",
@@ -231,9 +231,26 @@ local spec = {
   },
 
   {
-    "kyoh86/wipeout-buffers.nvim",
+    "nvim-mini/mini.bufremove",
     lazy = true,
     event = "VeryLazy",
+    version = false,
+  },
+
+  {
+    "kazhala/close-buffers.nvim",
+    lazy = true,
+    event = "VeryLazy",
+  },
+
+  {
+    "j-morano/buffer_manager.nvim",
+    lazy = true,
+    event = "VeryLazy",
+    opts = {},
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+    },
   },
 
   {
@@ -244,7 +261,7 @@ local spec = {
   },
 
   {
-    "echasnovski/mini.splitjoin",
+    "nvim-mini/mini.splitjoin",
     lazy = true,
     event = "VeryLazy",
     opts = {
@@ -349,7 +366,13 @@ local spec = {
     "folke/flash.nvim",
     lazy = true,
     event = "VeryLazy",
-    opts = {},
+    opts = {
+      modes = {
+        char = {
+          enabled = false,
+        },
+      },
+    },
   },
 
   {

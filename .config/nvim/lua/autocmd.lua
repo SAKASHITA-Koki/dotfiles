@@ -67,18 +67,6 @@ autocmd(
 
 
 autocmd(
-  { "InsertEnter" },
-  {
-    group = id,
-    desc = "Clear the cmdline when enter the insert mode",
-    callback = function()
-      print(" ")
-    end,
-  }
-)
-
-
-autocmd(
   { "WinEnter" },
   {
     group = id,
@@ -88,6 +76,27 @@ autocmd(
         vim.cmd("startinsert")
       end
     end
+  }
+)
+
+
+autocmd(
+  { "FileType" },
+  {
+    group = id,
+    desc = "Delete auto-generated nameless buffer",
+    callback = function ()
+      local current = vim.api.nvim_get_current_buf()
+      for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+        if buf ~= current
+          and vim.api.nvim_buf_is_loaded(buf)
+          and vim.api.nvim_buf_get_name(buf) == ""
+          and vim.bo[buf].buftype == ""
+        then
+          require("mini.bufremove").delete(buf)
+        end
+      end
+    end,
   }
 )
 

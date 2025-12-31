@@ -20,27 +20,71 @@ local map = {
     SJ = { "<C-w>J<C-w>k", "Swap the current window with below" },
     SK = { "<C-w>K<C-w>j", "Swap the current window with above" },
     SL = { "<C-w>L<C-w>h", "Swap the current window with right" },
-    -- Switch buffers
+    -- Buffers
+    ["<C-.>"] = { ":bnext<CR>", "Switch to next buffer" },
+    ["<C-,>"] = { ":bprevious<CR>", "Switch to previous buffer" },
+    ["<C-w>"] = {
+      function ()
+        require("mini.bufremove").delete(0)
+      end,
+      "Delete current buffer",
+      { dependencies = { "nvim-mini/mini.bufremove" } },
+    },
+    ["<C-S-w>"] = { ":wq", "Save current buffer and close current window"},
     ["<C-b>"] = {
       function ()
-        vim.api.nvim_command("bnext")
+        local current = vim.api.nvim_get_current_buf()
+        if not vim.bo[current].buflisted then
+          require("mini.bufremove").delete(0)
+          return
+        end
+        local listed_count = 0
+        for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+          if vim.bo[buf].buflisted then
+            listed_count = listed_count + 1
+          end
+        end
+        local tab_count = #vim.api.nvim_list_tabpages()
+        if listed_count == 1 and tab_count > 1 then
+          vim.cmd("tabclose")
+        else
+          require("mini.bufremove").delete(0)
+        end
       end,
-      "Switch to next buffer"
+      "Delete current buffer",
+      { dependencies = { "nvim-mini/mini.bufremove" } },
     },
     ["<C-S-b>"] = {
       function ()
-        vim.api.nvim_command("bprevious")
+        require("close_buffers").delete({ type = "all" })
       end,
-      "Switch to previous buffer"
+      "Delete all buffers",
+      { dependencies = { "kazhala/close-buffers.nvim" } },
     },
-    -- Switch tabs
+    ["<C-q>"] = { ":wqa<CR>", "Save all buffers and quit"},
+    -- Tabs
     ["<C-t>"] = {
       function ()
-        vim.api.nvim_command("tabn")
+        vim.api.nvim_command("tabnew")
+        require("neo-tree.command").execute(
+          { action = "focus", reveal = true })
+      end,
+      "Create new tab",
+      { dependencies = { "nvim-neo-tree/neo-tree.nvim" } }
+    },
+    ["<C-S-t>"] = {
+      function ()
+        vim.api.nvim_command("tabclose")
+      end,
+      "Close tab"
+    },
+    ["<C-S->>"] = {
+      function ()
+        vim.api.nvim_command("tabnext")
       end,
       "Switch to next tab"
     },
-    ["<C-S-t>"] = {
+    ["<C-S-<>"] = {
       function ()
         vim.api.nvim_command("tabprevious")
       end,
@@ -135,14 +179,7 @@ local map = {
     ["<C-]>"] = { "`]", "Jump to end of previously changed or yanked text" },
     -- ["{"] = { "<C-o>", "Jump to older position in jump list" },
     -- ["}"] = { "<C-i>", "Jump to newer position in jump list" },
-    -- F = {
-    --   function ()
-    --     require("hop").hint_char2({ current_line_only = false, multi_windows = false })
-    --   end,
-    --   "Jump across windows",
-    --   { dependencies = { "smoka7/hop.nvim" } },
-    -- },
-    ["<C-f>"] = {
+    f = {
       function ()
         require("flash").jump()
       end,
@@ -223,7 +260,7 @@ local map = {
       {
         dependencies = {
           "Wansmer/treesj",
-          "echasnovski/mini.splitjoin",
+          "nvim-mini/mini.splitjoin",
         }
       },
     },
@@ -240,7 +277,7 @@ local map = {
       {
         dependencies = {
           "Wansmer/treesj",
-          "echasnovski/mini.splitjoin",
+          "nvim-mini/mini.splitjoin",
         }
       },
     },
@@ -248,24 +285,13 @@ local map = {
       "*''cgn",
       "Substitute the word under cursor"
     },
-    ["<C-,>"] = {
-      function ()
-        commands.toggleCharAtEndOfLine(",")
-      end,
-      'Append "," to the current line',
-    },
-    ["<C-;>"] = {
-      function ()
-        commands.toggleCharAtEndOfLine(";")
-      end,
-      'Append ";" to the current line',
-    },
-
     ["<C-s>"] = {
-      function ()
-        vim.api.nvim_command('write')
-      end,
+      ":w<CR>",
       "Save current file"
+    },
+    ["<C-S-s>"] = {
+      ":wa<CR>",
+      "Save all buffers"
     },
 
     ["<LEADER>f"] = {
@@ -288,9 +314,9 @@ local map = {
       { dependencies = { "nvim-telescope/telescope.nvim" } },
     },
     ["<LEADER>b"] = {
-      function () require("telescope.builtin").buffers() end,
+      function () require("buffer_manager.ui").toggle_quick_menu() end,
       "Find buffer",
-      { dependencies = { "nvim-telescope/telescope.nvim" } },
+      { dependencies = { "j-morano/buffer_manager.nvim" } },
     },
     ["<LEADER>h"] = {
       function () require("telescope.builtin").help_tags() end,

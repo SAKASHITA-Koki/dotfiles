@@ -23,17 +23,9 @@ local abbrev = {
       "vert help",
       "Open help in new vertical split window"
     },
-    dd = {
-      "lua require('wipeout').hidden({ keep_layout = true })",
-      "Delete all hidden buffers"
-    },
-    da = {
-      "lua require('wipeout').all()",
-      "Delete all buffers"
-    },
     bd = {
-      "bp <BAR> sp <BAR> bn <BAR> bd",
-      "Delete current buffer without closing window"
+      "lua require('mini.bufremove').delete(0)",
+      "Delete current buffer"
     },
   }
 
