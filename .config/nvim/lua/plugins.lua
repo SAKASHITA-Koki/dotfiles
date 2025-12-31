@@ -611,30 +611,9 @@ local spec = {
           },
         },
       }
-      -- event_handlers = {
-      --   {
-      --     event = "after_render",
-      --     handler = function ()
-      --       local state = require("neo-tree.sources.manager").get_state("filesystem")
-      --       if not require("neo-tree.sources.common.preview").is_active() then
-      --         state.config = { use_float = true }
-      --         state.commands.preview(state)
-      --       end
-      --     end
-      --   },
-      -- },
     },
     config = function (_, opts)
       require("neo-tree").setup(opts)
-      -- vim.api.nvim_set_hl(0, "NeoTreeGitAdded", { link = "NeoTreeNormal" })
-      -- vim.api.nvim_set_hl(0, "NeoTreeGitDeleted", { link = "NeoTreeNormal" })
-      -- vim.api.nvim_set_hl(0, "NeoTreeGitModified", { link = "NeoTreeNormal" })
-      -- vim.api.nvim_set_hl(0, "NeoTreeGitConflict", { link = "DiagnosticERRORReverse" })
-      -- vim.api.nvim_set_hl(0, "NeoTreeGitRenamed", { link = "NeoTreeNormal" })
-      -- vim.api.nvim_set_hl(0, "NeoTreeGitStaged", { link = "NeoTreeNormal" })
-      -- vim.api.nvim_set_hl(0, "NeoTreeGitUnstaged", { link = "NeoTreeNormal" })
-      -- vim.api.nvim_set_hl(0, "NeoTreeGitUntracked", { link = "NeoTreeNormal" })
-
       vim.api.nvim_set_hl(0, "NeoTreeFileName", { link = "Comment" })
       vim.api.nvim_set_hl(0, "NeoTreeDirectoryName", { link = "Comment" })
       vim.api.nvim_set_hl(0, "NeoTreeDirectoryIcon", { link = "NeoTreeDirectoryName" })
@@ -645,6 +624,7 @@ local spec = {
       vim.api.nvim_set_hl(0, "NeoTreeGitStaged", { link = "NeoTreeGitModified" })
       vim.api.nvim_set_hl(0, "NeoTreeGitUnstaged", { link = "NeoTreeGitModified" })
       vim.api.nvim_set_hl(0, "NeoTreeGitUntracked", { link = "NeoTreeGitAdded" })
+      vim.api.nvim_set_hl(0, "NeoTreeDotfile", { link = "Comment" })
     end,
     dependencies = {
       "nvim-lua/plenary.nvim",

@@ -53,6 +53,7 @@ local options = {
     vertright = ' ',
     verthoriz = ' ',
   },
+  signcolumn = "yes",
 
 
   -- Indentation

@@ -4,13 +4,38 @@ vim.scriptencoding = "utf-8"
 vim.g.mapleader = " "
 
 
+vim.diagnostic.config({
+  virtual_text = {
+    format = function (diagnostic)
+      return string.format(
+        "%s [%s: %s]",
+        diagnostic.message,
+        diagnostic.source,
+        diagnostic.code
+      )
+    end
+  },
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = "󰅚",
+      [vim.diagnostic.severity.WARN] = "󰀪",
+      [vim.diagnostic.severity.INFO] = "󰋽",
+      [vim.diagnostic.severity.HINT] = "󰌶",
+    },
+  },
+  float = {
+    header = '',
+    border = 'rounded',
+  },
+  severity_sort = true,
+})
+
 
 require('options')
 require('keymaps')
 require('abbreviation')
 require('commands')
 require('autocmd')
-
 
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
