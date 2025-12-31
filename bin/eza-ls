@@ -2,7 +2,7 @@
 
 
 if [[ -t 1 ]]; then
-  exa --icons "$@"
+  eza --icons "$@"
 else
   command ls "$@"
 fi
