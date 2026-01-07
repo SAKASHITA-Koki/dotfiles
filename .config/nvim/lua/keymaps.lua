@@ -599,7 +599,7 @@ local conflicting_reserved_keys = require("plugins").conflicting_reserved_keys
 
 
 
-local valified_keymaps = {}
+local verified_keymaps = {}
 local dependencies_not_found = {}
 local conflicting_with_reserved_keys = {}
 
@@ -641,7 +641,7 @@ for mode, mappings in pairs(map) do
         )
       else
         table.insert(
-          valified_keymaps,
+          verified_keymaps,
           {
             mode = mode,
             lhs = lhs,
@@ -662,7 +662,7 @@ end
 
 
 
-for _, keymap in ipairs(valified_keymaps) do
+for _, keymap in ipairs(verified_keymaps) do
   vim.keymap.set(
     keymap["mode"],
     keymap["lhs"],
@@ -672,50 +672,48 @@ for _, keymap in ipairs(valified_keymaps) do
 end
 
 
-local warning_message = ""
+
+local warnings = {}
+
+-- 1. Missing Dependencies
 for _, err in ipairs(dependencies_not_found) do
-  local dependencies = table.concat(err["unfound_dependencies"], ", ")
-  warning_message = (
-    warning_message
-    .. "[" .. err["mode"] .. ":" .. err["lhs"] .. "] Dependencies NOT found. ("
-    .. dependencies .. ")\n"
-  )
+  table.insert(warnings, string.format(
+    "[%s:%s] Dependencies NOT found: (%s)",
+    err.mode, err.lhs, table.concat(err.unfound_dependencies, ", ")
+  ))
 end
+
+-- 2. User Mapping vs. Reserved Plugin Key
 for _, err in ipairs(conflicting_with_reserved_keys) do
-  warning_message = (
-    warning_message
-    .. "[" .. err["mode"] .. ":" .. err["lhs"] .. "] Conflict with "
-    .. err["conflicting_plugin"] .. ".\n"
-  )
+  table.insert(warnings, string.format(
+    "[%s:%s] Conflict with reserved key for: %s",
+    err.mode, err.lhs, err.conflicting_plugin
+  ))
 end
+
+-- 3. Plugin vs. Plugin (Cross-plugin conflicts)
 for mode, errs in pairs(conflicting_reserved_keys) do
   for lhs, err in pairs(errs) do
-    local conflicting_plugins = '"' .. table.concat(
-      arr.map(err, function (e) return e["plugin_name"] end),
-      '", "'
-    ) .. '"'
-    warning_message = (
-      warning_message
-      .. "[" .. mode .. ":" .. lhs .. "] " .. conflicting_plugins
-      .. " have a conflict of their reserved keys.\n"
-    )
+    local plugin_names = arr.map(err, function(e) return e.plugin_name end)
+    local conflicting_plugins = '"' .. table.concat(plugin_names, '", "') .. '"'
+    table.insert(warnings, string.format(
+      "[%s:%s] Conflict between reserved keys of: %s",
+      mode, lhs, conflicting_plugins
+    ))
   end
 end
-if #warning_message > 0 then
-    vim.api.nvim_create_autocmd(
-      "VimEnter",
-      {
-        desc = "Warn keymapping problems",
-        once = true,
-        callback = function ()
-          vim.notify(
-            "Keymapping error:\n\n"
-            .. warning_message
-            .. "\nYou should check your keymaps.lua or plugins.lua",
-            vim.log.levels.WARN
-          )
-        end
-      }
-    )
+
+if #warnings > 0 then
+  vim.api.nvim_create_autocmd("VimEnter", {
+    desc = "Warn keymapping problems",
+    once = true,
+    callback = function()
+      local final_msg = table.concat(warnings, "\n")
+      vim.notify(
+        "Keymapping error:\n\n" .. final_msg .. "\n\nCheck keymaps.lua or plugins.lua",
+        vim.log.levels.WARN
+      )
+    end,
+  })
 end
 
