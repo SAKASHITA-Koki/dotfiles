@@ -21,8 +21,8 @@ local map = {
     SK = { "<C-w>K<C-w>j", "Swap the current window with above" },
     SL = { "<C-w>L<C-w>h", "Swap the current window with right" },
     -- Buffers
-    ["<C-.>"] = { ":bnext<CR>", "Switch to next buffer" },
-    ["<C-,>"] = { ":bprevious<CR>", "Switch to previous buffer" },
+    ["<C-j>"] = { ":bnext<CR>", "Switch to next buffer" },
+    ["<C-k>"] = { ":bprevious<CR>", "Switch to previous buffer" },
     ["<C-w>"] = {
       function ()
         require("mini.bufremove").delete(0)
@@ -78,18 +78,8 @@ local map = {
       end,
       "Close tab"
     },
-    ["<C-S->>"] = {
-      function ()
-        vim.api.nvim_command("tabnext")
-      end,
-      "Switch to next tab"
-    },
-    ["<C-S-<>"] = {
-      function ()
-        vim.api.nvim_command("tabprevious")
-      end,
-      "Switch to previous tab"
-    },
+    ["<C-S-j>"] = { ":tabnext<CR>", "Switch to next tab" },
+    ["<C-S-k>"] = { ":tabprevious<CR>", "Switch to previous tab" },
     ["<LEADER>1"] = {
       function ()
         vim.api.nvim_command("tabn 1")
@@ -221,9 +211,6 @@ local map = {
       { silent = false }
     },
     ["<ESC><ESC>"] = { ":noh<CR>", "No highlight search" },
-    -- Move current line
-    ["<c-j>"] = { '"zdd"zp', "Move current line down" },
-    ["<c-k>"] = { '"zdd<UP>"zP', "Move current line up" },
     -- Substitute operators
     s = {
       function ()
