@@ -660,6 +660,28 @@ local spec = {
     "folke/noice.nvim",
     event = "VeryLazy",
     opts = {
+      routes = {
+        {
+          filter = {
+            event = "msg_show",
+            cmdline = "^.*map",
+          },
+          view = "popup",
+        },
+        {
+          filter = {
+            event = "msg_show",
+            kind = "",
+            find = "written$",
+          },
+          opts = { skip = true },
+        },
+      },
+      cmdline = {
+        enabled = true,
+        view = "cmdline_popup",
+        opts = { position = "50%" },
+      },
       presets = {
         bottom_search = false,
         command_palette = true,
