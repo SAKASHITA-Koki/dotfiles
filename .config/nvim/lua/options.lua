@@ -10,6 +10,7 @@ local options = {
   wildmode = 'list:full',
   spell = false,
   clipboard = 'unnamedplus',
+  timeoutlen = 500,
 
 
 
