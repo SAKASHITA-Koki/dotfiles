@@ -510,6 +510,7 @@ for mode, mappings in pairs(map) do
               silent = tbl.with_default(options, "silent", true),
               nowait = tbl.with_default(options, "nowait", false),
               expr = tbl.with_default(options, "expr", false),
+              script = tbl.with_default(options, "script", false),
             }
           }
         )
