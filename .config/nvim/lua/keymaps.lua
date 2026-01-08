@@ -5,21 +5,20 @@ local map = {
 
   n = {
     U = { "<C-r>", "Redo" },
-    -- Move cursor to other windows
-    sh = { "<c-w>h", "Move to the left window" },
-    sj = { "<c-w>j", "Move to the below window" },
-    sk = { "<c-w>k", "Move to the above window" },
-    sl = { "<c-w>l", "Move to the right window" },
-    -- Move windows around
-    sH = { "<c-w>H", "Move window to left" },
-    sJ = { "<c-w>J", "Move window to bottom" },
-    sK = { "<c-w>K", "Move window to top" },
-    sL = { "<c-w>L", "Move window to right" },
     ["<C-r>"] = { "<C-w>r", "Rotate windows" },
     SH = { "<C-w>H<C-w>l", "Swap the current window with left" },
     SJ = { "<C-w>J<C-w>k", "Swap the current window with below" },
     SK = { "<C-w>K<C-w>j", "Swap the current window with above" },
     SL = { "<C-w>L<C-w>h", "Swap the current window with right" },
+    -- Windows
+    sh = { "<C-w>h", "Move to the left window" },
+    sj = { "<C-w>j", "Move to the below window" },
+    sk = { "<C-w>k", "Move to the above window" },
+    sl = { "<C-w>l", "Move to the right window" },
+    sH = { "<C-w>H", "Move window to left" },
+    sJ = { "<C-w>J", "Move window to bottom" },
+    sK = { "<C-w>K", "Move window to top" },
+    sL = { "<C-w>L", "Move window to right" },
     -- Buffers
     ["<C-j>"] = { ":bnext<CR>", "Switch to next buffer" },
     ["<C-k>"] = { ":bprevious<CR>", "Switch to previous buffer" },
