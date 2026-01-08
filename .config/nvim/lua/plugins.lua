@@ -376,13 +376,6 @@ local spec = {
   },
 
   {
-    "gbprod/yanky.nvim",
-    lazy = true,
-    event = "VeryLazy",
-    config = true,
-  },
-
-  {
     "rmagatti/auto-session",
     enabled = not is_vscode,
     opts = {
