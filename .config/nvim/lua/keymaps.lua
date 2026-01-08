@@ -52,7 +52,7 @@ local map = {
     j = {
       function ()
         if vim.fn.reg_recording() ~= '' or vim.fn.reg_executing() ~= '' then
-          return "gj"
+          return "j"
         else
           return "<Plug>(accelerated_jk_gj)"
         end
@@ -63,7 +63,7 @@ local map = {
     k = {
       function ()
         if vim.fn.reg_recording() ~= '' or vim.fn.reg_executing() ~= '' then
-          return "gk"
+          return "k"
         else
           return "<Plug>(accelerated_jk_gk)"
         end
