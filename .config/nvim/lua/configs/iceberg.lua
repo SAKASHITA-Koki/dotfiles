@@ -12,6 +12,8 @@ local custom = {
   NormalFloat = { bg = "bg" },
   FloatBorder = { fg = "fg", bg = "bg", link = "Comment" },
 
+  YankHighlight = { link = "Search" },
+
   DiagnosticHint = { fg = "#6d7089" },
   DiagnosticUnderlineHint = { fg = "#6d7089", sp = "#6d7089", underline = true, bold = true },
   DiagnosticVirtualTextHint = { fg = "#6d7089" },

@@ -114,3 +114,12 @@ autocmd(
   }
 )
 
+
+autocmd(
+  "TextYankPost",
+  {
+    callback = function()
+      vim.highlight.on_yank({ higroup = 'YankHighlight', timeout = 300 })
+    end,
+  })
+
