@@ -57,7 +57,7 @@ local map = {
           return "<Plug>(accelerated_jk_gj)"
         end
       end,
-      "Move cursor above",
+      "Move cursor below",
       { dependencies = { "rainbowhxch/accelerated-jk.nvim" }, expr = true },
     },
     k = {
