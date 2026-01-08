@@ -105,27 +105,6 @@ local map = {
       { dependencies = { "folke/flash.nvim" } },
     },
 
-    p = {
-      "<Plug>(YankyPutAfter)`]",
-      "Put after",
-      { dependencies = { "gbprod/yanky.nvim" }},
-    },
-    P = {
-      "<Plug>(YankyPutBefore)`[",
-      "Put before",
-      { dependencies = { "gbprod/yanky.nvim" }},
-    },
-    ["<C-p>"] = {
-      "<Plug>(YankyPreviousEntry)`]",
-      "Yanky previous",
-      { dependencies = { "gbprod/yanky.nvim" }},
-    },
-    ["<C-S-p>"] = {
-      "<Plug>(YankyNextEntry)`]",
-      "Yanky next",
-      { dependencies = { "gbprod/yanky.nvim" }},
-    },
-
     -- Increment and decrement
     ["+"] = { "<C-a>", "Increment" },
     ["-"] = { "<C-x>", "Decrement" },
