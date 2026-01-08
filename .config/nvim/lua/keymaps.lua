@@ -15,6 +15,8 @@ local map = {
     sK = { "<C-w>K", "Move window to top" },
     sL = { "<C-w>L", "Move window to right" },
     sn = { "<C-w>r", "Rotate windows" },
+    ["<C-q>"] = { ":wq<CR>", "Save current buffer and close window"},
+    ["<C-S-q>"] = { ":wqa<CR>", "Save all buffers and quit"},
     -- Buffers
     ["<C-j>"] = { ":bnext<CR>", "Switch to next buffer" },
     ["<C-k>"] = { ":bprevious<CR>", "Switch to previous buffer" },
