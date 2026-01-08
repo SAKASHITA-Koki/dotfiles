@@ -21,40 +21,12 @@ local map = {
     ["<C-j>"] = { ":bnext<CR>", "Switch to next buffer" },
     ["<C-k>"] = { ":bprevious<CR>", "Switch to previous buffer" },
     ["<C-w>"] = {
-      function ()
-        require("mini.bufremove").delete(0)
-      end,
+      ":BufferDelete<CR>",
       "Delete current buffer",
-      { dependencies = { "nvim-mini/mini.bufremove" } },
+      { nowait = true, dependencies = { "nvim-mini/mini.bufremove" } },
     },
-    ["<C-S-w>"] = { ":wq", "Save current buffer and close current window"},
-    ["<C-b>"] = {
-      function ()
-        local current = vim.api.nvim_get_current_buf()
-        if not vim.bo[current].buflisted then
-          require("mini.bufremove").delete(0)
-          return
-        end
-        local listed_count = 0
-        for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-          if vim.bo[buf].buflisted then
-            listed_count = listed_count + 1
-          end
-        end
-        local tab_count = #vim.api.nvim_list_tabpages()
-        if listed_count == 1 and tab_count > 1 then
-          vim.cmd("tabclose")
-        else
-          require("mini.bufremove").delete(0)
-        end
-      end,
-      "Delete current buffer",
-      { dependencies = { "nvim-mini/mini.bufremove" } },
-    },
-    ["<C-S-b>"] = {
-      function ()
-        require("close_buffers").delete({ type = "all" })
-      end,
+    ["<C-S-w>"] = {
+      ":ClearBuffers<CR>",
       "Delete all buffers",
       { dependencies = { "kazhala/close-buffers.nvim" } },
     },
