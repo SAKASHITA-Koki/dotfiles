@@ -77,11 +77,26 @@ local map = {
     K = { "<C-u>", "Move cursor up half of the window" },
 
     -- Jump
-    M = { "`", "Jump" },
-    ["<C-[>"] = { "`[", "Jump to begging of previously changed or yanked text" },
-    ["<C-]>"] = { "`]", "Jump to end of previously changed or yanked text" },
-    -- ["{"] = { "<C-o>", "Jump to older position in jump list" },
-    -- ["}"] = { "<C-i>", "Jump to newer position in jump list" },
+    ["<C-n>"] = { "<C-o>", "Jump to older position in jump list" },
+    ["<C-S-n>"] = { "<C-i>", "Jump to newer position in jump list" },
+    ["<C-d>"] = {
+      function () vim.diagnostic.goto_next({ float = true }) end,
+      "Jump to next diagnostic"
+    },
+    ["<C-S-d>"] = {
+      function () vim.diagnostic.goto_prev({ float = true }) end,
+      "Jump to previous diagnostic"
+    },
+    ["<C-g>"] = {
+      ":GoNextHunk<CR>",
+      "Jump to the next hunk",
+      {  dependencies = { "lewis6991/gitsigns.nvim" } }
+    },
+    ["<C-S-g>"] = {
+      ":GoPrevHunk<CR>",
+      "Jump to the previous hunk",
+      { dependencies = { "lewis6991/gitsigns.nvim" } }
+    },
     f = {
       function ()
         require("flash").jump()
@@ -272,14 +287,6 @@ local map = {
       "Open lazygit",
       { dependencies = { "akinsho/toggleterm.nvim" } },
     },
-    ["<C-n>"] = {
-      function () vim.diagnostic.goto_next({ float = true }) end,
-      "Goto next diagnostic"
-    },
-    ["<C-S-n>"] = {
-      function () vim.diagnostic.goto_prev({ float = true }) end,
-      "Goto previous diagnostic"
-    },
     ["<LEADER><LEADER>"] = {
       function ()
         vim.cmd([[Lspsaga peek_definition]])
@@ -317,30 +324,6 @@ local map = {
     x = { '"_x', "Delete a character without saving it to any register" },
     ["_d"] = { '"_d', "Delete without affecting registers" },
 
-    ["<C-g>"] = {
-      function ()
-        require("gitsigns").nav_hunk("next", {
-          wrap = true,
-          navigation_message = false,
-          preview = false,
-          target = "all"
-        })
-      end,
-      "Jump to the next hunk",
-      { dependencies = { "lewis6991/gitsigns.nvim" } }
-    },
-    ["<C-S-g>"] = {
-      function ()
-        require("gitsigns").nav_hunk("prev", {
-          wrap = true,
-          navigation_message = false,
-          preview = false,
-          target = "all"
-        })
-      end,
-      "Jump to the previous hunk",
-      { dependencies = { "lewis6991/gitsigns.nvim" } }
-    },
     ["<C-a>"] = {
       function ()
         require("gitsigns").stage_hunk()
@@ -461,23 +444,6 @@ local map = {
 
   o = {
 
-    -- F = {
-    --   function ()
-    --     require("hop").hint_char1({ current_line_only = true })
-    --   end,
-    --   "Jump current line",
-    --   { dependencies = { "smoka7/hop.nvim" } },
-    -- },
-    -- T = {
-    --   function ()
-    --     require("hop").hint_char1({
-    --       current_line_only = true,
-    --       hint_offset = -1,
-    --     })
-    --   end,
-    --   "Jump current line",
-    --   { dependencies = { "smoka7/hop.nvim" } },
-    -- },
     ih = {
       function ()
         require("gitsigns").select_hunk()
