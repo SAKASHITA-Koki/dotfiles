@@ -574,6 +574,10 @@ local spec = {
               ["<c-v>"] = actions.select_vertical,
               ["<c-s>"] = actions.select_horizontal,
               ["<cr>"] = telescope_custom_actions.multi_selection_open,
+              ["<C-n>"] = function (prompt_bufnr)
+                require("telescope.actions").close(prompt_bufnr)
+                require("neo-tree.command").execute({ action = "focus", reveal = true })
+              end,
             },
           },
         },
@@ -582,6 +586,7 @@ local spec = {
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-treesitter/nvim-treesitter",
+      "nvim-neo-tree/neo-tree.nvim",
     },
   },
 
@@ -618,6 +623,10 @@ local spec = {
         mappings = {
           ["<C-q>"] = "cancel",
           qq = "cancel",
+          ["<C-n>"] = function ()
+            require("neo-tree.command").execute({ action = "close" })
+            require("telescope.builtin").find_files()
+          end,
         },
       },
       filesystem = {
