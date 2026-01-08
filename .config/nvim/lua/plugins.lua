@@ -109,13 +109,13 @@ local spec = {
     "simeji/winresizer",
     enabled = not is_vscode,
     lazy = true,
-    keys = "<C-e>", -- set to the same value as g:winresizer_start_key
+    keys = "<C-r>", -- set to the same value as g:winresizer_start_key
     init = function()
-      vim.g.winresizer_start_key = "<C-e>"
+      vim.g.winresizer_start_key = "<C-r>"
     end,
     reserved_keys = {
       n = {
-        ["<C-e>"] = "Enable window resize mode",
+        ["<C-r>"] = "Enable window resize mode",
       },
     },
   },

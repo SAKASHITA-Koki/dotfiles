@@ -18,6 +18,7 @@ local map = {
     ["<C-q>"] = { ":wq<CR>", "Save current buffer and close window"},
     ["<C-S-q>"] = { ":wqa<CR>", "Save all buffers and quit"},
     -- Buffers
+    ["<C-e>"] = { ":e<CR>", "Edit current buffer" },
     ["<C-j>"] = { ":bnext<CR>", "Switch to next buffer" },
     ["<C-k>"] = { ":bprevious<CR>", "Switch to previous buffer" },
     ["<C-w>"] = {
