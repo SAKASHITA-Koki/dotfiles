@@ -5,7 +5,6 @@ local map = {
 
   n = {
     U = { "<C-r>", "Redo" },
-    ["<C-r>"] = { "<C-w>r", "Rotate windows" },
     -- Windows
     sh = { "<C-w>h", "Move to the left window" },
     sj = { "<C-w>j", "Move to the below window" },
@@ -15,6 +14,7 @@ local map = {
     sJ = { "<C-w>J", "Move window to bottom" },
     sK = { "<C-w>K", "Move window to top" },
     sL = { "<C-w>L", "Move window to right" },
+    sn = { "<C-w>r", "Rotate windows" },
     -- Buffers
     ["<C-j>"] = { ":bnext<CR>", "Switch to next buffer" },
     ["<C-k>"] = { ":bprevious<CR>", "Switch to previous buffer" },
