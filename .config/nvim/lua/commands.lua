@@ -56,3 +56,29 @@ create_command(
   end,
   { nargs = 1 })
 
+
+create_command(
+  "GoNextHunk",
+  function ()
+    require("gitsigns").nav_hunk("next", {
+      wrap = true,
+      navigation_message = false,
+      preview = false,
+      target = "all"
+    })
+  end,
+  {})
+
+
+create_command(
+  "GoPrevHunk",
+  function ()
+    require("gitsigns").nav_hunk("prev", {
+      wrap = true,
+      navigation_message = false,
+      preview = false,
+      target = "all"
+    })
+  end,
+  {})
+
