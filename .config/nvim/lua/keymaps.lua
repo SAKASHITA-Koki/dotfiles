@@ -6,10 +6,6 @@ local map = {
   n = {
     U = { "<C-r>", "Redo" },
     ["<C-r>"] = { "<C-w>r", "Rotate windows" },
-    SH = { "<C-w>H<C-w>l", "Swap the current window with left" },
-    SJ = { "<C-w>J<C-w>k", "Swap the current window with below" },
-    SK = { "<C-w>K<C-w>j", "Swap the current window with above" },
-    SL = { "<C-w>L<C-w>h", "Swap the current window with right" },
     -- Windows
     sh = { "<C-w>h", "Move to the left window" },
     sj = { "<C-w>j", "Move to the below window" },
@@ -60,7 +56,6 @@ local map = {
       "Delete all buffers",
       { dependencies = { "kazhala/close-buffers.nvim" } },
     },
-    ["<C-q>"] = { ":wqa<CR>", "Save all buffers and quit"},
     -- Tabs
     ["<C-t>"] = {
       function ()
