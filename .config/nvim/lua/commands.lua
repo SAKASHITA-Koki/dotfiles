@@ -15,9 +15,7 @@ create_command(
     end, vim.api.nvim_list_bufs())
     local listed_bufs_count = #listed_bufs
     local tab_count = #vim.api.nvim_list_tabpages()
-    if not vim.bo[current_buf].buflisted then
-      require("mini.bufremove").delete(0, true)
-    end
+    require("mini.bufremove").delete(0, true)
     if listed_bufs_count <= 1 and tab_count > 1 then
       vim.cmd("tabclose")
     end
