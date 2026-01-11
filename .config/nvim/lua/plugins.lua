@@ -46,7 +46,27 @@ local spec = {
     event = "VeryLazy",
     opts = {
       numhl = true,
+      diff_opts = {
+        internal = true,
+        linematch = 60,
+      },
+      preview_config = {
+        border = "rounded",
+        relative = "cursor",
+        anchor = "SW",
+        row = 0,
+        col = 1,
+      },
     },
+    config = function (_, opts)
+      require("gitsigns").setup(opts)
+      local add = vim.api.nvim_get_hl(0, { name = "GitSignsAdd", link = false })
+      local delete = vim.api.nvim_get_hl(0, { name = "GitSignsDelete", link = false })
+      vim.api.nvim_set_hl(0, "GitSignsAddPreview",    { fg = add.fg,    bg = "NONE" })
+      vim.api.nvim_set_hl(0, "GitSignsDeletePreview", { fg = delete.fg, bg = "NONE" })
+      vim.api.nvim_set_hl(0, "GitSignsAddInline",     { fg = add.fg,    bg = "NONE" })
+      vim.api.nvim_set_hl(0, "GitSignsDeleteInline",  { fg = delete.fg, bg = "NONE" })
+    end
   },
 
   {
