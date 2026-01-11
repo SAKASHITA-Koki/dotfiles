@@ -634,22 +634,30 @@ local spec = {
           hide_by_pattern = {
             "*.gd.uid"
           },
+          show_hidden_count = false,
         },
-      }
+      },
     },
     config = function (_, opts)
       require("neo-tree").setup(opts)
-      vim.api.nvim_set_hl(0, "NeoTreeFileName", { link = "Comment" })
-      vim.api.nvim_set_hl(0, "NeoTreeDirectoryName", { link = "Comment" })
-      vim.api.nvim_set_hl(0, "NeoTreeDirectoryIcon", { link = "NeoTreeDirectoryName" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitAdded", { link = "Normal" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitModified", { link = "DiagnosticInfo" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitConflict", { link = "DiagnosticERRORReverse" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitRenamed", { link = "NeoTreeGitModified" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitStaged", { link = "NeoTreeGitModified" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitUnstaged", { link = "NeoTreeGitModified" })
-      vim.api.nvim_set_hl(0, "NeoTreeGitUntracked", { link = "NeoTreeGitAdded" })
-      vim.api.nvim_set_hl(0, "NeoTreeDotfile", { link = "Comment" })
+      local highlight = {
+        NeoTreeFileName      = "Comment",
+        NeoTreeDirectoryName = "Comment",
+        NeoTreeDirectoryIcon = "NeoTreeDirectoryName",
+        NeoTreeGitAdded      = "GitGutterAdd",
+        NeoTreeGitModified   = "GitGutterChange",
+        NeoTreeGitConflict   = "DiagnosticERRORReverse",
+        NeoTreeGitRenamed    = "NeoTreeGitModified",
+        NeoTreeGitStaged     = "NeoTreeGitModified",
+        NeoTreeGitUnstaged   = "NeoTreeGitModified",
+        NeoTreeGitUntracked  = "NeoTreeGitAdded",
+        NeoTreeDotfile       = "Comment",
+        NeoTreeMessage       = "NonText",
+      }
+      for child, parent in pairs(highlight) do
+        local parent_hl = vim.api.nvim_get_hl(0, { name = parent, link = false })
+        vim.api.nvim_set_hl(0, child, { fg = parent_hl.fg, bold = parent_hl.bold, bg = "NONE" })
+      end
     end,
     dependencies = {
       "nvim-lua/plenary.nvim",
