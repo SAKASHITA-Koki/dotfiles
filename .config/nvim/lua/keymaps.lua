@@ -364,6 +364,8 @@ local map = {
 
     y = { "y`]", "Yank the selected block" },
     ["_d"] = { '"_d', "Delete without affecting registers" },
+
+    p = { "<ESC>`[v`]", "Select last change" },
   },
 
 
