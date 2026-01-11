@@ -670,6 +670,14 @@ local spec = {
     "folke/noice.nvim",
     event = "VeryLazy",
     opts = {
+      views = {
+        popup = {
+          buf_options = {
+            bufhidden = "wipe",
+            buflisted = false,
+          },
+        },
+      },
       routes = {
         {
           filter = {
