@@ -2,34 +2,58 @@ vim.opt["termguicolors"] = true
 vim.cmd("colorscheme iceberg")
 
 
+local cs = {
+  black     = "#0f1117",
+  highlight = "#33374c",
+
+  hint  = "#6d7089",
+  info  = "#89b8c2",
+  warn  = "#e2a478",
+  error = "#e27878",
+
+  hint_dim  = "#6d7089",
+  info_dim  = "#697f85",
+  warn_dim  = "#755b4b",
+  error_dim = "#795759",
+}
+
+
 local custom = {
-  Whitespace = { link = "ErrorMsg" },
-  Search = { bg = "#33374c" },
-  CurSearch = { bg = "#33374c", bold = true, underline = true },
-  IncSearch = { link = "CurSearch" },
-  WinSeparator = { fg = "#242940", bg = "#0f1117" },
-
-  NormalFloat = { bg = "bg" },
-  FloatBorder = { fg = "fg", bg = "bg", link = "Comment" },
-
+  Whitespace    = { link = "ErrorMsg" },
+  Search        = { bg   = cs["highlight"] },
+  CurSearch     = { bg   = cs["highlight"], bold = true, underline = true },
+  IncSearch     = { link = "CurSearch" },
   YankHighlight = { link = "Search" },
+  WinSeparator  = { fg   = cs["black"], bg = cs["balck"] },
 
-  DiagnosticHint = { fg = "#6d7089" },
-  DiagnosticUnderlineHint = { fg = "#6d7089", sp = "#6d7089", underline = true, bold = true },
-  DiagnosticVirtualTextHint = { fg = "#6d7089" },
-  DiagnosticSignHint = { fg = "#6d7089" },
-  DiagnosticInfo = { fg = "#89b8c2" },
-  DiagnosticUnderlineInfo = { fg = "#89b8c2", sp = "#89b8c2", underline = true, bold = true },
-  DiagnosticVirtualTextInfo = { fg = "#697f85" },
-  DiagnosticSignInfo = { fg = "#89b8c2" },
-  DiagnosticWarn = { fg = "#e2a478" },
-  DiagnosticUnderlineWarn = { fg = "#e2a478", sp = "#e2a478", underline = true, bold = true },
-  DiagnosticVirtualTextWarn = { fg = "#755b4b" },
-  DiagnosticSignWarn = { fg = "#e2a478" },
-  DiagnosticError = { fg = "#e27878" },
-  DiagnosticUnderlineError = { fg = "#e27878", sp = "#e27878", underline = true, bold = true },
-  DiagnosticVirtualTextError = { fg = "#795759" },
-  DiagnosticSignError = { fg = "#e27878" },
+
+  NormalFloat = { link = "Normal" },
+  FloatBorder = { link = "Comment" },
+
+
+  DiagnosticHint            = { fg = cs["hint"] },
+  DiagnosticUnderlineHint   = { fg = cs["hint"] , sp = cs["hint"], underline = true, bold = true },
+  DiagnosticSignHint        = { fg = cs["hint"] },
+  DiagnosticFloatingHint    = { link = "NormalFloat" },
+  DiagnosticVirtualTextHint = { fg = cs["hint_dim"] },
+
+  DiagnosticInfo            = { fg = cs["info"] },
+  DiagnosticUnderlineInfo   = { fg = cs["info"], sp = cs["info"], underline = true, bold = true },
+  DiagnosticSignInfo        = { fg = cs["info"]},
+  DiagnosticFloatingInfo    = { fg = cs["info"], bg = "NONE" },
+  DiagnosticVirtualTextInfo = { fg = cs["info_dim"]},
+
+  DiagnosticWarn            = { fg = cs["warn"] },
+  DiagnosticUnderlineWarn   = { fg = cs["warn"], sp = cs["warn"], underline = true, bold = true },
+  DiagnosticSignWarn        = { fg = cs["warn"] },
+  DiagnosticFloatingWarn    = { fg = cs["warn"], bg = "NONE" },
+  DiagnosticVirtualTextWarn = { fg = cs["warn_dim"]},
+
+  DiagnosticError            = { fg = cs["error"] },
+  DiagnosticUnderlineError   = { fg = cs["error"], sp = cs["error"], underline = true, bold = true },
+  DiagnosticSignError        = { fg = cs["error"] },
+  DiagnosticFloatingError    = { fg = cs["error"], bg = "NONE" },
+  DiagnosticVirtualTextError = { fg = cs["error_dim"]},
 }
 
 
@@ -48,10 +72,10 @@ vim.api.nvim_create_autocmd(
     once = true,
     desc = "better code highlight for elm",
     callback = function ()
-      vim.api.nvim_set_hl(0, "@type.elm", { link = "Constant" })
-      vim.api.nvim_set_hl(0, "@constructor.elm", { link = "Constant" })
+      vim.api.nvim_set_hl(0, "@type.elm",                { link = "Constant" })
+      vim.api.nvim_set_hl(0, "@constructor.elm",         { link = "Constant" })
       vim.api.nvim_set_hl(0, "@punctuation.bracket.elm", { link = "Operator"})
-      vim.api.nvim_set_hl(0, "@module.elm", { link = "Include" })
+      vim.api.nvim_set_hl(0, "@module.elm",              { link = "Include" })
     end
   }
 )
