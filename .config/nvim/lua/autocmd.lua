@@ -123,3 +123,16 @@ autocmd(
     end,
   })
 
+
+autocmd(
+  "FileType",
+  {
+    group = id,
+    desc = "Wipe out help buffer when closed",
+    pattern = "help",
+    callback = function (args)
+      vim.api.nvim_set_option_value("bufhidden", "wipe", { scope = "local", buf = args.buf })
+    end,
+  }
+)
+
