@@ -682,14 +682,27 @@ local spec = {
         {
           filter = {
             event = "msg_show",
-            cmdline = "^.*map",
+            cmdline = "^:.?map",
           },
           view = "popup",
         },
         {
           filter = {
             event = "msg_show",
-            kind = "",
+            cmdline = "^:hi",
+          },
+          view = "popup",
+        },
+        {
+          filter = {
+            event = "msg_show",
+            cmdline = "^:ls",
+          },
+          view = "popup",
+        },
+        {
+          filter = {
+            event = "msg_show",
             find = "written$",
           },
           opts = { skip = true },
