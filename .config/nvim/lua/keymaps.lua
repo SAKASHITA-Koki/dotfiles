@@ -80,6 +80,7 @@ local map = {
     K = { "<C-u>", "Move cursor up half of the window" },
 
     -- Jump
+    ["<C-S-o>"] = { "<C-i>", "Jump to newer position" },
     ["<C-n>"] = {
       function () vim.diagnostic.goto_next({ float = true }) end,
       "Jump to next diagnostic"
