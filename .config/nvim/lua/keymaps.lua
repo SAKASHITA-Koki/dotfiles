@@ -5,6 +5,8 @@ local map = {
 
   n = {
     U = { "<C-r>", "Redo" },
+    ["<C-p>"] = { "<CMD>put<CR>", "Paste on new line below" },
+    ["<C-S-p>"] = { "<CMD>put!<CR>", "Paste on new line above" },
     -- Windows
     sh = { "<C-w>h", "Move to the left window" },
     sj = { "<C-w>j", "Move to the below window" },
