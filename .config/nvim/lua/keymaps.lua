@@ -80,13 +80,11 @@ local map = {
     K = { "<C-u>", "Move cursor up half of the window" },
 
     -- Jump
-    ["<C-n>"] = { "<C-o>", "Jump to older position in jump list" },
-    ["<C-S-n>"] = { "<C-i>", "Jump to newer position in jump list" },
-    ["<C-d>"] = {
+    ["<C-n>"] = {
       function () vim.diagnostic.goto_next({ float = true }) end,
       "Jump to next diagnostic"
     },
-    ["<C-S-d>"] = {
+    ["<C-S-n>"] = {
       function () vim.diagnostic.goto_prev({ float = true }) end,
       "Jump to previous diagnostic"
     },
