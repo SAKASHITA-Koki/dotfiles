@@ -53,23 +53,6 @@ autocmd(
 )
 
 autocmd(
-  { "BufEnter" },
-  {
-    group = id,
-    desc = "Custom keymaps for reading help",
-    callback = function()
-      if(vim.bo.buftype == "help") then
-        vim.keymap.set("n", "<C-{>", "<C-t><C-o>", {
-          buffer = 0,
-          remap = false,
-        })
-      end
-    end,
-  }
-)
-
-
-autocmd(
   { "WinEnter" },
   {
     group = id,
