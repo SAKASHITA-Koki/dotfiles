@@ -406,6 +406,10 @@ local spec = {
         "~/Desktop",
         "/",
       },
+      close_filetypes_on_save = {
+        "checkhealth",
+        "help",
+      },
       args_allow_single_directory = false,
       args_allow_files_auto_save = false,
     },
