@@ -523,7 +523,11 @@ local spec = {
     build = "make install_jsregexp",
     config = function()
       -- https://github.com/L3MON4D3/LuaSnip/blob/master/DOC.md#transformations
-      require("luasnip.loaders.from_vscode").lazy_load()
+      require("luasnip.loaders.from_vscode").lazy_load({
+        paths = {
+          vim.fn.getcwd() .. "/.vscode",
+        },
+      })
     end,
   },
 
