@@ -1,3 +1,6 @@
+local options = require("options")
+
+
 local autocmd = vim.api.nvim_create_autocmd
 
 local id = vim.api.nvim_create_augroup("MyAutocmdGroup", { clear = true })
@@ -105,15 +108,13 @@ autocmd(
   { "FileType" },
   {
     group = id,
-    desc = "Stop putting comments in front of new lines",
+    desc = "Force format options",
     callback = function ()
-      vim.opt.formatoptions:remove("c")
-      vim.opt.formatoptions:remove("r")
-      vim.opt.formatoptions:remove("o")
+      if options.formatoptions then
+        vim.opt_local.formatoptions = options.formatoptions
+      end
     end
-  }
-)
-
+  })
 
 autocmd(
   "TextYankPost",
