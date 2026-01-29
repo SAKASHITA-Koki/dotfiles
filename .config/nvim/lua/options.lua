@@ -2,14 +2,15 @@ local options = {
 
 
   -- Basic
-  shell = 'zsh',
-  background = 'dark',
-  backspace = { 'indent', 'eol', 'start' },
+  shell = "zsh",
+  background = "dark",
+  backspace = { "indent", "eol", "start" },
   showcmd = false,
-  virtualedit = 'block',
-  wildmode = 'list:full',
+  virtualedit = "block",
+  wildmode = "list:full",
   spell = false,
-  clipboard = 'unnamedplus',
+  formatoptions = "l",
+  clipboard = "unnamedplus",
   timeoutlen = 500,
 
 
@@ -18,7 +19,7 @@ local options = {
   number = true,
   cursorline = true,
   laststatus = 2,
-  statusline = '%m%f%=%l:%c [%p%%]',
+  statusline = "%m%f%=%l:%c [%p%%]",
   fillchars = {
     -- stl        ' '         statusline of the current window
     -- stlnc      ' '         statusline of the non-current windows
@@ -46,13 +47,13 @@ local options = {
     -- vertleft  = ' ',
     -- vertright = ' ',
     -- verthoriz = '─',
-    horiz     = ' ',
-    horizup   = ' ',
-    horizdown = ' ',
-    vert      = ' ',
-    vertleft  = ' ',
-    vertright = ' ',
-    verthoriz = ' ',
+    horiz     = " ",
+    horizup   = " ",
+    horizdown = " ",
+    vert      = " ",
+    vertleft  = " ",
+    vertright = " ",
+    verthoriz = " ",
   },
   signcolumn = "yes",
 
@@ -75,7 +76,7 @@ local options = {
 
   -- Make tabs and spaces visible
   list = true,
-  listchars = { tab = '>-', trail = '.' },
+  listchars = { tab = ">-", trail = "." },
 
 
   -- Searching
