@@ -16,9 +16,7 @@ autocmd(
       local height = vim.fn.winheight(winid)
       vim.wo[winid].scrolloff = math.floor((height - 2) / 3)
     end,
-  }
-)
-
+  })
 
 autocmd(
   { "TermOpen" },
@@ -30,8 +28,7 @@ autocmd(
       vim.wo[winid].number = false
       vim.cmd("startinsert")
     end,
-  }
-)
+  })
 
 autocmd(
   { "TermClose" },
@@ -49,8 +46,7 @@ autocmd(
         )
       end
     end,
-  }
-)
+  })
 
 autocmd(
   { "WinEnter" },
@@ -62,9 +58,7 @@ autocmd(
         vim.cmd("startinsert")
       end
     end
-  }
-)
-
+  })
 
 autocmd(
   { "FileType" },
@@ -83,9 +77,7 @@ autocmd(
         end
       end
     end,
-  }
-)
-
+  })
 
 autocmd(
   { "FileType" },
@@ -107,7 +99,6 @@ autocmd(
     end,
   })
 
-
 autocmd(
   "FileType",
   {
@@ -117,6 +108,5 @@ autocmd(
     callback = function (args)
       vim.api.nvim_set_option_value("bufhidden", "wipe", { scope = "local", buf = args.buf })
     end,
-  }
-)
+  })
 
