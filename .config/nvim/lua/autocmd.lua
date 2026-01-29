@@ -61,7 +61,7 @@ autocmd(
   })
 
 autocmd(
-  { "FileType" },
+  { "BufAdd", "BufEnter" },
   {
     group = id,
     desc = "Delete auto-generated nameless buffer",
