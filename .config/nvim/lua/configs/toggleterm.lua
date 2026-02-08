@@ -9,7 +9,7 @@ local lazygit_command_delay = 500
 M.terminal = Terminal:new({
   direction = "float",
   float_opts = {
-    border = "rounded",
+    -- border = "rounded",
   },
   on_open = function (_)
     vim.cmd("startinsert!")
@@ -22,7 +22,7 @@ M.lazygit = Terminal:new({
   dir = "git_dir",
   direction = "float",
   float_opts = {
-    border = "rounded",
+    -- border = "rounded",
   },
 })
 
@@ -32,7 +32,7 @@ M.lazygit_all_commit = Terminal:new({
   dir = "git_dir",
   direction = "float",
   float_opts = {
-    border = "rounded",
+    -- border = "rounded",
   },
   on_open = function (_)
     local timer = vim.uv.new_timer()
@@ -52,7 +52,7 @@ M.lazygit_auto_commit = Terminal:new({
   dir = "git_dir",
   direction = "float",
   float_opts = {
-    border = "rounded",
+    -- border = "rounded",
   },
   on_open = function (_)
     local timer = vim.uv.new_timer()

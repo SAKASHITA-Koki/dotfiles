@@ -51,7 +51,6 @@ local spec = {
         linematch = 60,
       },
       preview_config = {
-        border = "rounded",
         relative = "cursor",
         anchor = "SW",
         row = 0,
@@ -608,6 +607,8 @@ local spec = {
               end,
             },
           },
+          -- winborder="single" emulation
+          borderchars = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
         },
       }
     end,
@@ -622,7 +623,7 @@ local spec = {
     "nvim-neo-tree/neo-tree.nvim",
     branch = "v3.x",
     opts = {
-      popup_border_style = "rounded",
+      popup_border_style = "",
       enable_git_status = true,
       enable_diagnostics = true,
       default_component_configs = {
@@ -776,6 +777,10 @@ local spec = {
       render = "minimal",
       stages = "static",
       timeout = 1500,
+      on_open = function (win)
+        -- https://github.com/rcarriga/nvim-notify/issues/60
+        vim.api.nvim_win_set_config(win, { border = vim.o.winborder })
+      end
     },
     config = function (_, opts)
       local highlight = {
