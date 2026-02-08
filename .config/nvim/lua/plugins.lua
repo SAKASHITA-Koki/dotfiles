@@ -88,6 +88,8 @@ local spec = {
             Normal = "LineNr",
           },
         },
+        -- "notify" default zindex is 50
+        zindex = 49,
       },
       hide = {
         cursorline = true,
