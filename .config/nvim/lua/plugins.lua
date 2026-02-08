@@ -367,22 +367,6 @@ local spec = {
     end,
   },
 
-  -- {
-  --   "smoka7/hop.nvim",
-  --   lazy = true,
-  --   event = "VeryLazy",
-  --   opts = {
-  --     keys = "etovxqpdygfblzhckisuran"
-  --   },
-  --   config = function (_, opts)
-  --     require("hop").setup(opts)
-  --     vim.api.nvim_set_hl(0, "HopUnmatched", { link = "NonText" })
-  --     vim.api.nvim_set_hl(0, "HopNextKey", { link = "DiagnosticInfo" })
-  --     vim.api.nvim_set_hl(0, "HopNextKey1", { link = "DiagnosticWarn" })
-  --     vim.api.nvim_set_hl(0, "HopNextKey2", { link = "DiagnosticInfo" })
-  --   end
-  -- },
-
   {
     "folke/flash.nvim",
     lazy = true,
@@ -434,14 +418,6 @@ local spec = {
     end,
   },
 
-  -- {
-  --   "nvim-treesitter/nvim-treesitter-context",
-  --   opts = {},
-  --   dependencies = {
-  --     "nvim-treesitter/nvim-treesitter",
-  --   },
-  -- },
-
   {
     "williamboman/mason.nvim",
     config = function()
@@ -450,16 +426,8 @@ local spec = {
     dependencies = {
       { "neovim/nvim-lspconfig" },
       { "williamboman/mason-lspconfig.nvim" },
-      -- { "ray-x/lsp_signature.nvim" },
       "nvimdev/lspsaga.nvim",
       "j-hui/fidget.nvim",
-      -- {
-      --   "~whynothugo/lsp_lines.nvim",
-      --   name = "lsp_lines",
-      --   url = "https://git.sr.ht/~whynothugo/lsp_lines.nvim",
-      --   lazy = true,
-      --   opts = {},
-      -- },
     },
   },
 
@@ -494,20 +462,6 @@ local spec = {
       },
     },
   },
-
-  -- {
-  --   "ray-x/lsp_signature.nvim",
-  --   event = "InsertEnter",
-  --   opts = {
-  --     bind = true,
-  --     hint_enable = false,
-  --     handler_opts = {
-  --       -- double, rounded, single, shadow, none, or a table of borders
-  --       border = 'rounded',
-  --     },
-  --     -- floating_window_off_y = -8,
-  --   }
-  -- },
 
   {
     "j-hui/fidget.nvim",
@@ -652,7 +606,6 @@ local spec = {
 
       function telescope_custom_actions._multiopen(prompt_bufnr, open_cmd)
         local picker = action_state.get_current_picker(prompt_bufnr)
-        local selected_entry = action_state.get_selected_entry()
         local num_selections = #picker:get_multi_selection()
         if not num_selections or num_selections <= 1 then
             actions.add_selection(prompt_bufnr)
