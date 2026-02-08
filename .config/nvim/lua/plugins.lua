@@ -535,7 +535,7 @@ local spec = {
   {
     "hrsh7th/nvim-cmp",
     lazy = true,
-    event = "BufEnter",
+    event = "VeryLazy",
     dependencies = {
       "hrsh7th/cmp-nvim-lsp",
       "hrsh7th/cmp-buffer",
@@ -544,9 +544,101 @@ local spec = {
       "hrsh7th/cmp-calc",
       "L3MON4D3/LuaSnip",
       "saadparwaiz1/cmp_luasnip",
+      "onsails/lspkind.nvim",
     },
-    config = function()
-      require("configs/cmp")
+    opts = function ()
+      local should_complete = function()
+        local position = vim.fn.getcharpos('.')
+        local row = position[2]
+        local col = position[3]
+        if col == 0 or col == 1 then
+          return false
+        else
+          local line = vim.api.nvim_buf_get_lines(0, row - 1, row, true)[1]
+          local cursor_char = line:sub(col-1, col-1)
+          local is_white_space = cursor_char:match('%s') ~= nil
+          return not is_white_space
+        end
+      end
+
+      local cmp = require("cmp")
+      local luasnip = require('luasnip')
+      local lspkind = require('lspkind')
+
+      vim.api.nvim_set_hl(0, "CmpItemAbbrMatch", { link = "Special" })
+
+      return {
+        performance = {
+          max_view_entries = 10,
+        },
+
+        snippet = {
+          expand = function(args)
+            luasnip.lsp_expand(args.body)
+          end,
+        },
+
+        window = {
+          completion = cmp.config.window.bordered({
+            scrollbar = false,
+            side_padding = 1,
+          }),
+          documentation = cmp.config.window.bordered({
+            scrollbar = false,
+            side_padding = 1,
+          }),
+        },
+
+        formatting = {
+          fields = { "abbr", "icon" },
+          format = lspkind.cmp_format({
+            maxwidth = {
+              abbr = 30,
+            },
+            ellipsis_char = '...',
+            show_labelDetails = false,
+            before = function (_, vim_item)
+              vim_item.icon = " " .. vim_item.icon
+              return vim_item
+            end
+          })
+        },
+
+        mapping = {
+          ["<ESC>"] = cmp.mapping.abort(),
+          -- Accept currently selected item.
+          -- Set `select` to `false` to only confirm explicitly selected items.
+          ["<CR>"] = cmp.mapping.confirm({ select = false }),
+          ["<Tab>"] = cmp.mapping(function(fallback)
+              if should_complete() then
+                if cmp.visible() then
+                  cmp.select_next_item()
+                elseif luasnip.expand_or_jumpable() then
+                  luasnip.expand_or_jump()
+                else
+                  cmp.complete()
+                end
+              else
+                fallback()
+              end
+            end, { 'i', 's' }),
+          ["<S-Tab>"] = cmp.mapping(function(fallback)
+              if cmp.visible() then
+                cmp.select_prev_item()
+              elseif luasnip.expand_or_jumpable(-1) then
+                luasnip.expand_or_jump(-1)
+              else
+                fallback()
+              end
+            end, { 'i', 's' }),
+        },
+
+        sources = cmp.config.sources({
+          { name = "nvim_lsp", max_item_count = 5, },
+          { name = "luasnip", max_item_count = 5, },
+          { name = "buffer", max_item_count = 5, },
+        }),
+      }
     end,
   },
 
