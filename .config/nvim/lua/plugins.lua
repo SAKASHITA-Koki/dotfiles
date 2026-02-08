@@ -707,23 +707,29 @@ local spec = {
     },
     config = function (_, opts)
       require("neo-tree").setup(opts)
-      local highlight = {
-        NeoTreeFileName      = "Comment",
-        NeoTreeDirectoryName = "Comment",
-        NeoTreeDirectoryIcon = "NeoTreeDirectoryName",
-        NeoTreeGitAdded      = "GitGutterAdd",
-        NeoTreeGitModified   = "GitGutterChange",
-        NeoTreeGitConflict   = "DiagnosticERRORReverse",
-        NeoTreeGitRenamed    = "NeoTreeGitModified",
-        NeoTreeGitStaged     = "NeoTreeGitModified",
-        NeoTreeGitUnstaged   = "NeoTreeGitModified",
-        NeoTreeGitUntracked  = "NeoTreeGitAdded",
-        NeoTreeDotfile       = "Comment",
-        NeoTreeMessage       = "NonText",
+      local custom = {
+        { "NeoTreeFileName",      "Comment" },
+        { "NeoTreeDirectoryName", "Comment" },
+        { "NeoTreeDirectoryIcon", "NeoTreeDirectoryName" },
+        { "NeoTreeGitAdded",      "GitGutterAdd" },
+        { "NeoTreeGitModified",   "GitGutterChange" },
+        { "NeoTreeGitConflict",   "DiagnosticERRORReverse" },
+        { "NeoTreeGitRenamed",    "NeoTreeGitModified" },
+        { "NeoTreeGitStaged",     "NeoTreeGitModified" },
+        { "NeoTreeGitUnstaged",   "NeoTreeGitModified" },
+        { "NeoTreeGitUntracked",  "NeoTreeGitAdded" },
+        { "NeoTreeDotfile",       "Comment" },
+        { "NeoTreeMessage",       "NonText" },
       }
-      for child, parent in pairs(highlight) do
+      for _, hl in ipairs(custom) do
+        local child, parent = hl[1], hl[2]
         local parent_hl = vim.api.nvim_get_hl(0, { name = parent, link = false })
-        vim.api.nvim_set_hl(0, child, { fg = parent_hl.fg, bold = parent_hl.bold, bg = "NONE" })
+        local highlight = {
+          fg = parent_hl.fg or "NONE",
+          bold = parent_hl.bold or false,
+          bg = "NONE",
+        }
+        vim.api.nvim_set_hl(0, child, highlight)
       end
     end,
     dependencies = {
