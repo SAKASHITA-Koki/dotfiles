@@ -265,16 +265,6 @@ local spec = {
   },
 
   {
-    "j-morano/buffer_manager.nvim",
-    lazy = true,
-    event = "VeryLazy",
-    opts = {},
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-    },
-  },
-
-  {
     "Wansmer/treesj",
     lazy = true,
     event = "VeryLazy",
@@ -648,6 +638,7 @@ local spec = {
               ["<c-v>"] = actions.select_vertical,
               ["<c-s>"] = actions.select_horizontal,
               ["<cr>"] = telescope_custom_actions.multi_selection_open,
+              ["<C-d>"] = actions.delete_buffer,
               ["<C-n>"] = function (prompt_bufnr)
                 require("telescope.actions").close(prompt_bufnr)
                 require("neo-tree.command").execute({ action = "focus", reveal = true })

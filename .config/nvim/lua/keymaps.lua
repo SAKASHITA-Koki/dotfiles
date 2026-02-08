@@ -210,9 +210,9 @@ local map = {
       { dependencies = { "nvim-telescope/telescope.nvim" } },
     },
     ["<LEADER>b"] = {
-      function () require("buffer_manager.ui").toggle_quick_menu() end,
+      function () require("telescope.builtin").buffers() end,
       "Find buffer",
-      { dependencies = { "j-morano/buffer_manager.nvim" } },
+      { dependencies = { "nvim-telescope/telescope.nvim" } },
     },
     ["<LEADER>h"] = {
       function () require("telescope.builtin").help_tags() end,
