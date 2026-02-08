@@ -923,7 +923,10 @@ local spec = {
         pattern = { "gdscript" },
         callback = function()
           vim.api.nvim_set_hl(0, "Whitespace", { link = "NonText" })
-          require("lspconfig").gdscript.setup(require("cmp_nvim_lsp").default_capabilities())
+          local clients = vim.lsp.get_clients({ bufnr = 0 })
+          if #clients == 0 then
+            vim.lsp.enable("gdscript")
+          end
         end,
       })
     end,
