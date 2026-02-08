@@ -3,7 +3,7 @@ local M = {}
 
 M.toggleCharAtEndOfLine = function (char)
   char = char or ","
-  local row, col = table.unpack(vim.api.nvim_win_get_cursor(0))
+  local row, col = unpack(vim.api.nvim_win_get_cursor(0))
   local line = vim.api.nvim_buf_get_lines(0, row - 1, row, false)[1]
   local pattern = vim.pesc(char) .. "$"
 
