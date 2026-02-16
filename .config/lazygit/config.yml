@@ -5,3 +5,21 @@ git:
     pager: delta --paging=never
   overrideGpg: true
 
+gui:
+  border: single
+  sidePanelWidth: 0.35
+  mainPanelSplitMode: horizontal
+  theme:
+    activeBorderColor:
+      - white
+      - bold
+    inactiveBorderColor:
+      - '#6b7089'
+    selectedLineBgColor:
+      - '#1e2132'
+    optionsTextColor:
+      - '#6b7089'
+  authorColors:
+    '*': '#6b7089'
+  commitHashLength: 6
+  commitAuthorShortLength: 0
