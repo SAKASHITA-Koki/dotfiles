@@ -24,7 +24,7 @@ local custom = {
   CurSearch     = { bg   = cs["highlight"], bold = true, underline = true },
   IncSearch     = { link = "CurSearch" },
   YankHighlight = { link = "Search" },
-  WinSeparator  = { fg   = cs["black"], bg = cs["balck"] },
+  WinSeparator  = { link = "VertSplit" },
 
 
   NormalFloat = { link = "Normal" },
