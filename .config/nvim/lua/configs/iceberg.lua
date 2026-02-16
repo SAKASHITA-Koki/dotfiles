@@ -25,6 +25,7 @@ local custom = {
   IncSearch     = { link = "CurSearch" },
   YankHighlight = { link = "Search" },
   WinSeparator  = { link = "VertSplit" },
+  TablineFill   = { reverse = false },
 
 
   NormalFloat = { link = "Normal" },
