@@ -54,6 +54,7 @@ local options = {
     vertleft  = " ",
     vertright = " ",
     verthoriz = " ",
+    eob = " ",
   },
   winborder = "single",
   signcolumn = "yes",
