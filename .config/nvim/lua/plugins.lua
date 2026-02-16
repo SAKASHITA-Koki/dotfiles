@@ -789,6 +789,13 @@ local spec = {
           },
           opts = { skip = true },
         },
+        {
+          filter = {
+            event = "msg_show",
+            cmdline = "^:lua print(.*)",
+          },
+          view = "popup",
+        },
       },
       cmdline = {
         enabled = true,
