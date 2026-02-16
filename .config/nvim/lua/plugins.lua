@@ -754,6 +754,11 @@ local spec = {
             buflisted = false,
           },
         },
+        cmdline_popup = {
+          border = {
+            style = "single",
+          },
+        },
       },
       routes = {
         {
