@@ -104,7 +104,11 @@ local spec = {
     enabled = not is_vscode,
     lazy = true,
     event = "VeryLazy",
-    opts = {},
+    opts = {
+      highlights = {
+        FloatBorder = { link = "FloatBorder" },
+      },
+    },
   },
 
   -- color code highlight in its color
