@@ -701,6 +701,9 @@ local spec = {
             "^addons/",
             ".gd.uid$",
           },
+          prompt_prefix = " ",
+          selection_caret = "⏵ ",
+          multi_icon = "⏵ ",
           mappings = {
             n = {
               ["<c-j>"] = actions.move_selection_next,
