@@ -880,6 +880,9 @@ local spec = {
         enabled = true,
         view = "cmdline_popup",
         opts = { position = "50%" },
+        format = {
+          cmdline = { pattern = "^:", icon = "⏵", lang = "vim" },
+        },
       },
       presets = {
         bottom_search = false,
