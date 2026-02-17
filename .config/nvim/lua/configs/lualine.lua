@@ -70,22 +70,5 @@ require("lualine").setup({
     lualine_y = { },
     lualine_z = { }
   },
-  tabline = {
-    lualine_a = { },
-    lualine_b = {
-      {
-        "buffers",
-        mode = 0,
-        symbols = {
-          modified = " ",
-          alternate_file = "",
-        },
-      }
-    },
-    lualine_c = { },
-    lualine_x = { },
-    lualine_y = { "tabs" },
-    lualine_z = { }
-  }
 })
 

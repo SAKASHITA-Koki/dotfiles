@@ -26,6 +26,81 @@ local spec = {
   },
 
   {
+    "akinsho/bufferline.nvim",
+    version = "*",
+    opts = {
+      options = {
+        mode = { "buffers", "tabs" },
+        tab_size = 14,
+        diagnostics = "nvim_lsp",
+        show_buffer_icons = true,
+        color_icons = true,
+        -- get_element_icon = function(element)
+        --   local icon, hl = require('nvim-web-devicons').get_icon_by_filetype(element.filetype, { default = false })
+        --   local bufnr = vim.fn.bufnr(element.path)
+        --   if bufnr == vim.api.nvim_get_current_buf() then
+        --     return icon, hl
+        --   else
+        --     return icon, "BufferLineBuffer"
+        --   end
+        -- end,
+        show_buffer_close_icons = false,
+        show_close_icon = false,
+        move_wraps_at_ends = true,
+        modified_icon = " ",
+        indicator = { style = "none" },
+        name_formatter = function(buf)
+          local name = buf.name:gsub("%.%a+$", "")
+          if name == "" then return buf.name end
+          return " " .. name
+        end,
+        separator_style = { "", "" },
+      },
+      highlights = {
+        fill = {
+          bg = { attribute = "bg", highlight = "TablineFill" },
+        },
+        background = {
+          bg = { attribute = "bg", highlight = "TablineFill" },
+        },
+        buffer_selected = {
+          bg = { attribute = "bg", highlight = "CursorLine" },
+          italic = false,
+        },
+        indicator_visible = { link = "BufferLineBufferVisible" },
+        indicator_selected = { link = "BufferLineBufferSelected" },
+        diagnostic_selected = { italic = false },
+        hint = { link = "DiagnosticVirtualTextHint" },
+        hint_selected = { italic = false },
+        hint_diagnostic_selected = { italic = false },
+        info = { link = "DiagnosticVirtualTextInfo" },
+        info_selected = { italic = false },
+        info_diagnostic_selected = { italic = false },
+        warning = { link = "DiagnosticVirtualTextWarn" },
+        warning_selected = { italic = false },
+        warning_diagnostic_selected = { italic = false },
+        error = { link = "DiagnosticVirtualTextError" },
+        error_selected = { italic = false },
+        error_diagnostic_selected = { italic = false },
+        modified = { link = "BufferLineBackground" },
+        modified_visible = { link = "BufferLineBufferVisible" },
+        modified_selected = { link = "BufferLineBufferSelected" },
+        tab = {
+          fg = { attribute = "fg", highlight = "BufferLineBackground" },
+          bg = { attribute = "bg", highlight = "BufferLineBufferVisible" },
+          bold = false,
+        },
+        tab_selected = {
+          fg = { attribute = "fg", highlight = "BufferLineBufferSelected" },
+          bg = { attribute = "bg", highlight = "CursorLine" },
+          bold = true,
+        },
+      }
+    },
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+  },
+
+  {
     "tiagovla/scope.nvim",
     config = true,
   },
