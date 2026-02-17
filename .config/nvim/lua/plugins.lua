@@ -901,6 +901,19 @@ local spec = {
         },
       },
     },
+    config = function (_, opts)
+      require("noice").setup(opts)
+      local highlight_map = {
+        { "NoiceCmdlineIcon", { link = "FloatBorder" } },
+        { "NoiceCmdlinePopupBorder", { link = "FloatBorder" } },
+        { "NoiceCmdlineIconSearch", { link = "FloatBorder" } },
+        { "NoiceCmdlinePopupBorderSearch", { link = "FloatBorder" } },
+      }
+      for _, highlight in ipairs(highlight_map) do
+        local name, config = highlight[1], highlight[2]
+        vim.api.nvim_set_hl(0, name, config)
+      end
+    end,
     dependencies = {
       "MunifTanjim/nui.nvim",
       "rcarriga/nvim-notify",
