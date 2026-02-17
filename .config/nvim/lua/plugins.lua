@@ -729,6 +729,10 @@ local spec = {
         },
       }
     end,
+    config = function (_, opts)
+      require("telescope").setup(opts)
+      vim.api.nvim_set_hl(0, "TelescopeBorder", { link = "FloatBorder" })
+    end,
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-treesitter/nvim-treesitter",
