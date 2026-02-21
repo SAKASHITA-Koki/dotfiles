@@ -1,0 +1,7 @@
+% nix
+
+# Update flake
+nix flake update
+
+# Switch profile
+nix run nixpkgs#home-manager -- switch --flake .#myHomeConfig
