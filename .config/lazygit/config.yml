@@ -1,10 +1,8 @@
-
 git:
-  paging:
-    colorArg: always
-    pager: delta --paging=never
+  pagers:
+    - colorArg: always
+      pager: delta --paging=never
   overrideGpg: true
-
 gui:
   border: single
   sidePanelWidth: 0.35
