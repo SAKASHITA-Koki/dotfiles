@@ -468,6 +468,7 @@ local spec = {
       },
       args_allow_single_directory = false,
       args_allow_files_auto_save = false,
+      purge_after_minutes = 144000,
     },
   },
 
