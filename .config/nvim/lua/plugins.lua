@@ -916,6 +916,7 @@ local spec = {
         { "NoiceCmdlinePopupBorder", { link = "FloatBorder" } },
         { "NoiceCmdlineIconSearch", { link = "FloatBorder" } },
         { "NoiceCmdlinePopupBorderSearch", { link = "FloatBorder" } },
+        { "NoiceVirtualText", { link = "Comment" } },
       }
       for _, highlight in ipairs(highlight_map) do
         local name, config = highlight[1], highlight[2]
