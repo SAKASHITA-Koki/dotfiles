@@ -5,3 +5,6 @@ nix flake update
 
 # Switch profile
 nix run nixpkgs#home-manager -- switch --flake .#myHomeConfig
+
+# Run garbage collection
+nix store gc
