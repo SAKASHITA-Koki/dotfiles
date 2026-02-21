@@ -24,9 +24,37 @@ source "${ZINIT_HOME}/zinit.zsh"
 
 # Powerlevel10k (prompt theme)
 # zinit ice depth=1; zinit light romkatv/powerlevel10k
-export PROMPT='
-%F{blue}%~%f
-%F{magenta}⏵%f '
+
+PROMPT_COLOR_SUCCESS='magenta'
+PROMPT_COLOR_FAIL='red'
+PROMPT_COLOR_PATH='blue'
+
+FIRST_PROMPT=1
+
+precmd() {
+  local exit_status=$?
+  local symbol_color=$PROMPT_COLOR_SUCCESS
+  if [ $exit_status -ne 0 ]; then
+    symbol_color=$PROMPT_COLOR_FAIL
+  fi
+  SHORT_PROMPT="%F{$symbol_color}⏵%f "
+  FULL_PROMPT="%F{$PROMPT_COLOR_PATH}%~%f
+${SHORT_PROMPT}"
+  if [ -n "$FIRST_PROMPT" ]; then
+    unset FIRST_PROMPT
+    PROMPT="$FULL_PROMPT"
+  else
+    PROMPT=$'\n'"$FULL_PROMPT"
+  fi
+  zle && zle reset-prompt
+}
+
+function zle-line-finish() {
+  PROMPT="$SHORT_PROMPT"
+  zle reset-prompt
+}
+zle -N zle-line-finish
+
 
 # Add in zsh plugins
 zinit light zsh-users/zsh-syntax-highlighting
