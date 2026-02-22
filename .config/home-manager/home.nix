@@ -4,9 +4,8 @@
   config,
   pkgs,
   ...
-}: let
-  username = "imac2017";
-in {
+}:
+{
   nixpkgs = {
     config = {
       allowUnfree = true;
@@ -14,9 +13,7 @@ in {
   };
 
   home = {
-    username = username;
-    homeDirectory = "/Users/${username}";
-    stateVersion = "24.11";
+    stateVersion = "25.05";
 
     packages = with pkgs; [
       alacritty

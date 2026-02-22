@@ -1,51 +1,44 @@
 {
-  description = "My package definition for x86_64-darwin (intel mac)";
+  description = "System configurations";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixpkgs-unstable";
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-25.05-darwin";
+    home-manager.url = "github:nix-community/home-manager";
   };
 
   outputs = {
     self,
     nixpkgs,
+    nixpkgs-darwin,
     home-manager,
     ...
   } @inputs:
     let
-      system = "x86_64-darwin";
-      pkgs = nixpkgs.legacyPackages.${system};
+      createConfig = system: pkgs: username: modules:
+        let
+          homeDirectory = if nixpkgs.lib.hasSuffix "darwin" system
+                          then "/Users/${username}"
+                          else "/home/${username}";
+          systemPkgs = pkgs.legacyPackages.${system};
+        in
+        home-manager.lib.homeManagerConfiguration {
+          pkgs = systemPkgs;
+          extraSpecialArgs = { inherit inputs; };
+          modules = modules ++ [
+            {
+              home.username = username;
+              home.homeDirectory = homeDirectory;
+            }
+          ];
+        };
     in
     {
 
-      # nix run .#update
-      apps.${system}.update = {
-        type = "app";
-        program = toString (pkgs.writeShellScript "update-script" ''
-          set -e
-          echo "Updating flake..."
-          nix flake update
-          echo "Updating home-manager..."
-          nix run nixpkgs#home-manager -- switch --flake .#myHomeConfig
-          echo "Update complete!"
-        '');
-      };
-
       homeConfigurations = {
-        myHomeConfig = home-manager.lib.homeManagerConfiguration {
-          pkgs = import nixpkgs {
-            system = system;
-          };
-          extraSpecialArgs = {
-            inherit inputs;
-          };
-          modules = [
-            ./.config/home-manager/home.nix
-          ];
-        };
+        imac2017 = createConfig "x86_64-darwin" nixpkgs-darwin "imac2017" [
+          ./.config/home-manager/home.nix
+        ];
       };
 
     };
