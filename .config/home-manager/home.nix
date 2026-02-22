@@ -24,7 +24,6 @@ in {
       coreutils
       curl
       delta
-      # elm # use mise?
       eza
       fd
       ffmpeg
@@ -32,16 +31,11 @@ in {
       git
       git-lfs
       gnupg
-      # google-chrome
       imagemagick
       jq
       lazygit
-      # leiningen # use mise?
-      mise
       navi
       neovim
-      # notion
-      # obsidian
       ripgrep
       tree
       yazi
