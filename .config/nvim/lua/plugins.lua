@@ -31,7 +31,8 @@ local spec = {
     opts = {
       options = {
         mode = { "buffers", "tabs" },
-        tab_size = 14,
+        tab_size = 16,
+        enforce_regular_tabs = true,
         diagnostics = "nvim_lsp",
         show_buffer_icons = true,
         color_icons = true,
@@ -52,7 +53,7 @@ local spec = {
         name_formatter = function(buf)
           local name = buf.name:gsub("%.%a+$", "")
           if name == "" then return buf.name end
-          return " " .. name
+          return name
         end,
         separator_style = { "", "" },
       },
