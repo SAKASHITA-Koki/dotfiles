@@ -10,8 +10,8 @@ foreground = "#c6c8d1"
 
 # Cursor colors
 [colors.cursor]
-text = "#161821"
-cursor = "#c6c8d1"
+text = "CellForeground"
+cursor = "#444b71"
 
 # Selection colors
 [colors.selection]
