@@ -7,6 +7,9 @@ gui:
   border: single
   sidePanelWidth: 0.35
   mainPanelSplitMode: horizontal
+  expandFocusedSidePanel: true
+  expandedSidePanelWeight: 4
+  useHunkModeInStagingView: false
   theme:
     activeBorderColor:
       - white
@@ -21,3 +24,15 @@ gui:
     '*': '#6b7089'
   commitHashLength: 6
   commitAuthorShortLength: 0
+  spinner:
+    frames:
+      - "⠋"
+      - "⠙"
+      - "⠹"
+      - "⠸"
+      - "⠼"
+      - "⠴"
+      - "⠦"
+      - "⠧"
+      - "⠇"
+      - "⠏"
