@@ -42,21 +42,11 @@ abbrevs:
   - abbr: frg
     snippet: live-grep
 
-  - abbr: la
+  - abbr: lsa
     snippet: ls -a
 
-  - abbr: a
-    snippet: -a
-    global: true
-    context: '^ls\s'
-
-  - abbr: ll
+  - abbr: lsl
     snippet: ls -l
-
-  - abbr: l
-    snippet: -l
-    global: true
-    context: '^ls\s'
 
   - abbr: r
     snippet: -r
