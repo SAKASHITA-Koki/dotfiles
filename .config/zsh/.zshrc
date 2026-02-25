@@ -40,6 +40,14 @@ ${SHORT_PROMPT}"
   zle && zle reset-prompt
 }
 
+preexec() {
+  case "$1" in
+    clear|reset)
+      FIRST_PROMPT=1
+      ;;
+  esac
+}
+
 function zle-line-finish() {
   PROMPT="$SHORT_PROMPT"
   zle reset-prompt
