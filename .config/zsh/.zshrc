@@ -105,8 +105,21 @@ setopt hist_save_no_dups
 setopt hist_ignore_dups
 setopt hist_find_no_dups
 zshaddhistory() {
-    local line="${1%%$'\n'}"
-    [[ ! "$line" =~ "^(cd|ls|mv|rm|open|exit|clear|nvim)($| )" ]]
+  if [[ $1 == *$'\n'* ]]; then
+    return 1
+  fi
+  local line=${1%%$'\n'}
+  local cmd=${line%% *}
+  if [[ $cmd == sudo ]]; then
+    line=${line#sudo }
+    cmd=${line%% *}
+  fi
+  case "$cmd" in
+    cd|ls|mv|rm|open|exit|clear|nvim)
+      return 1
+      ;;
+  esac
+  return 0
 }
 
 
