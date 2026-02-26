@@ -31,11 +31,14 @@ local spec = {
     opts = {
       options = {
         mode = { "buffers", "tabs" },
-        tab_size = 16,
-        enforce_regular_tabs = true,
+        tab_size = 0,
+        max_name_length = 12,
+        max_prefix_length = 8,
+        truncate_names = false,
+        enforce_regular_tabs = false,
         diagnostics = "nvim_lsp",
         show_buffer_icons = true,
-        color_icons = true,
+        color_icons = false,
         -- get_element_icon = function(element)
         --   local icon, hl = require('nvim-web-devicons').get_icon_by_filetype(element.filetype, { default = false })
         --   local bufnr = vim.fn.bufnr(element.path)
@@ -48,14 +51,21 @@ local spec = {
         show_buffer_close_icons = false,
         show_close_icon = false,
         move_wraps_at_ends = true,
-        modified_icon = " ",
+        modified_icon = "",
         indicator = { style = "none" },
         name_formatter = function(buf)
           local name = buf.name:gsub("%.%a+$", "")
-          if name == "" then return buf.name end
+          if name == "" then
+            name = buf.name
+          end
+          if vim.api.nvim_buf_get_option(buf.bufnr, 'modified') then
+            return name .. " "
+          end
           return name
         end,
         separator_style = { "", "" },
+        left_trunc_marker = "◀",
+        right_trunc_marker = "▶",
       },
       highlights = {
         fill = {
@@ -86,6 +96,15 @@ local spec = {
         modified = { link = "BufferLineBackground" },
         modified_visible = { link = "BufferLineBufferVisible" },
         modified_selected = { link = "BufferLineBufferSelected" },
+        duplicate = { italic = false },
+        duplicate_visible = {
+          bg = { attribute = "bg", highlight = "BufferLineBufferVisible" },
+          italic = false,
+        },
+        duplicate_selected = {
+          bg = { attribute = "bg", highlight = "CursorLine" },
+          italic = false,
+        },
         tab = {
           fg = { attribute = "fg", highlight = "BufferLineBackground" },
           bg = { attribute = "bg", highlight = "BufferLineBufferVisible" },
