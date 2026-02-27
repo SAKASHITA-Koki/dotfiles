@@ -52,8 +52,7 @@ require("lualine").setup({
         function()
           if vim.bo.filetype == "gdscript" then
             local clients = vim.lsp.get_clients({ bufnr = 0 })
-            -- return #clients > 0 and "" or ""
-            return #clients > 0 and "" or ""
+            return #clients > 0 and "" or "󰜺 LSP"
           end
           return ""
         end,
