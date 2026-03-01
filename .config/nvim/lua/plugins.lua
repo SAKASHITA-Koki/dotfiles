@@ -28,6 +28,8 @@ local spec = {
   {
     "akinsho/bufferline.nvim",
     version = "*",
+    lazy = true,
+    event = "VeryLazy",
     opts = {
       options = {
         mode = { "buffers", "tabs" },
