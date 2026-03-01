@@ -1,20 +1,7 @@
 
 # ------------------------------
-# Load plugins
+# Prompt
 # ------------------------------
-
-# Set directory to store zinit and plugins
-ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
-
-# Download Zinit, if it's not there yet
-if [ ! -d "$ZINIT_HOME" ]; then
-  mkdir -p "$(dirname $ZINIT_HOME)"
-  git clone git@github.com:zdharma-continuum/zinit.git "$ZINIT_HOME"
-fi
-
-# Source/load zinit
-source "${ZINIT_HOME}/zinit.zsh"
-
 
 PROMPT_COLOR_SUCCESS='magenta'
 PROMPT_COLOR_FAIL='red'
@@ -53,24 +40,6 @@ function zle-line-finish() {
   zle reset-prompt
 }
 zle -N zle-line-finish
-
-
-# Add in zsh plugins
-zinit light zsh-users/zsh-syntax-highlighting
-zinit light zsh-users/zsh-completions
-zinit light zsh-users/zsh-autosuggestions
-# fzf-tab is quite useful. but it's too laggy for my pc. so currently disable it.
-# zinit light Aloxaf/fzf-tab
-zinit light hlissner/zsh-autopair
-
-# Add in snippets
-zinit snippet OMZL::git.zsh
-zinit snippet OMZP::git
-zinit snippet OMZP::sudo
-
-# Load completions
-autoload -Uz compinit && compinit
-zinit cdreplay -q
 
 
 # ------------------------------
@@ -128,15 +97,13 @@ zshaddhistory() {
 # ------------------------------
 
 # Set LS_COLORS
-eval "$(gdircolors "${DOT}/.config/zsh/.colorrc")"
+# eval "$(gdircolors "${DOT}/config/zsh/colorrc")"
 
 # Completion styling
-zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
-zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+# zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+# zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 # for fzf-tab
 # zstyle ':completion:*' menu no
-zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
-zstyle ':completion:*' list-colors "${LS_COLORS}"
 # for fzf-tab
 # zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $grealpath'
 # zstyle ':fzf-tab:*' fzf-flags ${(Q)${(Z:nC:)FZF_DEFAULT_OPTS}}
@@ -149,24 +116,6 @@ zstyle ':completion:*' list-colors "${LS_COLORS}"
 
 # Initialize zoxide(modern replacement of `cd`)
 eval "$(zoxide init zsh)"
-
-# Integrate fzf
-# eval "$(fzf --zsh)"
-
-# Initialize zabrze(abbriviation)
-# [!] You should initialize zabrze after setting key-bindings.
-# [!] If abbreviations fail to expand and cause unexpected line breaks,
-#     there might be an issue with this configuration file.
-#     You should check the syntax and ensure config file.
-eval "$(zabrze init --bind-keys)"
-bindkey "/" __zabrze::expand-and-self-insert
-
-
-# Activate mise(environment manager)
-# eval "$(mise activate zsh)"
-# ghcup-env(haskell)
-# [ -f "${HOME}/.local/share/ghcup/env" ] && source "${HOME}/.local/share/ghcup/env"
-
 
 # ------------------------------
 # Aliases
