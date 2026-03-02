@@ -1,5 +1,25 @@
 
 # ------------------------------
+# Environments
+# ------------------------------
+
+export PROJECT="$HOME/Projects"
+export DOT="$HOME/dotfiles"
+export NOTE="$HOME/Notes"
+
+export FZF_DEFAULT_OPTS="\
+  --color=' \
+      hl:green,hl+:green,bg+:#272c42, \
+      gutter:#161821,header:#616E88,info:#242940, \
+      pointer:magenta,marker:magenta' \
+  --cycle \
+  --border=sharp \
+  --height=75% \
+  --layout=reverse \
+  --bind ctrl-a:toggle-all,ctrl-d:deselect-all,pgdn:preview-down,pgup:preview-up"
+
+
+# ------------------------------
 # Prompt
 # ------------------------------
 
@@ -100,11 +120,10 @@ zshaddhistory() {
 # eval "$(gdircolors "${DOT}/config/zsh/colorrc")"
 
 # Completion styling
-# zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
-# zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 # for fzf-tab
 # zstyle ':completion:*' menu no
-# for fzf-tab
 # zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $grealpath'
 # zstyle ':fzf-tab:*' fzf-flags ${(Q)${(Z:nC:)FZF_DEFAULT_OPTS}}
 # zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $grealpath'

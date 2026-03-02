@@ -1,0 +1,62 @@
+{
+  pkgs,
+  config,
+  ...
+}:
+{
+  nixpkgs.config.allowUnfree = true;
+  home.sessionVariables = {
+    LANG = "en_US.UTF-8";
+    TERM = "xterm-256color";
+    EDITOR = "nvim";
+    OPENER = "open";
+  };
+  programs.zsh = {
+    enable = true;
+    dotDir = ".config/zsh";
+    enableCompletion = true;
+    autosuggestion.enable = true;
+    autosuggestion.strategy = [ "history" "completion" ];
+    syntaxHighlighting.enable = true;
+    zsh-abbr.enable = true;
+    zsh-abbr.abbreviations = {
+      x = "exit";
+      cl = "clear";
+      lsa = "ls -a";
+      lsl = "ls -l";
+      n = "nvim";
+      p = "project";
+      pe = "project-edit";
+      mkprj = "make-project";
+      d = "dot";
+      de = "dot-edit";
+      q = "navi-queried";
+      ffd = "fuzzy-find";
+      frg = "live-grep";
+      g = "git";
+      gs = "git status";
+      gl = "git log";
+      st = "git-stash";
+      sta = "git-stash";
+      sw = "git-switch";
+      swi = "git-switch";
+      gp = "git pull";
+      gpp = "git push";
+      gr = "git rebase";
+      lg = "lazygit";
+      "../" = "cd ../";
+    };
+    plugins = [
+      {
+        name = "zsh-completions";
+        src = pkgs.zsh-completions;
+      }
+      {
+        name = "zsh-autopair";
+        src = pkgs.zsh-autopair;
+        file = "share/zsh/zsh-autopair/autopair.zsh";
+      }
+    ];
+    initExtra = builtins.readFile ../config/zsh/init.zsh;
+  };
+}
