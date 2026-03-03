@@ -7,9 +7,24 @@
     home-manager.url = "github:nix-community/home-manager";
   };
 
-  outputs = inputs: {
+  outputs = {
+    self,
+    nixpkgs,
+    nixpkgs-macos-ventura,
+    home-manager,
+    ...
+  } @ inputs:
+  let
+    localLib = import ./lib { inherit (nixpkgs) lib; };
+    create-profile = nixpkgs: profile-path: (import profile-path) {
+      inherit nixpkgs home-manager inputs;
+      create-profile = localLib.create-profile;
+    };
+    ventura = create-profile nixpkgs-macos-ventura;
+  in
+  {
     homeConfigurations = {
-      imac2017 = import ./profiles/imac2017-default.nix inputs;
+      imac2017 = ventura ./profiles/imac2017-default.nix;
     };
   };
 }
