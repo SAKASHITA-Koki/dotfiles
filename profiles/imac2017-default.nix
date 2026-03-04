@@ -29,17 +29,13 @@ create-profile {
         bat
         coreutils
         curl
-        delta
         eza
         fd
         ffmpeg
         fzf
-        git
-        git-lfs
         gnupg
         imagemagick
         jq
-        lazygit
         navi
         neovim
         ripgrep
@@ -49,5 +45,8 @@ create-profile {
       ];
     })
     ../modules/zsh.nix
+    ../modules/git.nix
+    ../modules/delta.nix
+    ../modules/lazygit.nix
   ];
 }
