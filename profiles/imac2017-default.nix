@@ -14,6 +14,16 @@ create-profile {
   homeDirectory = "/Users/${username}";
   modules = [
     ({ pkgs, ... }: {
+      programs.git = {
+        userName = "sakashita";
+        userEmail = "59007706+SAKASHITA-Koki@users.noreply.github.com";
+        signing = {
+          key = "BEE448CDDAE628FA";
+          format = "openpgp";
+          signer = "${pkgs.gnupg}/bin/gpg";
+        };
+        ignores = [ ".DS_Store" ];
+      };
       home.packages = with pkgs; [
         alacritty
         bat
