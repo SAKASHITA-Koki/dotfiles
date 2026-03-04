@@ -57,6 +57,6 @@
         file = "share/zsh/zsh-autopair/autopair.zsh";
       }
     ];
-    initExtra = builtins.readFile ../config/zsh/init.zsh;
+    initContent = builtins.readFile ../config/zsh/init.zsh;
   };
 }
