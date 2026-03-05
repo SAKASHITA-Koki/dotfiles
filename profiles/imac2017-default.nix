@@ -13,7 +13,7 @@ create-profile {
   inherit system username nixpkgs home-manager inputs;
   homeDirectory = "/Users/${username}";
   modules = [
-    ({ pkgs, ... }: {
+    ({ pkgs, config, ... }: {
       programs.git = {
         userName = "sakashita";
         userEmail = "59007706+SAKASHITA-Koki@users.noreply.github.com";
@@ -23,6 +23,9 @@ create-profile {
           signer = "${pkgs.gnupg}/bin/gpg";
         };
         ignores = [ ".DS_Store" ];
+      };
+      home.sessionVariables = {
+        GNUPGHOME = "${config.xdg.configHome}/gnupg";
       };
       home.packages = with pkgs; [
         alacritty
