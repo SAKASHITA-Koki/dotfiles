@@ -15,10 +15,6 @@ let
     inherit system overlays;
     config.allowUnfree = true;
   };
-  aliasesOption = lib.mkOption {
-    type = lib.types.attrsOf lib.types.str;
-    default = {};
-  };
 in
 home-manager.lib.homeManagerConfiguration {
   inherit pkgs;
@@ -32,8 +28,18 @@ home-manager.lib.homeManagerConfiguration {
       };
       config.xdg.enable = true;
       config.programs.home-manager.enable = true;
-      options.shared.aliases = aliasesOption;
-      options.shared.abbrs = aliasesOption;
+      options.shared.aliases = lib.mkOption {
+        type = lib.types.attrsOf lib.types.str;
+        default = {};
+      };
+      options.shared.abbrs = lib.mkOption {
+        type = lib.types.attrsOf lib.types.str;
+        default = {};
+      };
+      options.shared.shell-init = lib.mkOption {
+        type = lib.types.lines;
+        default = "";
+      };
     }
   ] ++ modules;
 }

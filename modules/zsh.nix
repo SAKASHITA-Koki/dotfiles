@@ -1,6 +1,7 @@
 {
   pkgs,
   config,
+  lib,
   ...
 }:
 {
@@ -57,6 +58,9 @@
         file = "share/zsh/zsh-autopair/autopair.zsh";
       }
     ];
-    initContent = builtins.readFile ../config/zsh/init.zsh;
+    initContent = lib.mkMerge [
+      (builtins.readFile ../config/zsh/init.zsh)
+      config.shared.shell-init
+    ];
   };
 }
