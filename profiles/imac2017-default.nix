@@ -35,7 +35,6 @@ create-profile {
         eza
         fd
         ffmpeg
-        fzf
         gnupg
         imagemagick
         jq
@@ -51,5 +50,6 @@ create-profile {
     ../modules/git.nix
     ../modules/delta.nix
     ../modules/lazygit.nix
+    ../modules/fzf.nix
   ];
 }
