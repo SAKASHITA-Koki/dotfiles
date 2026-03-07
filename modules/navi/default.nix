@@ -8,6 +8,7 @@
   home.packages = [ pkgs.navi ];
   imports = [
     ../fzf.nix
+    ./ssh.nix
   ];
   shared.shell-init = ''
     export NAVI_CONFIG="${config.xdg.configHome}/navi/config.yaml"
