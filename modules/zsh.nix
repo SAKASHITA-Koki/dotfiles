@@ -9,11 +9,14 @@
   home.sessionVariables = {
     LANG = "en_US.UTF-8";
     TERM = "xterm-256color";
+    SHELL = "${pkgs.zsh}";
     EDITOR = "nvim";
     OPENER = "open";
   };
+  shared.shell = pkgs.zsh;
   programs.zsh = {
     enable = true;
+    package = pkgs.zsh;
     dotDir = ".config/zsh";
     enableCompletion = true;
     autosuggestion.enable = true;

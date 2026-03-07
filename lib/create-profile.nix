@@ -28,17 +28,23 @@ home-manager.lib.homeManagerConfiguration {
       };
       config.xdg.enable = true;
       config.programs.home-manager.enable = true;
-      options.shared.aliases = lib.mkOption {
-        type = lib.types.attrsOf lib.types.str;
-        default = {};
-      };
-      options.shared.abbrs = lib.mkOption {
-        type = lib.types.attrsOf lib.types.str;
-        default = {};
-      };
-      options.shared.shell-init = lib.mkOption {
-        type = lib.types.lines;
-        default = "";
+      options.shared = {
+        aliases = lib.mkOption {
+          type = lib.types.attrsOf lib.types.str;
+          default = {};
+        };
+        abbrs = lib.mkOption {
+          type = lib.types.attrsOf lib.types.str;
+          default = {};
+        };
+        shell-init = lib.mkOption {
+          type = lib.types.lines;
+          default = "";
+        };
+        shell = lib.mkOption {
+          type = lib.types.package;
+          description = "The main shell package used in this profile (e.g., pkgs.zsh or pkgs.fish).";
+        };
       };
     }
   ] ++ modules;
