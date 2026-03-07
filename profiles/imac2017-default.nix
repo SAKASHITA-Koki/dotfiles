@@ -38,7 +38,6 @@ create-profile {
         gnupg
         imagemagick
         jq
-        navi
         neovim
         ripgrep
         tree
@@ -51,5 +50,6 @@ create-profile {
     ../modules/delta.nix
     ../modules/lazygit.nix
     ../modules/fzf.nix
+    ../modules/navi
   ];
 }
