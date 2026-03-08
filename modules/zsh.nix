@@ -13,6 +13,7 @@
     EDITOR = "nvim";
     OPENER = "open";
   };
+  home.shellAliases = config.shared.aliases;
   shared.shell = "${pkgs.zsh}/bin/zsh";
   programs.zsh = {
     enable = true;
