@@ -9,7 +9,7 @@
   home.sessionVariables = {
     LANG = "en_US.UTF-8";
     TERM = "xterm-256color";
-    SHELL = "${pkgs.zsh}";
+    SHELL = "${pkgs.zsh}/bin/zsh";
     EDITOR = "nvim";
     OPENER = "open";
   };
