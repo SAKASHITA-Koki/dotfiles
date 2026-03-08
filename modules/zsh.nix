@@ -13,7 +13,7 @@
     EDITOR = "nvim";
     OPENER = "open";
   };
-  shared.shell = pkgs.zsh;
+  shared.shell = "${pkgs.zsh}/bin/zsh";
   programs.zsh = {
     enable = true;
     package = pkgs.zsh;

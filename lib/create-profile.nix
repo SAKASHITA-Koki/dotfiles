@@ -42,8 +42,8 @@ home-manager.lib.homeManagerConfiguration {
           default = "";
         };
         shell = lib.mkOption {
-          type = lib.types.package;
-          description = "The main shell package used in this profile (e.g., pkgs.zsh or pkgs.fish).";
+          type = lib.types.str;
+          default = "";
         };
       };
     }
