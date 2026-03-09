@@ -36,7 +36,6 @@
       d = "dot";
       de = "dot-edit";
       q = "navi-queried";
-      frg = "live-grep";
       g = "git";
       gs = "git status";
       gl = "git log";

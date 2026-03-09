@@ -75,6 +75,7 @@ home-manager.lib.homeManagerConfiguration {
       ../commands/eza-ls.nix
       ../commands/fuzzy-find.nix
       ../commands/preview.nix
+      ../commands/live-grep.nix
     ])
   ];
 }
