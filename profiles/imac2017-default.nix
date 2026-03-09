@@ -51,5 +51,6 @@ create-profile {
     ../modules/lazygit.nix
     ../modules/fzf.nix
     ../modules/navi
+    ../modules/shell-apps/presets/full.nix
   ];
 }
