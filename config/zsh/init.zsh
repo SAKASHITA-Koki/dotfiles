@@ -130,7 +130,6 @@ eval "$(zoxide init zsh)"
 # ------------------------------
 
 alias cd='z'
-alias ls='eza-ls'
 
 alias now="date '+%Y%m%d%H%M%S'"
 alias today="date '+%Y%m%d'"
