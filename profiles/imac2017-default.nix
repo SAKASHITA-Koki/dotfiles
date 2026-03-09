@@ -1,32 +1,52 @@
 {
   nixpkgs,
   home-manager,
-  create-profile,
   inputs,
+  overlays ? [],
   ...
 }:
 let
   system = "x86_64-darwin";
   username = "imac2017";
-in
-create-profile {
-  inherit system username nixpkgs home-manager inputs;
   homeDirectory = "/Users/${username}";
+  pkgs = import nixpkgs {
+    inherit system overlays;
+    config.allowUnfree = true;
+  };
+  local-lib = import ../lib { inherit (pkgs) lib; };
+in
+home-manager.lib.homeManagerConfiguration {
+  inherit pkgs;
+  extraSpecialArgs = { inherit inputs local-lib; };
   modules = [
     ({ pkgs, config, ... }: {
-      programs.git = {
-        userName = "sakashita";
-        userEmail = "59007706+SAKASHITA-Koki@users.noreply.github.com";
-        signing = {
-          key = "BEE448CDDAE628FA";
-          format = "openpgp";
-          signer = "${pkgs.gnupg}/bin/gpg";
+      config = {
+        home = {
+          inherit username homeDirectory;
+          stateVersion = "25.05";
+          sessionVariables = {
+            GNUPGHOME = "${config.xdg.configHome}/gnupg";
+          };
         };
-        ignores = [ ".DS_Store" ];
+        xdg.enable = true;
+        programs = {
+          home-manager.enable = true;
+          git = {
+            enable = true;
+            userName = "sakashita";
+            userEmail = "59007706+SAKASHITA-Koki@users.noreply.github.com";
+            signing = {
+              key = "BEE448CDDAE628FA";
+              format = "openpgp";
+              signer = "${pkgs.gnupg}/bin/gpg";
+            };
+            ignores = [ ".DS_Store" ];
+          };
+        };
       };
-      home.sessionVariables = {
-        GNUPGHOME = "${config.xdg.configHome}/gnupg";
-      };
+      options = local-lib.options;
+    })
+    {
       home.packages = with pkgs; [
         alacritty
         bat
@@ -44,12 +64,17 @@ create-profile {
         yazi
         zoxide
       ];
-    })
+    }
     ../modules/zsh.nix
     ../modules/git.nix
     ../modules/delta.nix
     ../modules/lazygit.nix
     ../modules/fzf.nix
     ../modules/navi
+    (local-lib.modularize-commands [
+      ../commands/eza-ls.nix
+      ../commands/fuzzy-find.nix
+      ../commands/preview.nix
+    ])
   ];
 }

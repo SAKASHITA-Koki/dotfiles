@@ -13,11 +13,8 @@
     ...
   } @ inputs:
   let
-    create-profile = nixpkgs: home-manager: profile-path: (import profile-path) {
-      inherit nixpkgs home-manager inputs;
-      create-profile = (import ./lib { inherit (nixpkgs) lib; }).create-profile;
-    };
-    darwin-25-05 = create-profile nixpkgs-25-05-darwin home-manager-25-05;
+    profile = nixpkgs: home-manager: path: (import path) { inherit nixpkgs home-manager inputs; };
+    darwin-25-05 = profile nixpkgs-25-05-darwin home-manager-25-05;
   in
   {
     homeConfigurations = {
