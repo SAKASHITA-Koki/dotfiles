@@ -76,6 +76,7 @@ home-manager.lib.homeManagerConfiguration {
       ../commands/fuzzy-find.nix
       ../commands/preview.nix
       ../commands/live-grep.nix
+      ../commands/notify.nix
     ])
   ];
 }
