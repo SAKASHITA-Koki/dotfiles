@@ -13,7 +13,10 @@
     EDITOR = "nvim";
     OPENER = "open";
   };
-  home.shellAliases = config.shared.aliases;
+  home.shellAliases = config.shared.aliases // {
+    now = "date '+%Y%m%d%H%M%S'";
+    today = "date '+%Y%m%d'";
+  };
   shared.shell = "${pkgs.zsh}/bin/zsh";
   programs.zsh = {
     enable = true;
