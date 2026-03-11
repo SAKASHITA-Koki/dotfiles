@@ -40,7 +40,7 @@ home-manager.lib.homeManagerConfiguration {
               format = "openpgp";
               signer = "${pkgs.gnupg}/bin/gpg";
             };
-            ignores = [ ".DS_Store" ];
+            ignores = [ ".DS_Store" ".localized" ];
           };
         };
       };
