@@ -78,7 +78,7 @@ local options = {
 
   -- Make tabs and spaces visible
   list = true,
-  listchars = { tab = ">-", trail = "." },
+  listchars = { tab = "  ▸", lead = "·", trail = "·" },
 
 
   -- Searching
