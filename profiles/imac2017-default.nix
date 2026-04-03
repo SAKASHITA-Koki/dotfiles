@@ -54,7 +54,6 @@ home-manager.lib.homeManagerConfiguration {
         curl
         eza
         fd
-        ffmpeg
         gnupg
         imagemagick
         jq
@@ -73,6 +72,7 @@ home-manager.lib.homeManagerConfiguration {
     ../modules/delta.nix
     ../modules/lazygit.nix
     ../modules/fzf.nix
+    ../modules/ffmpeg.nix
     ../modules/navi
     ../modules/zoxide.nix
     (local-lib.modularize-commands [
