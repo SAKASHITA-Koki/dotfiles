@@ -19,7 +19,6 @@ local cs = {
 
 
 local custom = {
-  Whitespace    = { link = "ErrorMsg" },
   Search        = { bg   = cs["highlight"] },
   CurSearch     = { bg   = cs["highlight"], bold = true, underline = true },
   IncSearch     = { link = "CurSearch" },
