@@ -66,6 +66,10 @@ home-manager.lib.homeManagerConfiguration {
       ];
     }
     ../modules/zsh.nix
+    ../modules/zsh/project.nix
+    ../modules/zsh/project-edit.nix
+    ../modules/zsh/navi.nix
+    ../modules/zsh/nvim.nix
     ../modules/git.nix
     ../modules/delta.nix
     ../modules/lazygit.nix

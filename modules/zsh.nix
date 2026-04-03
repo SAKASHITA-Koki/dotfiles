@@ -32,14 +32,12 @@
     autosuggestion.strategy = [ "history" "completion" ];
     syntaxHighlighting.enable = true;
     zsh-abbr.enable = true;
-    zsh-abbr.abbreviations = {
+    zsh-abbr.abbreviations = config.shared.abbrs // {
       x = "exit";
       cl = "clear";
       lsa = "ls -a";
       lsl = "ls -l";
       n = "nvim";
-      p = "project";
-      pe = "project-edit";
       mkprj = "make-project";
       d = "dot";
       de = "dot-edit";
