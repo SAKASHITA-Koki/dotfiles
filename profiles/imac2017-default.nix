@@ -62,7 +62,6 @@ home-manager.lib.homeManagerConfiguration {
         ripgrep
         tree
         yazi
-        zoxide
       ];
     }
     ../modules/zsh.nix
@@ -75,12 +74,14 @@ home-manager.lib.homeManagerConfiguration {
     ../modules/lazygit.nix
     ../modules/fzf.nix
     ../modules/navi
+    ../modules/zoxide.nix
     (local-lib.modularize-commands [
       ../commands/eza-ls.nix
       ../commands/fuzzy-find.nix
       ../commands/preview.nix
       ../commands/live-grep.nix
       ../commands/notify.nix
+      ../commands/git-stash-fzf.nix
     ])
   ];
 }

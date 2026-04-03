@@ -87,20 +87,3 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 # zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $grealpath'
 # zstyle ':fzf-tab:*' fzf-flags ${(Q)${(Z:nC:)FZF_DEFAULT_OPTS}}
 # zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $grealpath'
-
-
-# ------------------------------
-# Setup environments
-# ------------------------------
-
-# Initialize zoxide(modern replacement of `cd`)
-eval "$(zoxide init zsh)"
-
-# ------------------------------
-# Aliases
-# ------------------------------
-
-alias cd='z'
-
-alias now="date '+%Y%m%d%H%M%S'"
-alias today="date '+%Y%m%d'"
