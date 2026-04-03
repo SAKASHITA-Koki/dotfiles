@@ -825,6 +825,7 @@ local spec = {
         { "NeoTreeGitAdded",      "GitGutterAdd" },
         { "NeoTreeGitModified",   "GitGutterChange" },
         { "NeoTreeGitConflict",   "DiagnosticERRORReverse" },
+        { "NeoTreeGitDeleted",    "GitGutterDelete" },
         { "NeoTreeGitRenamed",    "NeoTreeGitModified" },
         { "NeoTreeGitStaged",     "NeoTreeGitModified" },
         { "NeoTreeGitUnstaged",   "NeoTreeGitModified" },
