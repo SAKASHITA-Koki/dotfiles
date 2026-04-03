@@ -22,6 +22,11 @@
     enable = true;
     package = pkgs.zsh;
     dotDir = ".config/zsh";
+    history = {
+      size = 3000;
+      path = "${config.xdg.dataHome}/zsh/zsh_history";
+      ignorePatterns = [ "ls" "open" "exit" "clear" "nvim" ];
+    };
     enableCompletion = true;
     autosuggestion.enable = true;
     autosuggestion.strategy = [ "history" "completion" ];

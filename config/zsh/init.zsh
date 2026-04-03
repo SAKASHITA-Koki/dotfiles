@@ -71,35 +71,6 @@ bindkey -M vicmd 'L' end-of-line
 setopt auto_cd
 setopt no_beep
 
-# History
-HISTSIZE=3000
-SAVEHIST=$HISTSIZE
-HISTDUP=erase
-setopt appendhistory
-setopt sharehistory
-setopt hist_ignore_space
-setopt hist_ignore_all_dups
-setopt hist_save_no_dups
-setopt hist_ignore_dups
-setopt hist_find_no_dups
-zshaddhistory() {
-  local line="${1%%$'\n'}"
-  if [[ "$line" == *$'\n'* ]]; then
-      return 1
-  fi
-  local cmd="${line%% *}"
-  if [[ "$cmd" == "sudo" ]]; then
-    local sub_line="${line#sudo }"
-    cmd="${sub_line%% *}"
-  fi
-  case "$cmd" in
-    ls|open|exit|clear|nvim)
-      return 1
-      ;;
-  esac
-  return 0
-}
-
 
 # ------------------------------
 # Plugin configs
