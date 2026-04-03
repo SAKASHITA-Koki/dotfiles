@@ -5,16 +5,6 @@
   ...
 }:
 {
-  options.modules.navi = {
-    cheat-dir = lib.mkOption {
-      type = lib.types.str;
-      default = "navi/cheats";
-    };
-    cheats = lib.mkOption {
-      type = lib.types.attrsOf lib.types.lines;
-      default = {};
-    };
-  };
   imports = [
     ../fzf.nix
     ./ssh.nix
@@ -23,7 +13,6 @@
     home.packages = [ pkgs.navi ];
     shared.shell-init = ''
       export NAVI_CONFIG="${config.xdg.configHome}/navi/config.yaml"
-      # export NAVI_PATH="${config.xdg.configHome}/navi/cheats"
     '';
     xdg.configFile = {
       "navi/config.yaml".text = lib.generators.toYAML { } {
