@@ -1,6 +1,6 @@
 _:
 {
-  xdg.configFile."navi/cheats/ssh.cheat".text = ''
+  modules.navi.cheats.ssh = ''
     % ssh
 
     # Add a private key to ssh-agent
