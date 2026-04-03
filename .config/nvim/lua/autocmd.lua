@@ -48,6 +48,18 @@ autocmd(
     end,
   })
 
+
+autocmd(
+  { "WinEnter" },
+  {
+    group = id,
+    desc = "Highlight trailing space",
+    callback = function ()
+      vim.fn.matchadd("ErrorMsg", [[\s\+$]])
+    end
+  }
+)
+
 autocmd(
   { "WinEnter" },
   {
