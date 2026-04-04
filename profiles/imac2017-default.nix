@@ -48,7 +48,6 @@ home-manager.lib.homeManagerConfiguration {
     })
     {
       home.packages = with pkgs; [
-        bat
         coreutils
         curl
         eza
@@ -63,6 +62,7 @@ home-manager.lib.homeManagerConfiguration {
       ];
     }
     ../modules/alacritty.nix
+    ../modules/bat.nix
     ../modules/zsh.nix
     ../modules/zsh/project.nix
     ../modules/zsh/project-edit.nix
