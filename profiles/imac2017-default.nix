@@ -58,7 +58,6 @@ home-manager.lib.homeManagerConfiguration {
         neovim
         ripgrep
         tree
-        yazi
       ];
     }
     ../modules/alacritty.nix
@@ -74,6 +73,7 @@ home-manager.lib.homeManagerConfiguration {
     ../modules/fzf.nix
     ../modules/ffmpeg.nix
     ../modules/navi
+    ../modules/yazi.nix
     ../modules/zoxide.nix
     (local-lib.modularize-commands [
       ../commands/eza-ls.nix
