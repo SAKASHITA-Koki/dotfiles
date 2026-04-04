@@ -48,7 +48,6 @@ home-manager.lib.homeManagerConfiguration {
     })
     {
       home.packages = with pkgs; [
-        alacritty
         bat
         coreutils
         curl
@@ -63,6 +62,7 @@ home-manager.lib.homeManagerConfiguration {
         yazi
       ];
     }
+    ../modules/alacritty.nix
     ../modules/zsh.nix
     ../modules/zsh/project.nix
     ../modules/zsh/project-edit.nix
