@@ -8,6 +8,7 @@
   imports = [
     ../fzf.nix
     ./ssh.nix
+    ./nix.nix
   ];
   config = {
     home.packages = [ pkgs.navi ];
