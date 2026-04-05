@@ -68,6 +68,7 @@ home-manager.lib.homeManagerConfiguration {
     ../modules/zsh/nvim.nix
     ../modules/git.nix
     ../modules/delta.nix
+    ../modules/direnv.nix
     ../modules/lazygit.nix
     ../modules/nvim.nix
     ../modules/fzf.nix
