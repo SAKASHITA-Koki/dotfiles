@@ -55,7 +55,6 @@ home-manager.lib.homeManagerConfiguration {
         gnupg
         imagemagick
         jq
-        neovim
         ripgrep
         tree
       ];
@@ -70,6 +69,7 @@ home-manager.lib.homeManagerConfiguration {
     ../modules/git.nix
     ../modules/delta.nix
     ../modules/lazygit.nix
+    ../modules/nvim.nix
     ../modules/fzf.nix
     ../modules/ffmpeg.nix
     ../modules/navi
