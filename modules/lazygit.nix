@@ -12,10 +12,15 @@
   xdg.configFile."lazygit/config.yml".text = lib.generators.toYAML { } {
     git.pagers = [
       {
+        pager = "delta --dark --paging=never";
         colorArg = "always";
-        pager = "delta --paging=never";
       }
     ];
+    # Old version support
+    git.paging = {
+      pager = "delta --dark --paging=never";
+      colorArg = "always";
+    };
     git.overrideGpg = true;
     gui = {
       border = "single";
