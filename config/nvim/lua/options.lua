@@ -58,6 +58,7 @@ local options = {
   },
   winborder = "single",
   signcolumn = "yes",
+  wrap = false,
 
 
   -- Indentation
