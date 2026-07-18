@@ -80,3 +80,31 @@ create_command(
   end,
   {})
 
+
+create_command(
+  "SwitchCase",
+  function(opts)
+    local args = opts.args
+    if not args or args == "" then
+      print("Error: Argument is required")
+      return
+    end
+
+    local lower_args = string.lower(args)
+    local textcase = require("textcase")
+
+    if string.find(lower_args, "snake", 1, true) then
+      textcase.current_word("to_snake_case")
+    elseif string.find(lower_args, "kebab", 1, true) then
+      textcase.current_word("to_dash_case")
+    elseif string.find(lower_args, "constant", 1, true) then
+      textcase.current_word("to_constant_case")
+    elseif string.find(lower_args, "camel", 1, true) then
+      textcase.current_word("to_camel_case")
+    elseif string.find(lower_args, "pascal", 1, true) then
+      textcase.current_word("to_pascal_case")
+    else
+      textcase.current_word("to_" .. lower_args .. "_case")
+    end
+  end,
+  { nargs = 1 })

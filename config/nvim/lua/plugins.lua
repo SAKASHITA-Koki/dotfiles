@@ -393,6 +393,20 @@ local spec = {
   },
 
   {
+    "h3pei/case-dial.nvim",
+    lazy = true,
+    event = "VeryLazy",
+    opts = {},
+  },
+
+  {
+    "johmsalas/text-case.nvim",
+    lazy = true,
+    event = "VeryLazy",
+    opts = {},
+  },
+
+  {
     "shellRaining/hlchunk.nvim",
     event = { "BufReadPre", "BufNewFile" },
     opts = {
