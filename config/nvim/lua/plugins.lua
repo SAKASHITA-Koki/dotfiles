@@ -736,6 +736,21 @@ local spec = {
       function telescope_custom_actions.multi_selection_open(prompt_bufnr)
         telescope_custom_actions._multiopen(prompt_bufnr, "edit")
       end
+      local yank_import_action = function(prompt_bufnr)
+        local selection = action_state.get_selected_entry()
+        if not selection or not selection.path then return end
+        if vim.fn.fnamemodify(selection.path, ":e") ~= "gd" then return end
+        local target_file = selection.path .. ".uid"
+        if vim.fn.filereadable(target_file) == 1 then
+          local content = table.concat(vim.fn.readfile(target_file), "\n")
+          vim.fn.setreg('"', content)
+          vim.fn.setreg('+', content)
+          print("Yanked: " .. target_file)
+          actions.close(prompt_bufnr)
+        else
+          print("Not found: " .. target_file)
+        end
+      end
       return {
         defaults = {
           file_ignore_patterns = {
@@ -754,6 +769,7 @@ local spec = {
               ["<c-v>"] = actions.select_vertical,
               ["<c-s>"] = actions.select_horizontal,
               ["<cr>"] = telescope_custom_actions.multi_selection_open,
+              ["<c-u>"] = yank_import_action,
             },
             i = {
               ["<c-j>"] = actions.move_selection_next,
@@ -767,6 +783,7 @@ local spec = {
                 require("telescope.actions").close(prompt_bufnr)
                 require("neo-tree.command").execute({ action = "focus", reveal = true })
               end,
+              ["<c-u>"] = yank_import_action,
             },
           },
           -- winborder="single" emulation
@@ -813,6 +830,24 @@ local spec = {
         last_modified = { enabled = false },
         created = { enabled = false },
       },
+      commands = {
+        yank_uid = function (state)
+          local node = state.tree:get_node()
+          if node.type ~= "file" or vim.fn.fnamemodify(node.path, ":e") ~= "gd" then
+            return
+          end
+          local target_file = node.path .. ".uid"
+          if vim.fn.filereadable(target_file) == 1 then
+            local content = table.concat(vim.fn.readfile(target_file), "\n")
+            vim.fn.setreg('"', content)
+            vim.fn.setreg('+', content)
+            print("Yanked: " .. target_file)
+            require("neo-tree.command").execute({ action = "close" })
+          else
+            print("Not found: " .. target_file)
+          end
+        end
+      },
       window = {
         position = "float",
         mappings = {
@@ -822,6 +857,7 @@ local spec = {
             require("neo-tree.command").execute({ action = "close" })
             require("telescope.builtin").find_files()
           end,
+          ["u"] = "yank_uid",
         },
       },
       filesystem = {
