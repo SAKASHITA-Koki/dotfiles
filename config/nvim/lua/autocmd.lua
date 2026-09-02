@@ -122,3 +122,26 @@ autocmd(
     end,
   })
 
+autocmd(
+  "FileType",
+  {
+    group = id,
+    desc = "Yank the current buffer's UID",
+    pattern = "gdscript",
+    callback = function (_)
+      vim.api.nvim_buf_create_user_command(0, "UID", function()
+        local current_file = vim.api.nvim_buf_get_name(0)
+        if current_file == "" then return end
+        local target_file = current_file .. ".uid"
+        if vim.fn.filereadable(target_file) == 1 then
+          local content = table.concat(vim.fn.readfile(target_file), "\n")
+          vim.fn.setreg('"', content)
+          vim.fn.setreg('+', content)
+          print("Yanked: " .. target_file)
+        else
+          print("Not found: " .. target_file)
+        end
+      end, {})
+    end
+  })
+
