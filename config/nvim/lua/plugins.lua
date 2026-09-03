@@ -813,6 +813,10 @@ local spec = {
         name = {
           use_git_status_colors = true,
         },
+        modified = {
+          symbol = "",
+          highlight = "Comment",
+        },
         git_status = {
           symbols = {
             added     = "",
