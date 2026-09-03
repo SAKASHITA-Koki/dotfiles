@@ -745,7 +745,7 @@ local spec = {
           local content = table.concat(vim.fn.readfile(target_file), "\n")
           vim.fn.setreg('"', content)
           vim.fn.setreg('+', content)
-          print("Yanked: " .. target_file)
+          print("Yanked: " .. content)
           actions.close(prompt_bufnr)
         else
           print("Not found: " .. target_file)
@@ -841,7 +841,7 @@ local spec = {
             local content = table.concat(vim.fn.readfile(target_file), "\n")
             vim.fn.setreg('"', content)
             vim.fn.setreg('+', content)
-            print("Yanked: " .. target_file)
+            print("Yanked: " .. content)
             require("neo-tree.command").execute({ action = "close" })
           else
             print("Not found: " .. target_file)
