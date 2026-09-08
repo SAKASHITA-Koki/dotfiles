@@ -44,8 +44,12 @@ local map = {
       { dependencies = { "nvim-neo-tree/neo-tree.nvim" } }
     },
     ["<C-S-t>"] = {
-      function ()
-        vim.api.nvim_command("tabclose")
+      function()
+        if #vim.api.nvim_list_tabpages() > 1 then
+          vim.cmd.tabclose()
+        else
+          vim.api.nvim_command("ClearBuffers")
+        end
       end,
       "Close tab"
     },
