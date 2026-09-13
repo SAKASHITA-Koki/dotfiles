@@ -1,8 +1,0 @@
-#!/bin/zsh
-
-
-if [[ -t 1 ]]; then
-  eza --icons "$@"
-else
-  command ls "$@"
-fi
