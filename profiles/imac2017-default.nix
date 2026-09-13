@@ -77,6 +77,7 @@ home-manager.lib.homeManagerConfiguration {
     ../modules/fzf.nix
     ../modules/ffmpeg.nix
     ../modules/navi
+    ../modules/tmux.nix
     ../modules/yazi.nix
     ../modules/zoxide.nix
     (local-lib.modularize-commands [
