@@ -9,6 +9,7 @@ let
   system = "x86_64-darwin";
   username = "imac2017";
   homeDirectory = "/Users/${username}";
+  theme = "iceberg";
   pkgs = import nixpkgs {
     inherit system overlays;
     config.allowUnfree = true;
@@ -28,6 +29,7 @@ home-manager.lib.homeManagerConfiguration {
             GNUPGHOME = "${config.xdg.configHome}/gnupg";
           };
         };
+        theme.active = theme;
         xdg.enable = true;
         programs = {
           home-manager.enable = true;
@@ -59,6 +61,7 @@ home-manager.lib.homeManagerConfiguration {
         tree
       ];
     }
+    ../theme-options.nix
     ../modules/alacritty.nix
     ../modules/bat.nix
     ../modules/zsh.nix

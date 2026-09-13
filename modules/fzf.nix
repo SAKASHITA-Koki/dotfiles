@@ -1,7 +1,11 @@
 {
+  config,
   pkgs,
   ...
 }:
+let
+  c = config.theme.colors;
+in
 {
   home.packages = [
     pkgs.fzf
@@ -9,8 +13,8 @@
   shared.shell-init = ''
     export FZF_DEFAULT_OPTS="
       --color='
-          hl:green,hl+:green,bg+:#272c42,
-          gutter:#161821,header:#616E88,info:#242940,
+          hl:green,hl+:green,bg+:${c.normal.black},border:${c.bright.black},
+          gutter:${c.background},header:${c.normal.blue},info:${c.bright.black},
           pointer:magenta,marker:magenta'
       --cycle
       --border=sharp

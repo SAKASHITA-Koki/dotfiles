@@ -1,8 +1,12 @@
 {
+  config,
   pkgs,
   lib,
   ...
 }:
+let
+  c = config.theme.colors;
+in
 {
   home.packages = [ pkgs.lazygit ];
   imports = [
@@ -30,11 +34,11 @@
       useHunkModeInStagingView = true;
       theme = {
         activeBorderColor = [ "white" "bold" ];
-        inactiveBorderColor = [ "#6b7089" ];
-        selectedLineBgColor = [ "#1e2132" ];
-        optionsTextColor = [ "#6b7089" ];
+        inactiveBorderColor = [ c.bright.black ];
+        selectedLineBgColor = [ c.normal.black ];
+        optionsTextColor = [ c.bright.black ];
       };
-      authorColors."*" = "#6b7089";
+      authorColors."*" = c.bright.black;
       commitHashLength = 6;
       commitAuthorShortLength = 0;
       spinner.frames = [ "⠋" "⠙" "⠹" "⠸" "⠼" "⠴" "⠦" "⠧" "⠇" "⠏" ];

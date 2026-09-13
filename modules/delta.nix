@@ -1,9 +1,11 @@
 {
+  config,
   pkgs,
   ...
 }:
 let
   path = "${pkgs.delta}/bin/delta";
+  c = config.theme.colors;
 in
 {
   home.packages = [ pkgs.delta ];
@@ -12,27 +14,27 @@ in
     interactive.diffFilter = "${path} --color-only";
     delta = {
       file-style = "normal";
-      file-decoration-style = "008 box";
+      file-decoration-style = "${c.bright.black} box";
       hunk-header-style = "omit";
       hunk-header-decoration-style = "omit";
-      minus-style = "red";
-      minus-non-emph-style = "red";
-      minus-emph-style = "red bold ul";
-      minus-empty-line-marker-style = "#3f0001 normal";
-      zero-style = "008 normal";
-      plus-style = "green";
-      plus-non-emph-style = "green";
-      plus-emph-style = "green bold ul";
-      plus-empty-line-marker-style = "#002800 normal";
+      minus-style = "${c.normal.red} normal";
+      minus-non-emph-style = "${c.normal.red} normal";
+      minus-emph-style = "${c.normal.red} bold";
+      minus-empty-line-marker-style = "${c.background} normal";
+      zero-style = "${c.bright.black} normal";
+      plus-style = "${c.normal.green} normal";
+      plus-non-emph-style = "${c.normal.green} normal";
+      plus-emph-style = "${c.normal.green} bold";
+      plus-empty-line-marker-style = "${c.background} normal";
       navigate = true;
       line-numbers = true;
-      line-numbers-left-style = "008";
-      line-numbers-right-style = "008";
+      line-numbers-left-style = "${c.bright.black}";
+      line-numbers-right-style = "${c.bright.black}";
       line-numbers-left-format = "{nm:^4} │";
       line-numbers-right-format = "{np:^4} │ ";
-      line-numbers-minus-style = "red";
-      line-numbers-plus-style = "green";
-      line-numbers-zero-style = "008";
+      line-numbers-minus-style = "${c.normal.red}";
+      line-numbers-plus-style = "${c.normal.green}";
+      line-numbers-zero-style = "${c.bright.black}";
       inspect-raw-lines = true;
       file-added-label = " added:";
       file-modified-label = " modified:";

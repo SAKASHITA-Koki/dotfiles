@@ -1,7 +1,11 @@
 {
+  config,
   pkgs,
   ...
 }:
+let
+  c = config.theme.colors;
+in
 {
   home.packages = [ pkgs.yazi ];
   shared.abbrs.y = "yazi";
@@ -12,28 +16,28 @@
       # ref: https://github.com/sxyazi/yazi/blob/b65a88075a824e4304dca5428ba05de1404fa635/yazi-config/preset/theme-dark.toml
 
       [mgr]
-      hovered = { bg = "#1e2132" }
-      preview_hovered = { bg = "#1e2132" }
-      border_style = { fg = "#6b7089" }
+      hovered = { bg = "${c.normal.black}" }
+      preview_hovered = { bg = "${c.normal.black}" }
+      border_style = { fg = "${c.bright.black}" }
 
       [tabs]
       sep_inner = { open = "", close = "" }
       sep_outer = { open = "", close = "" }
 
       [mode]
-      normal_main = { fg = "#17171b", bg = "#818596", bold = true }
-      normal_alt  = { fg = "#c6c8d1", bg = "#2e313f" }
+      normal_main = { fg = "${c.background}", bg = "${c.bright.black}", bold = true }
+      normal_alt  = { fg = "${c.foreground}", bg = "${c.normal.black}" }
       # Select mode
-      select_main = { fg = "#161821", bg = "#b4be82", bold = true }
-      select_alt  = { fg = "#c6c8d1", bg = "#2e313f" }
+      select_main = { fg = "${c.background}", bg = "${c.normal.green}", bold = true }
+      select_alt  = { fg = "${c.foreground}", bg = "${c.normal.black}" }
       # Unset mode
-      unset_main = { bg = "red", bold = true }
-      unset_alt  = { fg = "#c6c8d1", bg = "#2e313f" }
+      unset_main = { fg = "${c.background}", bg = "${c.normal.red}", bold = true }
+      unset_alt  = { fg = "${c.foreground}", bg = "${c.normal.black}" }
 
       [indicator]
-      parent  = { bg = "#1e2132" }
-      current = { bg = "#1e2132" }
-      preview = { bg = "#1e2132" }
+      parent  = { bg = "${c.normal.black}" }
+      current = { bg = "${c.normal.black}" }
+      preview = { bg = "${c.normal.black}" }
       padding = { open = "", close = "" }
 
       [status]

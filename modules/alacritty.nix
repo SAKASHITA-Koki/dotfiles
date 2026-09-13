@@ -1,7 +1,11 @@
 {
+  config,
   pkgs,
   ...
 }:
+let
+  c = config.theme.colors;
+in
 {
   home.packages = [ pkgs.alacritty ];
   xdg.configFile."alacritty/alacritty.toml".text = ''
@@ -33,46 +37,46 @@
     y = 10
 
 
-    # ------------------------------------------------------------
-    # Iceberg
-    # https://github.com/alacritty/alacritty-theme/blob/master/themes/iceberg.toml
-    # ------------------------------------------------------------
-
-    # Default colors
     [colors.primary]
-    background = "#161821"
-    foreground = "#c6c8d1"
+    foreground = "${c.foreground}"
+    background = "${c.background}"
 
-    # Cursor colors
     [colors.cursor]
-    text = "CellForeground"
-    cursor = "#444b71"
+    text = "${c.background}"
+    cursor = "${c.foreground}"
 
-    # Selection colors
     [colors.selection]
     text = "CellForeground"
-    background = "#272c42"
+    background = "${c.dim.white}"
 
-    # Normal colors
     [colors.normal]
-    black = "#1e2132"
-    red = "#e27878"
-    green = "#b4be82"
-    yellow = "#e2a478"
-    blue = "#84a0c6"
-    magenta = "#a093c7"
-    cyan = "#89b8c2"
-    white = "#c6c8d1"
+    black = "${c.normal.black}"
+    red = "${c.normal.red}"
+    green = "${c.normal.green}"
+    yellow = "${c.normal.yellow}"
+    blue = "${c.normal.blue}"
+    magenta = "${c.normal.magenta}"
+    cyan = "${c.normal.cyan}"
+    white = "${c.normal.white}"
 
-    # Bright colors
     [colors.bright]
-    black = "#6b7089"
-    red = "#e98989"
-    green = "#c0ca8e"
-    yellow = "#e9b189"
-    blue = "#91acd1"
-    magenta = "#ada0d3"
-    cyan = "#95c4ce"
-    white = "#d2d4de"
+    black = "${c.bright.black}"
+    red = "${c.bright.red}"
+    green = "${c.bright.green}"
+    yellow = "${c.bright.yellow}"
+    blue = "${c.bright.blue}"
+    magenta = "${c.bright.magenta}"
+    cyan = "${c.bright.cyan}"
+    white = "${c.bright.white}"
+
+    [colors.dim]
+    black = "${c.dim.black}"
+    red = "${c.dim.red}"
+    green = "${c.dim.green}"
+    yellow = "${c.dim.yellow}"
+    blue = "${c.dim.blue}"
+    magenta = "${c.dim.magenta}"
+    cyan = "${c.dim.cyan}"
+    white = "${c.dim.white}"
   '';
 }

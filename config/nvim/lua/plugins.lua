@@ -7,10 +7,22 @@ local spec = {
     "cocopon/iceberg.vim",
     lazy = false,
     priority = 1000,
-    enabled = not is_vscode,
+    enabled = not is_vscode and true,
     config = function()
       require("configs/iceberg")
     end,
+  },
+
+  {
+    "webhooked/kanso.nvim",
+    lazy = false,
+    priority = 1000,
+    enabled = not is_vscode and false,
+    opts = {},
+    config = function (_, opts)
+      require("kanso").setup(opts)
+      vim.api.nvim_command("colo kanso-zen")
+    end
   },
 
   {
