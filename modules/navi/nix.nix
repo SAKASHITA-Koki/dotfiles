@@ -7,7 +7,7 @@ let
     --- --fzf-overrides '-1' '';
 in
 {
-  modules.navi.cheats.nix = ''
+  module-navi.cheats.nix = ''
     % nix
 
     # Update flake

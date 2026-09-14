@@ -1,6 +1,6 @@
 _:
 {
-  modules.navi.cheats.ssh = ''
+  module-navi.cheats.ssh = ''
     % ssh
 
     # Add a private key to ssh-agent

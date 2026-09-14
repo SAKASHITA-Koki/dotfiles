@@ -1,6 +1,7 @@
 { config, lib, ... }:
 
 let
+  path = ../themes;
   cfg = config.theme;
 
   colorOption = lib.mkOption {
@@ -104,7 +105,7 @@ let
     else
       { default = defaultPalette; };
 
-  presetThemes = loadThemesFromDir ./themes;
+  presetThemes = loadThemesFromDir path;
 in
 {
   options.theme = {

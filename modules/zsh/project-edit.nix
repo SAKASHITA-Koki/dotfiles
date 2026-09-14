@@ -6,10 +6,10 @@
   imports = [
     ./project.nix
   ];
-  shared.abbrs = {
+  module-shell.abbrs = {
     pe = "project-edit";
   };
-  shared.shell-init = ''
+  module-shell.init = ''
     project-edit() {
       project "$1" && $EDITOR
     }

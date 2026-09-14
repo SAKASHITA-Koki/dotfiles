@@ -1,11 +1,16 @@
-{ lib, ... }:
 paths:
-{ pkgs, ... } @ inputs:
+{ lib, pkgs, ... } @ inputs:
 let
   normalized-paths = if (builtins.typeOf paths) == "list" then paths else [ paths ];
   commands = map (path: (import path) inputs) normalized-paths;
+  modularize = c:
+    let
+      options = builtins.removeAttrs c [ "app" ];
+    in
+    lib.recursiveUpdate
+      options
+      { home.packages = [ c.app ]; };
 in
 {
-  home.packages = map (c: c.app) commands;
-  shared = lib.foldl' lib.recursiveUpdate {} (map (c: c.shared or {}) commands);
+  imports = map modularize commands;
 }

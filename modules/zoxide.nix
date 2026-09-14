@@ -4,8 +4,8 @@
 }:
 {
   home.packages = [ pkgs.zoxide ];
-  shared.shell-init = ''
+  module-shell.init = ''
     eval "$(zoxide init zsh)"
   '';
-  shared.aliases.cd = "z";
+  module-shell.aliases.cd = "z";
 }

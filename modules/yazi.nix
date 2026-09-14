@@ -8,7 +8,7 @@ let
 in
 {
   home.packages = [ pkgs.yazi ];
-  shared.abbrs.y = "yazi";
+  module-shell.abbrs.y = "yazi";
   xdg.configFile = {
     "yazi/yazi.toml".text = "";
     "yazi/keymap.toml".text = "";

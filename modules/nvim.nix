@@ -4,7 +4,7 @@
 }:
 {
   home.packages = [ pkgs.neovim ];
-  shared.abbrs.nv = "nvim";
+  module-shell.abbrs.nv = "nvim";
   xdg.configFile."nvim" = {
     source = ../config/nvim;
     recursive = false;

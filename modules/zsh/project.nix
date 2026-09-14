@@ -1,14 +1,16 @@
 {
   pkgs,
-  local-lib,
   ...
 }:
+let
+  modularize-commands = import ../../lib/modularize-commands.nix;
+in
 {
   imports = [
-    (local-lib.modularize-commands ../../commands/fuzzy-find.nix)
+    (modularize-commands ../../commands/fuzzy-find.nix)
   ];
-  shared.abbrs.p = "project";
-  shared.shell-init = ''
+  module-shell.abbrs.p = "project";
+  module-shell.init = ''
     project() {
       local query="$1"
       local dest="$(fuzzy-find "$PROJECT" --type d --depth 1 --query "$query")"

@@ -1,6 +1,6 @@
 { pkgs, ... } @ inputs:
 {
-  shared.abbrs.ffd = "fuzzy-find";
+  module-shell.abbrs.ffd = "fuzzy-find";
   app = pkgs.writeShellApplication {
     name = "fuzzy-find";
     runtimeInputs = [

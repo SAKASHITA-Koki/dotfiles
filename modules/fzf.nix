@@ -10,7 +10,7 @@ in
   home.packages = [
     pkgs.fzf
   ];
-  shared.shell-init = ''
+  module-shell.init = ''
     export FZF_DEFAULT_OPTS="
       --color='
           hl:green,hl+:green,bg+:${c.normal.black},border:${c.bright.black},

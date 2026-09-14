@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  shared.abbrs.frg = "live-grep";
+  module-shell.abbrs.frg = "live-grep";
   app = pkgs.writeShellApplication {
     name = "live-grep";
     runtimeInputs = [

@@ -1,14 +1,16 @@
 {
   pkgs,
-  local-lib,
   ...
 }:
+let
+  modularize-commands = import ../lib/modularize-commands.nix;
+in
 {
   home.packages = [ pkgs.ffmpeg ];
   imports = [
-    (local-lib.modularize-commands ../commands/notify.nix)
+    (modularize-commands ../commands/notify.nix)
   ];
-  modules.navi.cheats.ffmpeg = ''
+  module-navi.cheats.ffmpeg = ''
     % ffmpeg, video
 
 

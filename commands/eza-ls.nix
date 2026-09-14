@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  shared.aliases.ls = "eza-ls";
+  module-shell.aliases.ls = "eza-ls";
   app = pkgs.writeShellApplication {
     name = "eza-ls";
     runtimeInputs = [ pkgs.eza pkgs.coreutils ];

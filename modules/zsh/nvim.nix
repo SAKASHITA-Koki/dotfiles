@@ -1,6 +1,6 @@
 inputs:
 {
-  shared.shell-init = ''
+  module-shell.init = ''
     nvim-widget() {
       BUFFER="nvim"
       zle accept-line

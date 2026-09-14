@@ -13,11 +13,11 @@
     EDITOR = "nvim";
     OPENER = "open";
   };
-  home.shellAliases = config.shared.aliases // {
+  home.shellAliases = config.module-shell.aliases // {
     now = "date '+%Y%m%d%H%M%S'";
     today = "date '+%Y%m%d'";
   };
-  shared.shell = "${pkgs.zsh}/bin/zsh";
+  module-shell.path = "${pkgs.zsh}/bin/zsh";
   programs.zsh = {
     enable = true;
     package = pkgs.zsh;
@@ -32,7 +32,7 @@
     autosuggestion.strategy = [ "history" "completion" ];
     syntaxHighlighting.enable = true;
     zsh-abbr.enable = true;
-    zsh-abbr.abbreviations = config.shared.abbrs // {
+    zsh-abbr.abbreviations = config.module-shell.abbrs // {
       x = "exit";
       cl = "clear";
       lsa = "ls -a";
@@ -68,7 +68,7 @@
     ];
     initContent = lib.mkMerge [
       (builtins.readFile ../config/zsh/init.zsh)
-      config.shared.shell-init
+      config.module-shell.init
     ];
   };
 }

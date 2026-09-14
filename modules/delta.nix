@@ -9,7 +9,7 @@ let
 in
 {
   home.packages = [ pkgs.delta ];
-  programs.git.extraConfig = {
+  module-git.extra = {
     core.pager = path;
     interactive.diffFilter = "${path} --color-only";
     delta = {

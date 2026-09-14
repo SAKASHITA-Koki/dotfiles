@@ -4,7 +4,7 @@
 }:
 {
   home.packages = [ pkgs.direnv pkgs.nix-direnv ];
-  shared.shell-init = ''
+  module-shell.init = ''
     # FIX
     eval "$(direnv hook zsh)"
   '';

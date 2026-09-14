@@ -12,7 +12,7 @@
   ];
   config = {
     home.packages = [ pkgs.navi ];
-    shared.shell-init = ''
+    module-shell.init = ''
       export NAVI_CONFIG="${config.xdg.configHome}/navi/config.yaml"
     '';
     xdg.configFile = {
@@ -32,14 +32,14 @@
           overrides = "--with-nth 2,1,3";
           overrides_var = "--no-select-1";
         };
-        cheats.paths = [ "${config.xdg.configHome}/${config.modules.navi.cheat-dir}" ];
-        shell.command = "${config.shared.shell}";
+        cheats.paths = [ "${config.xdg.configHome}/${config.module-navi.cheat-dir}" ];
+        shell.command = "${config.module-shell.path}";
       };
     } // (
       lib.mapAttrs' (name: text: {
-        name = "${config.modules.navi.cheat-dir}/${name}.cheat";
+        name = "${config.module-navi.cheat-dir}/${name}.cheat";
         value = { inherit text; };
-      }) config.modules.navi.cheats
+      }) config.module-navi.cheats
     );
   };
 }

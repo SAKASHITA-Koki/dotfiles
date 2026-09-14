@@ -6,7 +6,7 @@
   imports = [
     ../navi
   ];
-  shared.shell-init = ''
+  module-shell.init = ''
     navi-widget() {
       BUFFER="navi"
       zle accept-line
