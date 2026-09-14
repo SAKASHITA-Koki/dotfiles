@@ -5,7 +5,7 @@
 }:
 let
   path = "${pkgs.delta}/bin/delta";
-  c = config.theme.colors;
+  c = config.colors;
 in
 {
   home.packages = [ pkgs.delta ];

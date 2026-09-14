@@ -2,13 +2,11 @@
 
 let
   path = ../themes;
-  cfg = config.theme;
 
   colorOption = lib.mkOption {
     type = lib.types.nullOr lib.types.str;
     default = null;
   };
-
   colorPaletteType = lib.types.submodule {
     options = {
       foreground = colorOption;
@@ -48,7 +46,6 @@ let
       };
     };
   };
-
   defaultPalette = {
     foreground = "#AAAAAA";
     background = "#000000";
@@ -87,44 +84,34 @@ let
     };
   };
 
-  loadThemesFromDir = dir:
-    if builtins.pathExists dir then
+  presets =
+    let
+      entries = builtins.readDir path;
+      nixFiles = lib.filterAttrs (name: type: type == "regular" && lib.hasSuffix ".nix" name) entries;
+    in
+    lib.mapAttrs' (fileName: _:
       let
-        entries = builtins.readDir dir;
-        nixFiles = lib.filterAttrs (name: type: type == "regular" && lib.hasSuffix ".nix" name) entries;
-      in
-      lib.mapAttrs' (fileName: _:
-        let
-          rawTheme = import (dir + "/${fileName}");
-          completeTheme = lib.recursiveUpdate defaultPalette rawTheme;
-        in {
-          name = lib.removeSuffix ".nix" fileName;
-          value = completeTheme;
-        }
-      ) nixFiles
-    else
-      { default = defaultPalette; };
-
-  presetThemes = loadThemesFromDir path;
+        rawTheme = import (path + "/${fileName}");
+        completeTheme = lib.recursiveUpdate defaultPalette rawTheme;
+      in {
+        name = lib.removeSuffix ".nix" fileName;
+        value = completeTheme;
+      }
+    ) nixFiles;
+  names = builtins.attrNames presets;
 in
 {
-  options.theme = {
-    active = lib.mkOption {
-      type = lib.types.enum (builtins.attrNames cfg.themes);
-      default = if builtins.hasAttr "default" cfg.themes then "default" else (builtins.head (builtins.attrNames cfg.themes));
+  options = {
+    theme = lib.mkOption {
+      type = lib.types.enum names;
+      default = if builtins.hasAttr "default" presets then "default" else (builtins.head names);
       description = "Active color theme name";
-    };
-
-    themes = lib.mkOption {
-      type = lib.types.attrsOf colorPaletteType;
-      default = presetThemes;
-      description = "Set of available themes";
     };
 
     colors = lib.mkOption {
       type = colorPaletteType;
       readOnly = true;
-      default = cfg.themes.${cfg.active};
+      default = presets.${config.theme};
       description = "Active color palette";
     };
   };

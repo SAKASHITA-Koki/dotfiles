@@ -5,7 +5,7 @@
   ...
 }:
 let
-  c = config.theme.colors;
+  c = config.colors;
 in
 {
   home.packages = [ pkgs.lazygit ];

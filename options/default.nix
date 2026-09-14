@@ -5,6 +5,7 @@ inputs:
     ./identity.nix
     ./navi.nix
     ./shell.nix
+    ./system.nix
     ./theme.nix
   ];
 }
