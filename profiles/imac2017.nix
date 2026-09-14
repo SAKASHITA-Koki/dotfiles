@@ -34,5 +34,16 @@
       ../commands/notify.nix
       ../commands/git-stash-fzf.nix
     ])
+    ((import ../lib/modularize-packages.nix) [
+      "coreutils"
+      "curl"
+      "eza"
+      "fd"
+      "gnupg"
+      "imagemagick"
+      "jq"
+      "ripgrep"
+      "tree"
+    ])
   ];
 }
