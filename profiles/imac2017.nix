@@ -6,6 +6,13 @@
     stateVersion = "25.05";
   };
   identity = import ../identities/sakashita.nix;
+  apps = {
+    terminal = "alacritty";
+    editor = {
+      name = "neovim";
+      command = "nvim";
+    };
+  };
   theme = "iceberg";
   modules = [
     ../modules/alacritty.nix

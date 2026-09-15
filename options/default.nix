@@ -1,6 +1,7 @@
 inputs:
 {
   imports = [
+    ./apps.nix
     ./git.nix
     ./identity.nix
     ./navi.nix

@@ -10,7 +10,7 @@
     LANG = "en_US.UTF-8";
     TERM = "xterm-256color";
     SHELL = "${pkgs.zsh}/bin/zsh";
-    EDITOR = "nvim";
+    EDITOR = if config.apps.editor == null then "" else config.apps.editor.command;
     OPENER = "open";
   };
   home.shellAliases = config.module-shell.aliases // {

@@ -2,6 +2,7 @@
 {
   system,
   identity,
+  apps,
   theme ? "",
   modules ? [],
   ...
@@ -23,6 +24,7 @@ home-manager.lib.homeManagerConfiguration {
   inherit pkgs;
   modules = [
     { inherit system identity; }
+    ((import ./modularize-apps.nix) apps)
     (if theme == "" then {} else { inherit theme; })
     ../modules/home.nix
     ../options
