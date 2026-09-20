@@ -1,4 +1,5 @@
 {
+  name = "imac2017";
   system = rec {
     architecture = "x86_64-darwin";
     username = "imac2017";

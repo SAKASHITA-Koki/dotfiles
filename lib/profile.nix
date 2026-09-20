@@ -1,5 +1,6 @@
 # Profile -> Input -> HomeManagerConfiguration
 {
+  name,
   system,
   identity,
   apps,
@@ -23,7 +24,7 @@ in
 home-manager.lib.homeManagerConfiguration {
   inherit pkgs;
   modules = [
-    { inherit system identity; }
+    { inherit name system identity; }
     ((import ./modularize-apps.nix) apps)
     (if theme == "" then {} else { inherit theme; })
     ../modules/home.nix
