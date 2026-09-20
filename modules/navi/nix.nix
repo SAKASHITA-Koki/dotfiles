@@ -1,4 +1,4 @@
-_:
+{ config, ... }:
 let
   hm_generation_date = generation: ''
     home-manager generations \
@@ -31,6 +31,9 @@ in
 
     # Switch home-manager profile
     home-manager switch --flake "''${DOT}#<hm_profile>"
+
+    # Rebuild current home-manager profile
+    home-manager switch --flake "''${DOT}#${config.name}"
 
 
     $ profile_history: \
