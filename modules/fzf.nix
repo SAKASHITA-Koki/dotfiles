@@ -13,9 +13,9 @@ in
   module-shell.init = ''
     export FZF_DEFAULT_OPTS="
       --color='
-          hl:green,hl+:green,bg+:${c.normal.black},border:${c.bright.black},
-          gutter:${c.background},header:${c.normal.blue},info:${c.bright.black},
-          pointer:magenta,marker:magenta'
+          hl:${c.secondary.fg},hl+:${c.secondary.fg},bg+:${c.selected.bg},border:${c.normal.border},
+          gutter:${c.normal.bg},header:${c.primary.fg},info:${c.disabled.fg},
+          pointer:${c.primary.fg},marker:${c.primary.fg}'
       --cycle
       --border=sharp
       --height=75%

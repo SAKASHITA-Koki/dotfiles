@@ -33,12 +33,12 @@ in
       expandFocusedSidePanel = false;
       useHunkModeInStagingView = true;
       theme = {
-        activeBorderColor = [ "white" "bold" ];
-        inactiveBorderColor = [ c.bright.black ];
-        selectedLineBgColor = [ c.normal.black ];
-        optionsTextColor = [ c.bright.black ];
+        activeBorderColor = [ "${c.focus.border}" "bold" ];
+        inactiveBorderColor = [ c.normal.border ];
+        selectedLineBgColor = [ c.selected.bg ];
+        optionsTextColor = [ c.disabled.fg ];
       };
-      authorColors."*" = c.bright.black;
+      authorColors."*" = c.disabled.fg;
       commitHashLength = 6;
       commitAuthorShortLength = 0;
       spinner.frames = [ "⠋" "⠙" "⠹" "⠸" "⠼" "⠴" "⠦" "⠧" "⠇" "⠏" ];

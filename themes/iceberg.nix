@@ -3,36 +3,86 @@
 # https://github.com/alacritty/alacritty-theme/blob/master/themes/iceberg.toml
 # ------------------------------------------------------------
 {
-  foreground = "#c6c8d1";
-  background = "#161821";
-  normal = {
-    black   = "#1e2132";
-    red     = "#e27878";
-    green   = "#b4be82";
-    yellow  = "#e2a478";
-    blue    = "#84a0c6";
-    magenta = "#a093c7";
-    cyan    = "#89b8c2";
-    white   = "#c6c8d1";
+  palette = {
+    black = {
+      "-5" = "#383b4b";
+      "0"  = "#6b7089";
+      "5"  = "#abaebc";
+    };
+    red = {
+      "-5" = "#683e44";
+      "0"  = "#e27878";
+      "5"  = "#ffa5a5";
+    };
+    green = {
+      "-5" = "#555a48";
+      "0"  = "#b4be82";
+      "5"  = "#d8e1a8";
+    };
+    yellow = {
+      "-5" = "#685044";
+      "0"  = "#e2a478";
+      "5"  = "#f8c6a5";
+    };
+    blue = {
+      "-5" = "#4d5c73";
+      "0"  = "#84a0c6";
+      "5"  = "#bdd7f5";
+    };
+    magenta = {
+      "-5" = "#5b5574";
+      "0"  = "#a093c7";
+      "5"  = "#ded4fa";
+    };
+    cyan = {
+      "-5" = "#4f6871";
+      "0"  = "#89b8c2";
+      "5"  = "#c5e9f0";
+    };
+    white = {
+      "-5" = "#6b7089";
+      "0"  = "#c6c8d1";
+      "5"  = "#e8e9ed";
+    };
+    night = {
+      "-5" = "#0f1117";
+      "0"  = "#161821";
+      "5"  = "#1f2132";
+    };
   };
-  bright = {
-    black   = "#6b7089";
-    red     = "#e98989";
-    green   = "#c0ca8e";
-    yellow  = "#e9b189";
-    blue    = "#91acd1";
-    magenta = "#ada0d3";
-    cyan    = "#95c4ce";
-    white   = "#d2d4de";
-  };
-  dim = {
-    black   = "#161925";
-    red     = "#a85858";
-    green   = "#868e61";
-    yellow  = "#a87a58";
-    blue    = "#627794";
-    magenta = "#776d94";
-    cyan    = "#658991";
-    white   = "#9496a1";
+  colors = p: {
+    surface = {
+      bg = p.night;
+    };
+    normal = {
+      fg = p.white;
+      bg = p.night;
+      border = p.white (-5);
+    };
+    primary = {
+      fg = p.blue;
+      bg = p.blue;
+      border = p.blue;
+    };
+    secondary = {
+      fg = p.magenta;
+      bg = p.magenta;
+      border = p.magenta;
+    };
+    focus = {
+      fg = p.white;
+      bg = p.night 5;
+      border = p.white;
+    };
+    selected = {
+      fg = p.white;
+      bg = p.night 5;
+      border = p.white;
+    };
+    disabled = {
+      fg = p.black (-5);
+      bg = p.night;
+      border = p.black (-5);
+    };
   };
 }

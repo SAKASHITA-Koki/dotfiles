@@ -4,6 +4,7 @@
   ...
 }:
 let
+  p = config.palette;
   c = config.colors;
 in
 {
@@ -38,45 +39,45 @@ in
 
 
     [colors.primary]
-    foreground = "${c.foreground}"
-    background = "${c.background}"
+    foreground = "${c.normal.fg}"
+    background = "${c.normal.bg}"
 
     [colors.cursor]
-    text = "${c.background}"
-    cursor = "${c.foreground}"
+    text = "${c.normal.bg}"
+    cursor = "${c.normal.fg}"
 
     [colors.selection]
     text = "CellForeground"
-    background = "${c.dim.white}"
+    background = "${c.selected.bg}"
 
     [colors.normal]
-    black = "${c.normal.black}"
-    red = "${c.normal.red}"
-    green = "${c.normal.green}"
-    yellow = "${c.normal.yellow}"
-    blue = "${c.normal.blue}"
-    magenta = "${c.normal.magenta}"
-    cyan = "${c.normal.cyan}"
-    white = "${c.normal.white}"
+    black   = "${p.black}"
+    red     = "${p.red}"
+    green   = "${p.green}"
+    yellow  = "${p.yellow}"
+    blue    = "${p.blue}"
+    magenta = "${p.magenta}"
+    cyan    = "${p.cyan}"
+    white   = "${p.white}"
 
     [colors.bright]
-    black = "${c.bright.black}"
-    red = "${c.bright.red}"
-    green = "${c.bright.green}"
-    yellow = "${c.bright.yellow}"
-    blue = "${c.bright.blue}"
-    magenta = "${c.bright.magenta}"
-    cyan = "${c.bright.cyan}"
-    white = "${c.bright.white}"
+    black   = "${p.black   5}"
+    red     = "${p.red     5}"
+    green   = "${p.green   5}"
+    yellow  = "${p.yellow  5}"
+    blue    = "${p.blue    5}"
+    magenta = "${p.magenta 5}"
+    cyan    = "${p.cyan    5}"
+    white   = "${p.white   5}"
 
     [colors.dim]
-    black = "${c.dim.black}"
-    red = "${c.dim.red}"
-    green = "${c.dim.green}"
-    yellow = "${c.dim.yellow}"
-    blue = "${c.dim.blue}"
-    magenta = "${c.dim.magenta}"
-    cyan = "${c.dim.cyan}"
-    white = "${c.dim.white}"
+    black   = "${p.black   (-5)}"
+    red     = "${p.red     (-5)}"
+    green   = "${p.green   (-5)}"
+    yellow  = "${p.yellow  (-5)}"
+    blue    = "${p.blue    (-5)}"
+    magenta = "${p.magenta (-5)}"
+    cyan    = "${p.cyan    (-5)}"
+    white   = "${p.white   (-5)}"
   '';
 }

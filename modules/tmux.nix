@@ -40,12 +40,12 @@ in
     set-option -g status-position top
     set-option -g status-justify "left"
     set-option -g base-index 1
-    set-option -g status-bg "${c.background}"
-    set-option -g status-fg "${c.dim.black}"
+    set-option -g status-bg "${c.disabled.bg}"
+    set-option -g status-fg "${c.disabled.fg}"
     set-option -g status-left ""
     set-option -g status-right ""
-    set-window-option -g window-status-format "#[fg=${c.bright.black},bg=${c.background}] #I: #W #[default]"
-    set-window-option -g window-status-current-format "#[fg=${c.bright.black},bg=${c.normal.black}] #I "
+    set-window-option -g window-status-format "#[fg=${c.disabled.fg},bg=${c.disabled.bg}] #I: #W #[default]"
+    set-window-option -g window-status-current-format "#[fg=${c.selected.fg},bg=${c.selected.bg}] #I "
     set-window-option -g window-status-separator ""
   '';
 }
