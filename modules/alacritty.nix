@@ -43,11 +43,11 @@ in
     background = "${c.normal.bg}"
 
     [colors.cursor]
-    text = "${c.normal.bg}"
+    text   = "${c.normal.bg}"
     cursor = "${c.normal.fg}"
 
     [colors.selection]
-    text = "CellForeground"
+    text       = "${c.selected.fg}"
     background = "${c.selected.bg}"
 
     [colors.normal]
@@ -79,5 +79,8 @@ in
     magenta = "${p.magenta (-5)}"
     cyan    = "${p.cyan    (-5)}"
     white   = "${p.white   (-5)}"
+
+    [colors]
+    draw_bold_text_with_bright_colors = false
   '';
 }

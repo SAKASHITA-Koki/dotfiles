@@ -4,6 +4,22 @@
   config,
   ...
 }:
+let
+  c = config.colors;
+  crosstermColor = color:
+    let
+      table = {
+        "red" = "dark_red";
+        "green" = "dark_green";
+        "yellow" = "dark_yellow";
+        "blue" = "dark_blue";
+        "magenta" = "dark_magenta";
+        "cyan" = "dark_cyan";
+        "white" = "grey";
+      };
+    in
+    table."${color.name}" or color.name;
+in
 {
   imports = [
     ../fzf.nix
@@ -18,13 +34,13 @@
     xdg.configFile = {
       "navi/config.yaml".text = lib.generators.toYAML { } {
         style = {
-          tag.color = "blue";
+          tag.color = crosstermColor c.primary.fg;
           tag.width_percentage = 3;
           tag.min_width = 10;
-          comment.color = "white";
+          comment.color = crosstermColor c.normal.fg;
           comment.width_percentage = 42;
           comment.min_width = 45;
-          snippet.color = "dark_grey";
+          snippet.color = crosstermColor c.disabled.fg;
           snippet.width_percentage = 55;
         };
         finder = {
