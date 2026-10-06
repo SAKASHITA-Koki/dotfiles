@@ -30,6 +30,7 @@
     enableCompletion = true;
     autosuggestion.enable = true;
     autosuggestion.strategy = [ "history" "completion" ];
+    autosuggestion.highlight = "fg=${config.colors.normal.fg (-5)}";
     syntaxHighlighting.enable = true;
     zsh-abbr.enable = true;
     zsh-abbr.abbreviations = config.module-shell.abbrs // {
