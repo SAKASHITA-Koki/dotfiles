@@ -58,7 +58,8 @@ zle -N zle-line-finish
 bindkey -v
 bindkey -M viins 'jj' vi-cmd-mode
 # accept zsh-autosuggestions
-bindkey -M viins '^h' forward-char
+bindkey -M viins '^H' forward-char
+bindkey -M viins '^?' backward-delete-char
 bindkey -M vicmd 'H' beginning-of-line
 bindkey -M vicmd 'L' end-of-line
 
