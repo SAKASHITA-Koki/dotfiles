@@ -26,6 +26,7 @@
       size = 3000;
       path = "${config.xdg.dataHome}/zsh/zsh_history";
       ignorePatterns = [ "ls" "open" "exit" "clear" "nvim" ];
+      ignoreSpace = true;
     };
     enableCompletion = true;
     autosuggestion.enable = true;
