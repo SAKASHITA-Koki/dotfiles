@@ -57,10 +57,24 @@ in
     && notify "✅️ Success" "$filename" \
     || notify "❌️ Failed" "$filename"
 
+    # Extract audio stream
+    : <video>; filename="$(basename '<video>')"; \
+    codec=$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of default=nw=1:nk=1 '<video>'); \
+    case "$codec" in \
+      "") notify "❌️ Failed: codec not found" "$filename"; exit 1 ;; \
+      aac) ext="m4a" ;; \
+      pcm_s16le|pcm_s24le|pcm_s32le|pcm_u8) ext="wav" ;; \
+      *) ext="$codec" ;; \
+    esac; \
+    out='<video>'; \
+    out="''${out%.*}.$ext"; \
+    ffmpeg -i '<video>' -vn -c:a copy -hide_banner -loglevel warning "$out" \
+    && notify "✅️ Success" "$filename" \
+    || notify "❌️ Failed" "$filename" \
 
 
     $ video: \
-      find . \( -maxdepth 2 -name "*.mov" -o -name "*.avi" -o -name "*.mp4" \) \
+      find . \( -maxdepth 2 -name "*.mov" -o -name "*.avi" -o -name "*.mp4" -o -name "*.webm" \) \
       | sed 's/^\.\///' --- --preview 'preview {}'
 
     $ size: \
